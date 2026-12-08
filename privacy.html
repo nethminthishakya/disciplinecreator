@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy · Discipline Creator</title>
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#1f4d3a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f4f1e8;color:#1d2b22;font:17px/1.65 Nunito,system-ui,sans-serif}
+header{background:#1f4d3a;color:#eef6ee;padding:22px max(5vw,18px)}header .in{max-width:760px;margin:0 auto;display:flex;gap:14px;align-items:center}
+header img{width:48px;height:48px;border-radius:12px}h1,h2{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.15}header h1{margin:0;font-size:26px}header small{color:#b9d8c4;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+main{max-width:760px;margin:0 auto;padding:28px max(5vw,18px) 60px}h2{font-size:24px;margin:30px 0 6px}p,li{color:#33453a}a{color:#2b6a4f;font-weight:700}
+.card{background:#fffdf7;border:1px solid #e2dccb;border-radius:20px;padding:6px 22px 18px;margin-top:10px}
+</style>
+</head>
+<body>
+<header><div class="in"><img src="icon-192.png" alt=""><div><h1>Privacy</h1><small>Discipline Creator · Powered by NTK</small></div></div></header>
+<main>
+<p>Discipline Creator helps you build discipline with a focus timer, gym schedule, habits, tasks and a garden and town that grow as you work. This page explains, in plain words, what we keep about you and why.</p>
+<div class="card">
+<h2>What we keep</h2>
+<ul>
+<li><b>Your profile:</b> name, date of birth, height, weight, email, contact number and, if you add one, a profile photo.</li>
+<li><b>Your progress in the app:</b> focus sessions, trees, garden, town, tasks, habits, gym schedule and history, and alarms.</li>
+</ul>
+<h2>Why we keep it</h2>
+<p>To give you an account you can sign in to from any phone or computer, to save your progress, and to show your age and body details in your profile and gym pages. The app owner, NTK, can also see member profiles and progress totals to run, support and improve Discipline Creator.</p>
+<h2>Who can see it</h2>
+<p>You can see your own details and progress. Other members cannot see them. The app owner can see them in the admin page. We do not sell your details.</p>
+<h2>Where it is stored</h2>
+<p>Your details are stored with Google Firebase, the service that runs our sign-in and database, on Google's servers. If you choose Continue with Google, Google tells us your name, email and profile picture so we can make your account. A copy of your progress is also kept on your own phone or computer so the app works without internet.</p>
+<h2>Changing or deleting your details</h2>
+<p>You can change your profile at any time in <b>Settings → Your profile</b>. To delete your account and everything in it, go to <b>Settings → Reset → Delete account</b>. This removes your profile and progress for good.</p>
+<h2>Questions</h2>
+<p id="contact">If you have a question about your details, contact the app owner, NTK.</p>
+</div>
+<p style="margin-top:24px"><a href="./">← Back to Discipline Creator</a></p>
+</main>
+<script src="config.js"></script>
+<script>
+(function(){var e=(window.DC_CONFIG||{}).contactEmail;if(e&&/^[^\s@<>"]+@[^\s@<>"]+$/.test(e)){var p=document.getElementById('contact');p.textContent='If you have a question about your details, email ';var a=document.createElement('a');a.href='mailto:'+e;a.textContent=e;p.appendChild(a);p.appendChild(document.createTextNode('.'))}})();
+</script>
+</body>
+</html>

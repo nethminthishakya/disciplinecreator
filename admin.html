@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Members · Discipline Creator admin</title>
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4f1e8;--card:#fffdf7;--ink:#1d2b22;--mute:#5f6d63;--line:#e2dccb;--leaf:#1f4d3a;--leaf2:#2b6a4f;--sun:#ffc145}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0}
+.top{background:var(--leaf);color:#eef6ee;padding:16px max(4vw,16px)}
+.top .in{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top img{width:44px;height:44px;border-radius:11px}.top h1{font-size:24px}.top small{display:block;font-size:12px;color:#b9d8c4;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.top .sp{flex:1}
+main{max-width:1200px;margin:0 auto;padding:22px max(4vw,16px) 60px}
+.btn{min-height:42px;padding:0 18px;border-radius:99px;border:2px solid transparent;font:800 15px Nunito,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.go{background:var(--sun);color:#3a2a00}.ghost{background:transparent;color:inherit;border-color:#ffffff55}.line{background:var(--card);border-color:var(--line);color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.login{max-width:420px;margin:40px auto}.login h2{font-size:28px}.login p{color:var(--mute)}
+label{display:block;font-weight:800;font-size:14px;margin-top:12px}
+input,select{font:16px Nunito,sans-serif;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);min-height:44px;width:100%;margin-top:6px}
+.err{color:#c0364f;font-weight:700;margin:10px 0 0}.err:empty{display:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px}
+.stat b{display:block;font:800 34px "Baloo 2",sans-serif;line-height:1}.stat span{color:var(--mute);font-weight:700;font-size:13px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.bar input{width:auto;flex:1 1 240px;margin:0}.bar select{width:auto;margin:0}
+.tw{overflow:auto;border-radius:18px;border:1px solid var(--line);background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:960px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);white-space:nowrap;font-size:14px}
+th{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;background:#faf7ee;position:sticky;top:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer}tbody tr:hover{background:#f3f8f2}
+.av{width:36px;height:36px;border-radius:50%;background:var(--leaf2);color:#fff;display:inline-grid;place-items:center;font-weight:800;overflow:hidden;vertical-align:middle}
+.av img{width:100%;height:100%;object-fit:cover}
+.who{display:flex;gap:10px;align-items:center}.who b{display:block}.who div span{color:var(--mute);font-size:12px}
+.note{color:var(--mute);font-size:13px}
+.dlg{position:fixed;inset:0;background:#0b1a1199;display:none;place-items:center;padding:16px;z-index:9}.dlg.on{display:grid}
+.dbox{background:var(--card);border-radius:24px;padding:24px;max-width:520px;width:100%;max-height:90vh;overflow:auto}
+.dhead{display:flex;gap:16px;align-items:center;margin-bottom:14px}.dhead .av{width:84px;height:84px;font-size:34px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid div{background:var(--bg);border-radius:12px;padding:10px 12px}.grid span{display:block;font-size:12px;color:var(--mute);font-weight:700}.grid b{overflow-wrap:anywhere}
+.empty{text-align:center;padding:40px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><img src="icon-192.png" alt=""><div><h1>Discipline Creator</h1><small>Admin · Powered by NTK</small></div><span class="sp"></span><span id="who" class="note" style="color:#b9d8c4"></span><button class="btn ghost" id="out" hidden>Sign out</button></div></header>
+<main>
+ <section class="card login" id="login" hidden>
+  <h2>Admin sign in</h2><p>Sign in with the account you added to the admins list in Firestore.</p>
+  <form id="lf"><label for="le">Email<input id="le" type="email" autocomplete="username"></label><label for="lp">Password<input id="lp" type="password" autocomplete="current-password"></label>
+  <p class="err" id="lerr" role="alert"></p><button class="btn go" type="submit" style="width:100%;margin-top:14px;justify-content:center">Sign in</button></form>
+  <button class="btn line" id="lg" type="button" style="width:100%;margin-top:10px;justify-content:center">Sign in with Google</button>
+ </section>
+ <section id="app" hidden>
+  <div class="stats">
+   <div class="card stat"><b id="sTot">0</b><span>Members</span></div>
+   <div class="card stat"><b id="sNew">0</b><span>Joined in the last 7 days</span></div>
+   <div class="card stat"><b id="sAct">0</b><span>Active in the last 7 days</span></div>
+   <div class="card stat"><b id="sFoc">0</b><span>Hours of focus, all members</span></div>
+  </div>
+  <div class="bar"><input id="q" type="search" placeholder="Search name, email or number" aria-label="Search members">
+   <select id="sort" aria-label="Sort by"><option value="joined">Newest members first</option><option value="active">Recently active first</option><option value="focus">Most focus first</option><option value="name">Name A to Z</option></select>
+   <button class="btn line" id="reload">Refresh</button><button class="btn go" id="csv">Download CSV</button></div>
+  <div class="tw"><table><thead><tr><th>Member</th><th class="num">Age</th><th>Contact number</th><th class="num">Height</th><th class="num">Weight</th><th>Joined</th><th>Last active</th><th class="num">Focus hours</th><th class="num">Tasks done</th><th class="num">Workouts</th><th class="num">Town items</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p class="note" id="count" style="margin-top:10px"></p>
+ </section>
+ <section class="card login" id="msg" hidden></section>
+</main>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dName"><div class="dbox" id="dbox"></div></div>
+<script src="config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CFG=window.DC_CONFIG||{};
+const show=id=>['login','app','msg'].forEach(k=>$(k).hidden=k!==id);
+const msg=(t,p,btn)=>{$('msg').innerHTML=`<h2>${esc(t)}</h2><p>${esc(p)}</p>${btn||''}`;show('msg')};
+if(!window.firebase||!CFG.firebase||!CFG.firebase.apiKey){msg('Not connected yet','Paste your Firebase web app settings into config.js first, then reload this page.');return}
+const app=firebase.apps.length?firebase.app():firebase.initializeApp(CFG.firebase),AU=firebase.auth(),FS=firebase.firestore();
+const tsD=t=>!t?null:typeof t.toDate==='function'?t.toDate().toISOString():new Date(t).toISOString();
+const okPhoto=u=>typeof u==='string'&&(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u)||/^https:\/\/lh\d\.googleusercontent\.com\/[A-Za-z0-9._~\-\/=%?&]+$/.test(u));
+const av=p=>`<span class="av">${okPhoto(p.photo)?`<img src="${esc(p.photo)}" alt="" referrerpolicy="no-referrer">`:esc((p.name||'?')[0].toUpperCase())}</span>`;
+const ageOf=dob=>{if(!dob)return '';const b=new Date(dob+'T00:00'),n=new Date();let a=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))a--;return a};
+const phone=p=>p&&/^\+94\d{9}$/.test(p)?'0'+p.slice(3,5)+' '+p.slice(5,8)+' '+p.slice(8):(p||'');
+const dt=d=>d?new Date(d).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'';
+const ago=d=>{if(!d)return 'Never';const m=(Date.now()-new Date(d))/6e4;if(m<2)return 'Just now';if(m<60)return Math.round(m)+' min ago';if(m<1440)return Math.round(m/60)+' h ago';const dd=Math.round(m/1440);return dd<30?dd+(dd===1?' day ago':' days ago'):dt(d)};
+function sum(data){const d=data||{},rw=Object.values(d.rw||{}),forest=(d.forest||[]).filter(t=>t&&t.ok),tasks=(d.tasks||[]).filter(t=>t&&t.done);
+ const fm=forest.reduce((a,t)=>a+(+t.mins||0),0),ex=Object.values(d.gymHist||{}).reduce((a,v)=>a+Object.keys(v||{}).length,0),wk=rw.filter(x=>x&&x.gym).length;
+ return {focus:fm,tasks:tasks.length,workouts:wk,habitDays:rw.filter(x=>x&&x.habits).length,town:tasks.length+Math.floor(fm/30)+ex+10*wk+3*rw.filter(x=>x&&x.habits).length+rw.filter(x=>x&&x.brain).length,trees:forest.length}}
+let ALL=[];
+async function load(){$('rows').innerHTML='<tr><td colspan="11" class="empty">Loading members…</td></tr>';
+ let us,ps;try{[us,ps]=await Promise.all([FS.collection('users').get(),FS.collection('progress').get()])}catch(e){$('rows').innerHTML=`<tr><td colspan="11" class="empty">Could not load: ${esc(e.message||e)}. Check that the rules from firestore.rules are published.</td></tr>`;return}
+ const pm=new Map();ps.docs.forEach(d=>{const g=d.data();let data=null;try{data=JSON.parse(g.json)}catch(e){}pm.set(d.id,{updated_at:tsD(g.updated_at)||(g.ts?new Date(g.ts).toISOString():null),data})});
+ ALL=us.docs.map(d=>{const r=d.data(),pr=pm.get(d.id);return {id:d.id,email:r.email||'',name:r.name||'',dob:r.dob||'',height_cm:r.height_cm??null,weight_kg:r.weight_kg??null,phone:r.phone||'',photo:r.photo||null,provider:r.provider||'',created_at:tsD(r.created_at),agreed_at:tsD(r.agreed_at),last:pr?pr.updated_at:null,s:sum(pr&&pr.data)}});
+ const wk=Date.now()-7*864e5;$('sTot').textContent=ALL.length;$('sNew').textContent=ALL.filter(r=>new Date(r.created_at)>wk).length;$('sAct').textContent=ALL.filter(r=>r.last&&new Date(r.last)>wk).length;$('sFoc').textContent=Math.round(ALL.reduce((a,r)=>a+r.s.focus,0)/60).toLocaleString();
+ draw()}
+function list(){const q=$('q').value.trim().toLowerCase(),qd=q.replace(/\D/g,'');let l=ALL.filter(r=>!q||(r.name||'').toLowerCase().includes(q)||(r.email||'').toLowerCase().includes(q)||(qd.length>=3&&(r.phone||'').replace(/\D/g,'').includes(qd.replace(/^0/,''))));
+ const k=$('sort').value;l.sort((a,b)=>k==='name'?(a.name||'').localeCompare(b.name||''):k==='focus'?b.s.focus-a.s.focus:k==='active'?new Date(b.last||0)-new Date(a.last||0):new Date(b.created_at)-new Date(a.created_at));return l}
+function draw(){const l=list();
+ $('rows').innerHTML=l.length?l.map(r=>`<tr data-id="${esc(r.id)}"><td><div class="who">${av(r)}<div><b>${esc(r.name||'(no name)')}</b><span>${esc(r.email)}</span></div></div></td><td class="num">${esc(ageOf(r.dob))}</td><td>${esc(phone(r.phone))}</td><td class="num">${r.height_cm!=null?esc(r.height_cm)+' cm':''}</td><td class="num">${r.weight_kg!=null?esc(r.weight_kg)+' kg':''}</td><td>${esc(dt(r.created_at))}</td><td>${esc(ago(r.last))}</td><td class="num">${(r.s.focus/60).toFixed(1)}</td><td class="num">${r.s.tasks}</td><td class="num">${r.s.workouts}</td><td class="num">${r.s.town.toLocaleString()}</td></tr>`).join(''):`<tr><td colspan="11" class="empty">${ALL.length?'No member matches your search.':'No members yet. When people join, they show up here.'}</td></tr>`;
+ $('count').textContent=`Showing ${l.length} of ${ALL.length} members. Tap a member to see everything.`}
+function detail(id){const r=ALL.find(x=>x.id===id);if(!r)return;
+ $('dbox').innerHTML=`<div class="dhead">${av(r)}<div><h2 id="dName">${esc(r.name||'(no name)')}</h2><div class="note">Joined ${esc(dt(r.created_at))} · last active ${esc(ago(r.last))}</div></div></div>
+ <div class="grid"><div><span>Date of birth</span><b>${esc(r.dob?dt(r.dob):'')}</b></div><div><span>Age</span><b>${esc(ageOf(r.dob))}</b></div><div><span>Height</span><b>${r.height_cm!=null?esc(r.height_cm)+' cm':''}</b></div><div><span>Weight</span><b>${r.weight_kg!=null?esc(r.weight_kg)+' kg':''}</b></div>
+ <div><span>Email</span><b>${esc(r.email)}</b></div><div><span>Contact number</span><b>${esc(phone(r.phone))}</b></div><div><span>Focus time</span><b>${(r.s.focus/60).toFixed(1)} hours</b></div><div><span>Trees grown</span><b>${r.s.trees}</b></div>
+ <div><span>Tasks done</span><b>${r.s.tasks}</b></div><div><span>Workouts</span><b>${r.s.workouts}</b></div><div><span>Days with every habit</span><b>${r.s.habitDays}</b></div><div><span>Town items</span><b>${r.s.town.toLocaleString()}</b></div>
+ <div><span>Agreed to the privacy notice</span><b>${esc(r.agreed_at?dt(r.agreed_at):'')}</b></div><div><span>Signs in with</span><b>${r.provider==='google'?'Google':'Email and password'}</b></div><div><span>Member id</span><b style="font-size:12px">${esc(r.id)}</b></div></div>
+ <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">${r.email?`<a class="btn line" href="mailto:${esc(r.email)}">Email</a>`:''}${r.phone?`<a class="btn line" href="tel:${esc(r.phone)}">Call</a>`:''}<button class="btn go" id="dClose">Close</button></div>`;
+ $('dlg').classList.add('on');$('dClose').onclick=()=>$('dlg').classList.remove('on')}
+function csv(){const head=['Name','Email','Contact number','Date of birth','Age','Height (cm)','Weight (kg)','Joined','Last active','Focus hours','Trees','Tasks done','Workouts','Days with every habit','Town items'];
+ const cell=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+ const lines=[head,...list().map(r=>[r.name,r.email,phone(r.phone),r.dob,ageOf(r.dob),r.height_cm,r.weight_kg,r.created_at&&r.created_at.slice(0,10),r.last&&r.last.slice(0,16).replace('T',' '),(r.s.focus/60).toFixed(1),r.s.trees,r.s.tasks,r.s.workouts,r.s.habitDays,r.s.town])].map(l=>l.map(cell).join(','));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+lines.join('\n')],{type:'text/csv'}));a.download=`discipline-creator-members-${new Date().toISOString().slice(0,10)}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+let started=false;
+async function start(user){
+ if(!user){show('login');$('out').hidden=true;$('who').textContent='';return}
+ $('who').textContent=user.email||'';$('out').hidden=false;
+ let ok=false;try{ok=(await FS.collection('admins').doc(user.uid).get()).exists}catch(e){}
+ if(!ok){msg('Not an admin',`This account is not on the admin list. In the Firebase console, open Firestore Database, make a collection called admins, and add a document whose ID is this account's User UID: ${user.uid}`);return}
+ show('app');load()}
+AU.onAuthStateChanged(u=>start(u));
+$('lf').onsubmit=async e=>{e.preventDefault();$('lerr').textContent='';try{await AU.signInWithEmailAndPassword($('le').value.trim().toLowerCase(),$('lp').value)}catch(er){$('lerr').textContent=/invalid-credential|wrong-password|user-not-found/.test(er.code||'')?'That email or password is not right.':(er.message||'Sign in failed.')}};
+$('lg').onclick=async()=>{$('lerr').textContent='';try{await AU.signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(er){$('lerr').textContent=er.message||'Sign in failed.'}};
+$('out').onclick=async()=>{await AU.signOut();location.reload()};
+$('q').oninput=draw;$('sort').onchange=draw;$('reload').onclick=load;$('csv').onclick=csv;
+$('rows').onclick=e=>{const tr=e.target.closest('tr[data-id]');if(tr)detail(tr.dataset.id)};
+$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').classList.remove('on')};
+addEventListener('keydown',e=>{if(e.key==='Escape')$('dlg').classList.remove('on')});
+})();
+</script>
+</body>
+</html>
