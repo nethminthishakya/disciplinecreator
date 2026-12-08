@@ -4,7 +4,7 @@
    These values are safe to put on the website: your Firestore rules decide what each person can see. */
 window.DC_CONFIG = {
   firebase: {
-    apiKey: "AIzaSyA_8Vlb2DP1r3pFDEqzb-pqXSdhFvpNNYs","AIzaSyA_8Vlb2DP1r3pFDEqzb-pqXSdhFvpNNYs",
+    apiKey: "AIzaSyA_8Vlb2DP1r3pFDEqzb-pqXSdhFvpNNYs",
     authDomain: "discipline-creator.firebaseapp.com",
     projectId: "discipline-creator",
     storageBucket: "discipline-creator.firebasestorage.app",
