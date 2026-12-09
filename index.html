@@ -114,6 +114,9 @@ input[type=range]{width:100%;accent-color:var(--leaf2);height:40px}
 .music{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
 .am{background:linear-gradient(135deg,#fa2d48,#a83279);color:#fff;border:0}.am .note{color:#ffe3ea;font-size:14px}
 .am .btn{background:#fff;color:#c0193a}
+.mapp{color:#fff;border:0}.mapp .btn{background:#fff}.mtabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}.mtabs button{border:2px solid #ffffff8c;background:transparent;color:#fff;font:800 13px Nunito,sans-serif;padding:5px 11px;border-radius:99px;cursor:pointer}.mtabs button[aria-pressed=true]{background:#fff;border-color:#fff;color:#c0193a}
+.spot{background:linear-gradient(135deg,#1ed760,#0e6a2f)}.spot .note{color:#e3fbe9;font-size:14px}.spot .btn,.spot .mtabs button[aria-pressed=true]{color:#11823b}
+.ytm{background:linear-gradient(135deg,#ff3d3d,#7a0a15)}.ytm .note{color:#ffe1e1;font-size:14px}.ytm .btn,.ytm .mtabs button[aria-pressed=true]{color:#c4111f}
 .songs{list-style:none;margin:8px 0 0;padding:0;max-height:120px;overflow:auto;font-size:14px}
 .songs li{padding:6px 8px;border-radius:8px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .songs li.on{background:var(--sel);font-weight:800}
@@ -336,14 +339,14 @@ button.u{cursor:pointer}button.u:hover{border-color:var(--leaf2)}
   <details class="note"><summary>How to install</summary><ol><li>Tap <b>Download Focus Guard</b> and open the file.</li><li>If your phone asks, let your browser install apps.</li><li>Open Focus Guard and tap <b>Allow</b> on each step. If Android says “Restricted setting”, open <b>App info</b>, tap <b>⋮</b> at the top right, choose <b>Allow restricted settings</b>, then try again.</li><li>Come back here, tick <b>Use Focus Guard when I plant</b>, and plant a tree.</li></ol><p>Focus Guard is not on the Play Store yet, so your phone may warn you before installing. It has no internet access, does not read your messages and does not send anything anywhere.</p></details>
  </div>
  <div class="music">
-  <div class="card am"><h3>Apple Music</h3><p class="note">Start your playlist in Apple Music, then come back and plant. On a phone it opens the Music app.</p>
-   <div class="row"><a class="btn sm" href="https://music.apple.com/search?term=lofi%20focus" target="_blank" rel="noopener">Focus playlists</a><a class="btn sm" href="https://music.apple.com/" target="_blank" rel="noopener">Open Apple Music</a></div></div>
+  <div class="card mapp am" id="mApp"><h3>Music</h3><div class="mtabs" id="mTabs" role="group" aria-label="Music app"><button type="button" data-ma="apple">Apple Music</button><button type="button" data-ma="spotify">Spotify</button><button type="button" data-ma="ytm">YouTube Music</button></div><p class="note" id="mAppP">Start your playlist in Apple Music, then come back and plant. On a phone it opens the Music app.</p>
+   <div class="row"><a class="btn sm" id="mAppS" href="https://music.apple.com/search?term=lofi%20focus" target="_blank" rel="noopener">Focus playlists</a><a class="btn sm" id="mAppO" href="https://music.apple.com/" target="_blank" rel="noopener">Open Apple Music</a></div></div>
   <div class="card"><h3>Nature sounds</h3><p class="note">Made right here, no internet needed.</p><div class="chips" id="amb" style="margin-top:10px"></div><input type="range" id="vol" min="0" max="100" value="50" aria-label="Nature sound volume"></div>
   <div class="card"><h3>Your songs</h3><p class="note">Pick music files from your device. They stay on your device.</p>
    <span class="btn quit sm file" style="margin-top:10px">Add songs<input type="file" id="files" accept="audio/*" multiple aria-label="Add songs"></span>
    <ul class="songs" id="songs"></ul><audio id="player" controls hidden></audio></div>
  </div>
- <p class="note">Deep focus tip: start Apple Music before you plant. Leaving the app for more than 10 seconds withers the tree, or turn deep focus off.</p>
+ <p class="note">Deep focus tip: start your music before you plant. Leaving the app for more than 10 seconds withers the tree, or turn deep focus off. With Focus Guard the music keeps playing; to open your music app while a tree grows, allow it in Focus Guard.</p>
 </section>
 
 <section class="band view" id="v-brain" hidden>
@@ -993,6 +996,14 @@ document.addEventListener('visibilitychange',()=>{const r=S.run;if(!r||!r.strict
  if(document.hidden){if(!r.ask&&!r.hid){r.hid=Date.now();save();nudge('Your tree is still growing','Come back within 10 seconds or it withers. Calls are fine.')}}
  else{keepAwake(true);backFrom()}});
 
+/* ---------- music apps: Apple Music, Spotify, YouTube Music ---------- */
+const MAPPS={apple:{n:'Apple Music',app:'the Music app',s:'https://music.apple.com/search?term=lofi%20focus',o:'https://music.apple.com/',c:'am'},
+ spotify:{n:'Spotify',app:'the Spotify app if you have it',s:'https://open.spotify.com/search/lofi%20focus',o:'https://open.spotify.com/',c:'spot'},
+ ytm:{n:'YouTube Music',app:'the YouTube Music app if you have it',s:'https://music.youtube.com/search?q=lofi+focus',o:'https://music.youtube.com/',c:'ytm'}};
+function drawMApp(){const k=MAPPS[S.musicApp]?S.musicApp:'apple',m=MAPPS[k];$('mApp').className='card mapp '+m.c;
+ $('mAppP').textContent=`Start your playlist in ${m.n}, then come back and plant. On a phone it opens ${m.app}.`;$('mAppS').href=m.s;$('mAppO').href=m.o;$('mAppO').textContent='Open '+m.n;
+ document.querySelectorAll('#mTabs [data-ma]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ma===k)))}
+$('mTabs').onclick=e=>{const b=e.target.closest('[data-ma]');if(!b)return;S.musicApp=b.dataset.ma;save();drawMApp()};
 /* ---------- sound ---------- */
 let ac,amb=null,nodes=[],master;
 const getAC=()=>{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();return ac};
@@ -2419,7 +2430,7 @@ function renderAll(){renderTop();drawTbar();drawSetup();drawFace();show()}
 if(S.run){const r=S.run;
  if(r.strict&&r.hid&&Date.now()-r.hid>10000){renderAll();finish(false,'You left the page while the tree was growing.')}
  else{delete r.hid;if(Date.now()>=r.end){renderAll();finish(true)}}}
-drawAmb();drawSongs();mmNew();renderAll();drawGuard();hashCmd();
+drawAmb();drawSongs();drawMApp();mmNew();renderAll();drawGuard();hashCmd();
 bootAuth();
 if(S.run&&S.run.strict&&!S.run.guard){if(S.run.hid)backFrom();else if(S.run.ask)askAway(S.run,S.run.ask*1000);else keepAwake(true)}
 setInterval(()=>{const r=S.run;if(r){if(r.hid&&!document.hidden)backFrom();if(r.ask){if(!document.hidden&&!$('modal').classList.contains('on'))askAway(r,r.ask*1000)}else if(!r.hid&&S.run===r){if(Date.now()>=r.end)finish(true);else drawFace()}}remCheck();alarmCheck()},1000);
