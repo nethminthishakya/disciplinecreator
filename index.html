@@ -43,7 +43,7 @@ body.locked{overflow:hidden}
 .mep{display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none;padding-left:5px}
 .prow{display:flex;gap:14px;align-items:center}.pav img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}.pav svg{width:30px;height:30px}.pav.big{width:76px;height:76px;font-size:32px}.mep i,.aacc i{overflow:hidden}.mep i img,.aacc i img{width:100%;height:100%;object-fit:cover}
 .phf{display:flex;gap:14px;align-items:center;margin:8px 0 2px}.phf b{display:block}.phf .file{position:relative;overflow:hidden}.phf .file input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.aok{color:var(--leaf2);font-weight:700;font-size:14px;margin:10px 0 0}.aok:empty{display:none}.gbtn{background:#fff;color:#1f1f1f;border:2px solid var(--line);gap:12px}.gbtn svg{width:22px;height:22px}.aor{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px;font-weight:700;margin:14px 0 2px}.aor:before,.aor:after{content:'';flex:1;height:1px;background:var(--line)}
+.aok{color:var(--leaf2);font-weight:700;font-size:14px;margin:10px 0 0}.aok:empty{display:none}.abtn{background:#000;color:#fff;border:2px solid #000;margin-top:8px}.gbtn{background:#fff;color:#1f1f1f;border:2px solid var(--line);gap:12px}.gbtn svg{width:22px;height:22px}.aor{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px;font-weight:700;margin:14px 0 2px}.aor:before,.aor:after{content:'';flex:1;height:1px;background:var(--line)}
 .tog.acons{align-items:flex-start;gap:10px;margin-top:14px;font-size:14px;font-weight:600;color:var(--ink)}.acons input{margin-top:3px;width:20px;height:20px;flex:none}.acons a,.afoot a{color:inherit}.fpriv{color:var(--mute);margin-right:10px}
 .pav{width:56px;height:56px;border-radius:50%;background:var(--leaf2);color:#fff;display:grid;place-items:center;font:800 26px "Baloo 2",sans-serif;flex:none}.pname{font:800 24px "Baloo 2",sans-serif}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}.pgrid div{background:var(--bg);border-radius:14px;padding:10px 12px}.pgrid span{display:block;font-size:12px;color:var(--mute);font-weight:700}.pgrid b{overflow-wrap:anywhere}
@@ -83,6 +83,7 @@ input[type=range]{width:100%;accent-color:var(--leaf2);height:40px}
 .island svg{display:block;width:100%;height:auto;max-height:72vh}
 .cap{position:absolute;left:14px;bottom:12px;font-size:14px;font-weight:700;color:#2d4a38;background:#ffffffb0;padding:4px 12px;border-radius:99px}
 .night .cap{color:#dfe9ff;background:#0008}
+.iwrap{position:relative}.gturn{position:absolute;left:12px;top:12px;display:flex;gap:6px}.gturn button{width:32px;height:32px;border-radius:50%;border:0;background:#ffffffb8;color:#14213d;font:800 18px/1 Nunito,sans-serif;box-shadow:0 2px 8px #0002;cursor:pointer;opacity:.6;padding:0}.gturn button:hover,.gturn button:focus-visible{opacity:1}
 .bob{animation:bob 2.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-2px)}}
 .cloud{animation:drift 60s linear infinite alternate}@keyframes drift{to{transform:translateX(60px)}}
 .missions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
@@ -215,6 +216,11 @@ button.u{cursor:pointer}button.u:hover{border-color:var(--leaf2)}
 .exf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}.exf .w{grid-column:1/-1}
 .qr{width:min(260px,100%);height:auto;display:block;margin:8px auto;border-radius:8px}
 .alt{font:800 26px "Baloo 2",sans-serif}.it.off{opacity:.55}
+.camv{display:block;width:100%;max-height:42vh;border-radius:16px;background:#000;margin:10px 0;object-fit:cover}.rthumb{display:block;width:120px;height:120px;object-fit:cover;border-radius:18px;border:4px solid #fff;margin:8px auto 12px;box-shadow:0 6px 18px #0003}#rCam{margin-bottom:8px}
+.othumbs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}.othumbs img{width:84px;height:84px;object-fit:cover;border-radius:14px;border:2px solid var(--line)}.alok{color:#2f7d42;font-weight:800}.albad{color:#b5304a;font-weight:800}#alCode details{margin-top:14px}#alCode summary{cursor:pointer;font-weight:700}#alObjName{width:100%;margin:6px 0 10px}
+.guardc{margin-top:18px}.guardc ol{padding-left:20px;margin:6px 0}.guardc li{margin:4px 0}.guardc details{margin-top:12px}.guardc summary{cursor:pointer;font-weight:700}
+.rmf{display:flex;flex-direction:column;gap:10px;margin-top:6px}.rmf .row{gap:8px;flex-wrap:wrap;align-items:center}.rmf input[type=text]{width:100%}.rmf .aerr:empty{display:none}.rmf .row .l{margin:0}
+.rmi .nm,.rmn .nm{min-width:0}.rmi .nm small,.rmn .nm small{display:block;white-space:normal;font-weight:600;margin-top:2px}.rmi .nm{cursor:pointer}.rmn .alt{font-size:20px;min-width:72px}.rtag{display:inline-block;font-size:11px;font-weight:800;padding:1px 7px;border-radius:99px;background:#e8f2e1;color:#2f7d42;margin-right:4px}.rtag.t{background:#e6eef9;color:#2b5d9b}.rtag.a{background:#fbe7e3;color:#b5304a}
 .ringo{position:fixed;inset:0;z-index:30;background:#b5304a;display:grid;place-items:center;padding:20px;color:#fff;animation:pulse 1.1s ease-in-out infinite}
 @keyframes pulse{50%{background:#d9485f}}
 .ringbox{max-width:380px;width:100%;text-align:center}.ringbox .rtime{font:800 72px "Baloo 2",sans-serif;line-height:1}
@@ -225,7 +231,12 @@ button.u{cursor:pointer}button.u:hover{border-color:var(--leaf2)}
 .town{position:relative;border-radius:26px;overflow:hidden;background:linear-gradient(#7cc4dc 0%,#a9d6e5 30%,#eef3f1 70%,#ffffff 100%);}
 .town canvas{display:block;width:100%;aspect-ratio:16/10;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.town canvas:active{cursor:grabbing}
 .tzoom{position:absolute;left:14px;bottom:14px;display:flex;gap:6px}.tzoom button{min-width:44px;height:44px;border-radius:12px;border:0;background:#ffffffe6;color:#14213d;font:800 20px Nunito,sans-serif;box-shadow:0 4px 12px #0002;cursor:pointer;padding:0 12px}.tzoom button:nth-child(n+3){font-size:14px}
-@media(max-width:760px){.town canvas{aspect-ratio:auto;height:70vh}.tzoom{top:12px;bottom:auto;left:12px}}
+@media(max-width:760px){.town canvas{aspect-ratio:auto;height:70vh}.tzoom{top:12px;bottom:auto;left:12px;right:12px;flex-wrap:wrap;gap:5px}.tzoom button{min-width:38px;height:38px;padding:0 9px;font-size:18px;border-radius:11px}.tzoom button:nth-child(n+3){font-size:13px}}
+.tzoom button.ic{font-size:20px!important;padding:0}
+.tani{margin-top:14px}.tani h3{font-size:18px}.anl{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}@media(max-width:560px){.anl{grid-template-columns:1fr 1fr}.an{flex-direction:column;align-items:flex-start;gap:4px}.an svg{width:48px;height:38px}}.an{display:flex;gap:10px;align-items:center;padding:8px 10px;border:2px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit;min-height:60px}.an:hover{border-color:var(--leaf2)}.an svg{width:54px;height:44px;flex:none}.an>span{flex:1;min-width:0}.an b{display:block;font-size:14px}.an small{display:block;color:var(--mute);font-size:12px;line-height:1.3}.an .pb{display:block;height:5px;border-radius:3px;background:var(--line);margin-top:5px;overflow:hidden}.an .pb i{display:block;height:100%;background:var(--leaf2)}.an.on{border-color:#b9dcae;background:#f3faef}.an.on small{color:#2f7d42;font-weight:700}
+.anico svg{width:130px;height:auto;display:block;margin:2px auto 6px}
+.tzoom.trot{top:auto!important;left:auto!important;right:14px!important;bottom:14px!important;flex-wrap:nowrap}.trot button{opacity:.9}.town:has(#tAct:not([hidden])) .tzoom.trot{bottom:78px!important}
+.town canvas{transform-origin:50% 50%}
 .tb,.tl{cursor:pointer}.tb:hover{filter:brightness(1.05)}
 .tpanel{position:absolute;top:14px;right:14px;bottom:14px;width:min(330px,42%);background:#14213d;color:#dfe7f3;border-radius:18px;padding:18px 20px;overflow:auto;transform:translateX(115%);transition:transform .45s cubic-bezier(.2,.8,.2,1);box-shadow:0 20px 40px #0003}
 .tpanel.on{transform:none}
@@ -263,14 +274,14 @@ button.u{cursor:pointer}button.u:hover{border-color:var(--leaf2)}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="dcLogo" viewBox="0 0 512 512"><defs><linearGradient id="dcG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b6a4f"/><stop offset="1" stop-color="#173f2f"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#dcG)"/><circle cx="132" cy="134" r="36" fill="#ffc145"/><g transform="translate(176.3 265.6)"><polygon points="-79.7,46.0 0.0,92.0 0.0,18.4 -79.7,-27.6" fill="#9fd07e"/><polygon points="79.7,46.0 0.0,92.0 0.0,18.4 79.7,-27.6" fill="#6fae57"/><polygon points="0.0,-73.6 79.7,-27.6 0.0,18.4 -79.7,-27.6" fill="#d9f2c7"/><rect x="-2.5" y="-41.6" width="5" height="14" fill="#2e8b57"/><path d="M0.0 -37.6 Q-5.6 -53.5 -22.0 -57.6 Q-16.4 -41.7 0.0 -37.6Z" fill="#2e8b57"/><path d="M0.0 -39.6 Q16.1 -42.4 22.0 -57.6 Q5.9 -54.8 0.0 -39.6Z" fill="#3fa66a"/><polygon points="0.0,92.0 79.7,138.0 79.7,4.6 0.0,-41.4" fill="#7cc06a"/><polygon points="159.3,92.0 79.7,138.0 79.7,4.6 159.3,-41.4" fill="#58a04f"/><polygon points="79.7,-87.4 159.3,-41.4 79.7,4.6 0.0,-41.4" fill="#b5e48c"/><rect x="75.7" y="-75.4" width="8" height="34" fill="#6e4527"/><circle cx="79.7" cy="-87.4" r="26" fill="#2e8b57"/><circle cx="69.7" cy="-95.4" r="13" fill="#3fa66a"/><polygon points="79.7,138.0 159.3,184.0 159.3,-9.2 79.7,-55.2" fill="#f0a92e"/><polygon points="239.0,138.0 159.3,184.0 159.3,-9.2 239.0,-55.2" fill="#d98d1c"/><polygon points="159.3,-101.2 239.0,-55.2 159.3,-9.2 79.7,-55.2" fill="#ffc145"/><rect x="153.3" y="-111.2" width="12" height="56" fill="#6e4527"/><circle cx="159.3" cy="-135.2" r="44" fill="#1f7a46"/><circle cx="142.3" cy="-149.2" r="24" fill="#2e9b5a"/><circle cx="179.3" cy="-123.2" r="18" fill="#278f52"/></g></symbol></svg>
 <header class="top">
  <div class="tr"><a class="logo" href="#garden" aria-label="Discipline Creator home"><svg class="lmark" viewBox="0 0 512 512" aria-hidden="true"><use href="#dcLogo"/></svg><div class="brand"><h1>Discipline Creator<span>.</span></h1><small class="pby">Powered by <b>NTK</b></small></div></a><div class="pills"><a class="pill mep" id="meBtn" href="#options" hidden><i id="meI"></i><span id="meN"></span></a><span class="pill" id="streak"></span><span class="pill" id="count"></span></div></div>
- <nav id="nav"><a href="#garden">Garden</a><a href="#town">Town</a><a href="#focus">Focus</a><a href="#brain">Brain games</a><a href="#gym">Gym</a><a href="#habits">Habits</a><a href="#tasks">Tasks</a><a href="#month">Month</a><a href="#options">Settings</a></nav>
+ <nav id="nav"><a href="#garden">Garden</a><a href="#town">Town</a><a href="#focus">Focus</a><a href="#brain">Brain games</a><a href="#gym">Gym</a><a href="#habits">Habits</a><a href="#tasks">Tasks</a><a href="#reminders">Reminders</a><a href="#alarm">Alarm</a><a href="#month">Month</a><a href="#options">Settings</a></nav>
 </header>
 <div class="tbar" id="tbar"></div>
 
 <main>
 <section class="band view" id="v-garden">
- <div class="gbar"><div class="row"><button class="chip" id="rotL" aria-label="Turn left">⟲ Turn</button><input type="range" id="rot" min="0" max="359" value="45" aria-label="Turn the garden" style="width:150px"><button class="chip" id="rotR" aria-label="Turn right">Turn ⟳</button></div><div class="chips"><button class="chip" id="mExpand">Expand land</button><button class="chip" id="mBuild">Build village</button><button class="chip" id="mEdit">Edit</button></div></div>
- <div class="island" id="island"></div>
+ <div class="gbar"><div class="chips"><button class="chip" id="mExpand">Expand land</button><button class="chip" id="mBuild">Build village</button><button class="chip" id="mEdit">Edit</button></div></div>
+ <div class="iwrap"><div class="island" id="island"></div><div class="gturn"><button id="rotL" aria-label="Turn the garden left" title="Turn left">⟲</button><button id="rotR" aria-label="Turn the garden right" title="Turn right">⟳</button></div></div>
  <div class="card editp" id="editP" hidden></div>
  <div class="missions" id="missions"></div>
  <div class="stats" id="stats"></div>
@@ -279,10 +290,11 @@ button.u{cursor:pointer}button.u:hover{border-color:var(--leaf2)}
 
 <section class="band view" id="v-town" hidden>
  <div id="tMap">
-  <div class="fhead"><h2>Town</h2><p class="note" id="tHint" style="margin:0">Drag to move around, pinch or scroll to zoom. Tap any house, building or vehicle to go inside. Your own buildings open and fill up as you use the app.</p></div>
+  <div class="fhead"><h2>Town</h2><p class="note" id="tHint" style="margin:0">Drag to move around, pinch or scroll to zoom, twist with two fingers to turn the map (on a computer: Q / E, or drag with the right mouse button). Tap any house, building or vehicle to go inside. Your own buildings open and fill up as you use the app.</p></div>
   <div class="card tprog" id="tProg"></div>
   <div class="tnew" id="tNew" hidden></div>
-  <div class="town"><canvas id="tCv" role="img" aria-label="Map of your town. Drag to move, pinch or scroll to zoom, tap a building or vehicle."></canvas><div class="tzoom"><button id="tzIn" aria-label="Zoom in">+</button><button id="tzOut" aria-label="Zoom out">−</button><button id="tzHome">Downtown</button><button id="tzAll">Whole town</button></div><div class="joy" id="tJoy" hidden aria-label="Joystick"><div id="tKnob"></div></div><div class="tact" id="tAct" hidden></div><div class="tpanel" id="tPanel"></div></div>
+  <div class="town"><canvas id="tCv" role="img" aria-label="Map of your town. Drag to move, pinch or scroll to zoom, twist to turn, tap a building, vehicle or animal."></canvas><div class="tzoom"><button id="tzIn" aria-label="Zoom in">+</button><button id="tzOut" aria-label="Zoom out">−</button><button id="tzHome">Downtown</button><button id="tzAll">Whole town</button></div><div class="tzoom trot"><button id="tzRotL" class="ic" aria-label="Turn the map left" title="Turn left (Q)">⟲</button><button id="tzRotR" class="ic" aria-label="Turn the map right" title="Turn right (E)">⟳</button></div><div class="joy" id="tJoy" hidden aria-label="Joystick"><div id="tKnob"></div></div><div class="tact" id="tAct" hidden></div><div class="tpanel" id="tPanel"></div></div>
+  <div class="card tani" id="tAni"></div>
  </div>
  <div id="tInside" hidden>
   <div class="fhead"><div class="row"><button class="btn quit sm" id="rBack">← Town</button><h2 id="rTitle" style="margin:0"></h2></div></div>
@@ -309,12 +321,19 @@ button.u{cursor:pointer}button.u:hover{border-color:var(--leaf2)}
     <div class="sp" id="species"></div>
     <div class="row" style="margin-top:12px">
      <select id="tag" aria-label="Tag"><option>Study</option><option>Work</option><option>Reading</option><option>Exercise</option><option>Other</option></select>
-     <label class="tog"><input type="checkbox" id="strict"> Strict mode</label>
+     <label class="tog"><input type="checkbox" id="strict"> Deep focus</label>
     </div>
    </div>
    <div class="row"><button class="btn go" id="plant">Plant</button><button class="btn quit" id="quit" hidden>Give up</button></div>
    <div class="note" id="hint"></div>
   </div>
+ </div>
+ <div class="card guardc" id="guardC" hidden>
+  <h3>Block other apps on this phone</h3>
+  <p class="note">Install the free <b>Focus Guard</b> app once and give it the access it asks for. Then, while your tree grows, your phone shows only your tree. Phone calls and messages still work.</p>
+  <label class="tog"><input type="checkbox" id="useGuard"> Use Focus Guard when I plant</label>
+  <div class="row" style="margin-top:10px"><a class="btn go sm" id="guardDl" href="#" rel="noopener">Download Focus Guard</a><button type="button" class="btn quit sm" id="guardOpen">Open Focus Guard</button></div>
+  <details class="note"><summary>How to install</summary><ol><li>Tap <b>Download Focus Guard</b> and open the file.</li><li>If your phone asks, let your browser install apps.</li><li>Open Focus Guard and tap <b>Allow</b> on each step. If Android says “Restricted setting”, open <b>App info</b>, tap <b>⋮</b> at the top right, choose <b>Allow restricted settings</b>, then try again.</li><li>Come back here, tick <b>Use Focus Guard when I plant</b>, and plant a tree.</li></ol><p>Focus Guard is not on the Play Store yet, so your phone may warn you before installing. It has no internet access, does not read your messages and does not send anything anywhere.</p></details>
  </div>
  <div class="music">
   <div class="card am"><h3>Apple Music</h3><p class="note">Start your playlist in Apple Music, then come back and plant. On a phone it opens the Music app.</p>
@@ -324,7 +343,7 @@ button.u{cursor:pointer}button.u:hover{border-color:var(--leaf2)}
    <span class="btn quit sm file" style="margin-top:10px">Add songs<input type="file" id="files" accept="audio/*" multiple aria-label="Add songs"></span>
    <ul class="songs" id="songs"></ul><audio id="player" controls hidden></audio></div>
  </div>
- <p class="note">Strict mode tip: start Apple Music before you plant. Leaving this tab for more than 10 seconds withers the tree, or turn strict mode off.</p>
+ <p class="note">Deep focus tip: start Apple Music before you plant. Leaving the app for more than 10 seconds withers the tree, or turn deep focus off.</p>
 </section>
 
 <section class="band view" id="v-brain" hidden>
@@ -342,7 +361,7 @@ button.u{cursor:pointer}button.u:hover{border-color:var(--leaf2)}
 </section>
 
 <section class="band view" id="v-gym" hidden>
- <div class="fhead"><h2>Gym</h2><div class="chips" id="gTabs"><button class="chip" data-gt="today">Today</button><button class="chip" data-gt="plan">Schedule</button><button class="chip" data-gt="alarm">Alarm</button></div></div>
+ <div class="fhead"><h2>Gym</h2><div class="chips" id="gTabs"><button class="chip" data-gt="today">Today</button><button class="chip" data-gt="plan">Schedule</button></div></div>
  <div id="gt-today">
   <div class="card"><h3 id="gtTitle"></h3><div id="gtBody"></div></div>
   <h3 class="sh">This week</h3><div class="wgrid" id="gWeekRO"></div>
@@ -353,16 +372,6 @@ button.u{cursor:pointer}button.u:hover{border-color:var(--leaf2)}
   <div class="fhead" style="margin-top:22px"><h3 class="sh" style="margin:0">Workouts</h3><button class="btn go sm" id="wNew">+ New workout</button></div>
   <div class="chips" id="wSugg" style="margin-bottom:12px"></div>
   <div id="wList" class="wlist"></div>
- </div>
- <div id="gt-alarm" hidden>
-  <p class="sub">An alarm that keeps ringing until you get up and scan your code.</p>
-  <button class="btn go sm" id="alSound" hidden>Tap to let alarms make sound</button>
-  <div class="two">
-   <div class="card"><h3>Alarms</h3><div class="list" id="alList"></div>
-    <form id="alAdd" class="gf"><input type="time" id="alTime" required aria-label="Alarm time"><input type="text" id="alLabel" placeholder="Label, e.g. Gym" aria-label="Label"><span class="l w" style="margin:6px 0 0">Days (none chosen = every day)</span><div class="chips w" id="alDays"></div><button class="btn go sm w">Add alarm</button></form></div>
-   <div class="card"><h3>Scan to stop</h3><div id="alCode"></div></div>
-  </div>
-  <p class="note" style="margin-top:14px">Important: a web page can only ring while Discipline Creator is open on this device with the screen on. Keep it open and plugged in at night. If you install Discipline Creator as a desktop app, it also shows a notification.</p>
  </div>
 </section>
 
@@ -399,6 +408,38 @@ button.u{cursor:pointer}button.u:hover{border-color:var(--leaf2)}
   <div class="card alert"><h3>Reminders</h3><div id="alerts"></div></div>
  </div>
 </section>
+<section class="band view" id="v-reminders" hidden>
+ <h2>Reminders</h2><p class="sub">Set reminders for anything you want to remember: water, study, gym, medicine, sleep. At the right time you hear a sound and see a message.</p>
+ <div class="two">
+  <div class="card"><h3 id="rmH">Your reminders</h3><div class="list" id="rmList"></div>
+   <form id="rmAdd" class="rmf" novalidate>
+    <span class="l" id="rmFormH">Add a reminder</span>
+    <input type="text" id="rmText" placeholder="What to remember, e.g. Drink water" aria-label="What to remember" maxlength="80">
+    <div class="row"><input type="time" id="rmTime" aria-label="Time"><select id="rmRep" aria-label="Repeat"><option value="once">Once</option><option value="daily" selected>Every day</option><option value="days">On chosen days</option><option value="every">Every few hours</option></select></div>
+    <div class="row" id="rmOnceW"><span class="l">Date</span><input type="date" id="rmDate" aria-label="Date"></div>
+    <div id="rmDaysW"><span class="l">Days</span><div class="chips" id="rmDays"></div></div>
+    <div class="row" id="rmEveryW"><span class="l">Every</span><select id="rmEvery" aria-label="How often"><option value="0.5">30 minutes</option><option value="1">1 hour</option><option value="2" selected>2 hours</option><option value="3">3 hours</option><option value="4">4 hours</option></select><span class="l">until</span><input type="time" id="rmUntil" value="20:00" aria-label="Until"></div>
+    <p class="aerr" id="rmErr" role="alert"></p>
+    <div class="row"><button class="btn go sm" id="rmSave">Add reminder</button><button type="button" class="btn quit sm" id="rmCancel" hidden>Cancel</button></div>
+   </form>
+  </div>
+  <div class="card"><h3>Coming up</h3><div class="list" id="rmNext"></div>
+   <h3 style="margin-top:18px">Quick ideas</h3><p class="note" style="margin:2px 0 8px">Tap one to fill in the form, then change it if you like.</p><div class="chips" id="rmIdeas"></div>
+   <div class="note" id="rmNote" style="margin-top:16px"></div>
+  </div>
+ </div>
+</section>
+<section class="band view" id="v-alarm" hidden>
+ <h2>Alarm</h2>
+  <p class="sub">An alarm that keeps ringing until you get out of bed and scan something you chose, like the kettle in the kitchen or a picture on the wall.</p>
+  <button class="btn go sm" id="alSound" hidden>Tap to let alarms make sound</button>
+  <div class="two">
+   <div class="card"><h3>Alarms</h3><div class="list" id="alList"></div>
+    <form id="alAdd" class="gf"><input type="time" id="alTime" required aria-label="Alarm time"><input type="text" id="alLabel" placeholder="Label, e.g. Gym" aria-label="Label"><span class="l w" style="margin:6px 0 0">Days (none chosen = every day)</span><div class="chips w" id="alDays"></div><button class="btn go sm w">Add alarm</button></form></div>
+   <div class="card"><h3>What you scan to stop it</h3><div id="alCode"></div></div>
+  </div>
+  <p class="note" style="margin-top:14px">Important: a web page can only ring while Discipline Creator is open on this device with the screen on. Keep it open and plugged in at night. If you install Discipline Creator as a desktop app, it also shows a notification.</p>
+</section>
 <section class="band view" id="v-options" hidden>
  <h2>Settings and unlocks</h2><p class="sub">Focus time unlocks new trees and garden items. It is also what you spend on land and village buildings. Everything you can use shows in colour.</p>
  <h3 class="sh" style="margin-top:10px">Your profile</h3><div class="card" id="pCard"></div>
@@ -410,7 +451,7 @@ button.u{cursor:pointer}button.u:hover{border-color:var(--leaf2)}
  <h3 class="sh">Garden items</h3><p class="note" style="margin-top:-4px">Unlocked items can be won from the daily missions. The number shows how many you own.</p><div class="ugrid" id="uDeco"></div>
  <h3 class="sh">Reset</h3>
  <div class="card"><p class="note" style="margin:0 0 10px">Start over clears all your progress but keeps your account. Delete account removes your account, profile and progress for good. To use either one, confirm it is you with your password, or with Google if you joined with Google.</p>
-  <p class="note" id="rsGo" hidden style="margin:0">You will confirm with your Google account.</p><label class="fl" id="rsPwL" for="rsPw" style="margin-top:0">Your password<input id="rsPw" type="password" autocomplete="current-password" style="max-width:320px"></label><p class="aerr" id="rsErr" role="alert"></p>
+  <p class="note" id="rsGo" hidden style="margin:0">You will confirm with the Google or Apple account you signed in with.</p><label class="fl" id="rsPwL" for="rsPw" style="margin-top:0">Your password<input id="rsPw" type="password" autocomplete="current-password" style="max-width:320px"></label><p class="aerr" id="rsErr" role="alert"></p>
   <div class="row" style="margin-top:8px"><button class="btn quit sm" id="rsReset">Start over</button><button class="btn sm danger" id="rsDel">Delete account</button></div></div>
  <h3 class="sh">Preferences</h3>
  <div class="card"><span class="l">Sky</span><div class="chips" id="pSky"></div>
@@ -419,8 +460,10 @@ button.u{cursor:pointer}button.u:hover{border-color:var(--leaf2)}
 </main>
 <footer class="foot"><a href="privacy.html" class="fpriv">Privacy</a><svg class="fmark" viewBox="0 0 512 512" aria-hidden="true"><use href="#dcLogo"/></svg><span><b>Discipline Creator</b> · Powered by <b>NTK</b></span></footer>
 <div class="toasts" id="toasts" aria-live="polite"></div>
-<div class="ringo" id="ringO" hidden role="alertdialog" aria-labelledby="rT"><div class="ringbox"><div class="rtime" id="rT"></div><h2 id="rL"></h2><p id="rP"></p>
- <label class="btn go file" id="rScanL">Scan code to stop<input type="file" accept="image/*" capture="environment" id="rScan"></label>
+<div class="ringo" id="ringO" hidden role="alertdialog" aria-labelledby="rT"><div class="ringbox"><div class="rtime" id="rT"></div><h2 id="rL"></h2><p id="rP"></p><img id="rThumb" class="rthumb" alt="" hidden>
+ <div id="rCamBox"></div>
+ <button class="btn go" id="rCam" hidden>Scan with camera</button>
+ <label class="btn go file" id="rScanL"><span id="rScanT">Scan code to stop</span><input type="file" accept="image/*" capture="environment" id="rScan"></label>
  <button class="btn go" id="rStop">Stop alarm</button>
  <div class="row" style="justify-content:center;margin-top:10px"><button class="btn quit sm" id="rSnooze">Snooze 5 min</button><button class="btn quit sm" id="rMath">Can't scan?</button></div>
  <div id="rMathBox"></div><p id="rMsg" aria-live="polite"></p><p class="rpby"><svg class="fmark" viewBox="0 0 512 512" aria-hidden="true"><use href="#dcLogo"/></svg> Discipline Creator · Powered by NTK</p></div></div>
@@ -460,7 +503,7 @@ S.forest.forEach(t=>{if(!t.id)t.id=uid()});S.decor.forEach(d=>{if(!d.id)d.id=uid
 if(!S.land){S.land=['0,0','1,0','0,1','1,1'];[...S.forest,...S.decor].forEach(o=>{if(o.pos){o.home=[o.pos[0]-6,o.pos[1]-6];o.pos=null}})}
 if(!S.build)S.build=[];if(S.spent==null)S.spent=0;
 if(!S.habits)S.habits=DEFHAB.map(n=>({id:uid(),n}));
-let gainT=0;const save=()=>{if(!K)return;S._ts=Date.now();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}schedPush();clearTimeout(gainT);gainT=setTimeout(()=>{try{checkGain()}catch(e){}},400)};
+let gainT=0;const save=()=>{if(!K)return;S._ts=Date.now();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}schedPush();clearTimeout(gainT);gainT=setTimeout(()=>{try{checkGain()}catch(e){}try{anGain()}catch(e){}},400)};
 
 /* ---------- accounts (online, Firebase): join, sign in, reset, sync ---------- */
 const CFG=window.DC_CONFIG||{};
@@ -501,7 +544,11 @@ async function toAvatar(file){const url=URL.createObjectURL(file);try{const img=
 function wirePhoto(p){const f=$(p+'Ph');if(!f)return;const set=u=>{PH[p]=u;$(p+'Pv').innerHTML=u?`<img src="${esc(u)}" alt="" referrerpolicy="no-referrer">`:CAM;$(p+'PhL').textContent=u?'Change photo':'Add photo';$(p+'PhX').hidden=!u};
  f.onchange=async()=>{const fl=f.files[0];f.value='';if(!fl||!/^image\//.test(fl.type))return;try{set(await toAvatar(fl))}catch(e){modal('','That photo did not open','Try a different photo, saved as JPG or PNG.',[['OK','go']])}};$(p+'PhX').onclick=()=>set(null)}
 
-const GBTN=`<button type="button" class="btn gbtn aw" data-google="1"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button><div class="aor"><span>or</span></div>`;
+/* Sign in with Apple: switched off until Apple is set up in Firebase (needs a paid Apple Developer membership).
+   To switch it on later, add  appleSignIn: true  to window.DC_CONFIG in config.js. */
+const APPLE_ON=!!(window.DC_CONFIG&&window.DC_CONFIG.appleSignIn);
+const ABTN=APPLE_ON?`<button type="button" class="btn abtn aw" data-apple="1">Continue with Apple</button>`:'';
+const GBTN=`<button type="button" class="btn gbtn aw" data-google="1"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>${ABTN}<div class="aor"><span>or</span></div>`;
 const fbErr=e=>{const c=String(e&&e.code||''),m=String(e&&e.message||e||'');
  if(/network/.test(c)||/network|fetch|offline/i.test(m))return 'We could not reach the server. Check your internet connection and try again.';
  if(/too-many-requests/.test(c))return 'Too many tries. Please wait a few minutes and try again.';
@@ -518,7 +565,7 @@ const fbErr=e=>{const c=String(e&&e.code||''),m=String(e&&e.message||e||'');
 const tsMs=t=>!t?0:typeof t.toMillis==='function'?t.toMillis():+new Date(t);
 const profFrom=(id,r)=>({id,name:r.name||'',dob:r.dob||'',h:r.height_cm==null?'':+r.height_cm,w:r.weight_kg==null?'':+r.weight_kg,email:r.email||'',phone:r.phone||'',photo:r.photo||null,provider:r.provider||'password'});
 const setMe=p=>{ME=p;if(UID)lsSet('dc-me:'+UID,JSON.stringify(p));renderTop();if(!$('v-options').hidden)drawProfile()};
-const isGoogle=u=>!!(u&&u.providerData&&u.providerData.some(p=>p&&p.providerId==='google.com'))&&!(u.providerData.some(p=>p&&p.providerId==='password'));
+const isGoogle=u=>!!(u&&u.providerData&&u.providerData.some(p=>p&&(p.providerId==='google.com'||p.providerId==='apple.com')))&&!(u.providerData.some(p=>p&&p.providerId==='password'));
 /* sync: saved online about once a minute, and when the app is closed or hidden */
 let syncReady=false,pushT=0,pushing=false,dirty=false,syncState='',syncAt=0;
 function schedPush(){if(!FB||!UID)return;dirty=true;if(!syncReady||pushT)return;pushT=setTimeout(pushNow,60000)}
@@ -544,7 +591,9 @@ function openAuth(m){authMode=m;$('auth').hidden=false;document.body.classList.a
 function enterAs(uid){lsSet('dc-uid',uid);lsSet('dc-known','1');location.replace(location.pathname+'#garden');location.reload()}
 async function afterGoogle(user){let ps=null;try{ps=await FS.collection('users').doc(user.uid).get()}catch(e){}
  if(ps&&ps.exists&&ps.data().dob)return enterAs(user.uid);authUser=user;authMode='complete';drawAuth()}
-async function googleIn(){const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+const viaApple=u=>!!(u&&u.providerData&&u.providerData.some(p=>p&&p.providerId==='apple.com'));
+function mkProv(k){if(k==='apple'){const p=new firebase.auth.OAuthProvider('apple.com');p.addScope('email');p.addScope('name');return p}const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});return p}
+async function googleIn(k){const p=mkProv(k);
  try{const r=await AU.signInWithPopup(p);return afterGoogle(r.user)}
  catch(e){if(/popup-blocked|operation-not-supported/.test(e&&e.code||'')){lsSet('dc-gredir','1');return AU.signInWithRedirect(p)}throw e}}
 function drawAuth(){
@@ -558,7 +607,7 @@ function drawAuth(){
   <label class="tog acons"><input type="checkbox" id="jOk"> <span>I agree that Discipline Creator keeps these details and my app progress online so I can sign in on any device. <a href="privacy.html" target="_blank" rel="noopener">Read how my data is used</a>.</span></label>
   <p class="aerr" id="aErr" role="alert"></p><button class="btn go aw" type="submit">Create account</button></form>
   <p class="aalt">Already have an account? <button class="alink" data-am="signin">Sign in</button></p>`;
- if(m==='complete'){const u=authUser||{};h=`<h2>Finish your profile</h2><p class="asub">You are signed in with Google${u.email?` as <b>${esc(u.email)}</b>`:''}. Add a few details to finish joining.</p><form id="aForm" novalidate>${photoField('c',okPhoto(u.photoURL)?u.photoURL:null)}${bioFields('c',{name:u.displayName||'',email:u.email||''},true)}
+ if(m==='complete'){const u=authUser||{};h=`<h2>Finish your profile</h2><p class="asub">You are signed in with ${viaApple(u)?'Apple':'Google'}${u.email?` as <b>${esc(u.email)}</b>`:''}. Add a few details to finish joining.</p><form id="aForm" novalidate>${photoField('c',okPhoto(u.photoURL)?u.photoURL:null)}${bioFields('c',{name:u.displayName||'',email:u.email||''},true)}
   <label class="tog acons"><input type="checkbox" id="cOk"> <span>I agree that Discipline Creator keeps these details and my app progress online so I can sign in on any device. <a href="privacy.html" target="_blank" rel="noopener">Read how my data is used</a>.</span></label>
   <p class="aerr" id="aErr" role="alert"></p><button class="btn go aw" type="submit">Finish joining</button></form>
   <p class="aalt">Not you? <button class="alink" id="aSwitch">Use a different account</button></p>`}
@@ -595,7 +644,7 @@ function drawAuth(){
   }catch(x){busy('');err(fbErr(x))}};
 }
 $('auth').addEventListener('click',async e=>{const a=e.target.closest('[data-am]');if(a){e.preventDefault();authMode=a.dataset.am;drawAuth();return}
- const g=e.target.closest('[data-google]');if(g){if(g.disabled)return;g.disabled=true;const x=$('aErr');if(x)x.textContent='';try{await googleIn()}catch(er){const x2=$('aErr');if(x2)x2.textContent=fbErr(er)}g.disabled=false}});
+ const g=e.target.closest('[data-google],[data-apple]');if(g){if(g.disabled)return;g.disabled=true;const x=$('aErr');if(x)x.textContent='';try{await googleIn(g.dataset.apple?'apple':'google')}catch(er){const x2=$('aErr');if(x2)x2.textContent=fbErr(er)}g.disabled=false}});
 async function bootAuth(){
  if(!FB){if(!CFG.firebase||!CFG.firebase.apiKey)return openAuth('setup');if(!UID)return openAuth('offline');syncState='off';return}
  if(lsGet('dc-gredir')){lsDel('dc-gredir');try{const r=await AU.getRedirectResult();if(r&&r.user)return afterGoogle(r.user)}catch(e){openAuth('welcome');const x=$('aErr');if(x)x.textContent=fbErr(e);return}}
@@ -606,7 +655,7 @@ async function bootAuth(){
 /* profile in Settings */
 let pMode='view';
 async function reauth(pw){const u=AU.currentUser;if(!u)throw {code:'auth/requires-recent-login'};
- if(isGoogle(u))return u.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider());
+ if(isGoogle(u))return u.reauthenticateWithPopup(mkProv(viaApple(u)?'apple':'google'));
  return u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,pw))}
 function drawProfile(){const el=$('pCard');if(!el)return;if(!ME){el.innerHTML='<p class="note">Loading your profile…</p>';return}const a=ME,goo=a.provider==='google';
  if(pMode==='view')el.innerHTML=`<div class="prow">${avatar(a,'big')}<div><b class="pname">${esc(a.name)}</b><div class="note">${a.dob?`Age ${ageOf(a.dob)} · born ${esc(showDate(a.dob))}`:''}</div></div></div>
@@ -806,11 +855,10 @@ function drawGarden(){
  isl.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Your village with ${S.land.length} plots">${o}</svg><div class="cap">${S.land.length} plots · ${ok} trees · ${S.decor.length} items · ${S.build.length} buildings${wait?` · ${wait} in storage`:''}</div>`;
 }
 const redraw=()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;drawGarden()})};
-function setRot(a){rotA=((Math.round(a)%360)+360)%360;$('rot').value=rotA;redraw()}
+function setRot(a){rotA=((Math.round(a)%360)+360)%360;redraw()}
 function saveRot(){S.rot=rotA;save()}
 function turn(d){const a0=rotA,t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/380),e=k<.5?2*k*k:1-(-2*k+2)**2/2;setRot(a0+d*e);if(k<1)requestAnimationFrame(step);else saveRot()};requestAnimationFrame(step)}
 $('rotL').onclick=()=>turn(-45);$('rotR').onclick=()=>turn(45);
-$('rot').oninput=e=>setRot(+e.target.value);$('rot').onchange=saveRot;
 let drag=null;
 $('island').addEventListener('pointerdown',e=>{if(e.target.closest('svg'))drag={x:e.clientX,a:rotA,moved:false,id:e.pointerId}});
 addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>6)drag.moved=true;if(drag.moved)setRot(drag.a-dx*.5)});
@@ -899,12 +947,35 @@ function drawSetup(){
 function drawFace(){
  const r=S.run;
  if(r){const p=1-(r.end-Date.now())/(r.mins*60000);$('time').textContent=fmt(r.end-Date.now());$('tree').innerHTML=tree(r.sp,p);$('ring').style.strokeDashoffset=C*(1-Math.min(1,p));$('status').textContent=`Growing a ${SP[r.sp].n} · ${r.tag}. Stay focused.`}
- else{$('time').textContent=fmt(sel.mins*60000);$('tree').innerHTML=tree(sel.sp,1);$('ring').style.strokeDashoffset=C;$('status').textContent='Pick a tree and plant it. Stay on this tab until it grows.'}
+ else{$('time').textContent=fmt(sel.mins*60000);$('tree').innerHTML=tree(sel.sp,1);$('ring').style.strokeDashoffset=C;$('status').textContent='Pick a tree and plant it. Stay in the app until it grows.'}
  $('setup').hidden=!!r;$('plant').hidden=!!r;$('quit').hidden=!r;
- $('hint').textContent=(r?r.strict:S.strict)?'Strict mode: leave the tab for more than 10 seconds and your tree withers.':'Relaxed mode: you can switch tabs; only giving up kills the tree.';
+ const gOn=r?!!r.guard:!!(S.useGuard&&guardable());
+ $('hint').innerHTML=gOn?'<b>Focus Guard:</b> while your tree grows, other apps on this phone are blocked. Phone calls and messages still work.':(r?r.strict:S.strict)?'<b>Deep focus:</b> if you leave the app for more than 10 seconds, your tree withers. Phone calls and message alerts are fine. Your screen stays on while the tree grows.<br><small>'+(guardable()?'Want other apps blocked too? Use Focus Guard below.':'A website cannot lock your other apps. To pause them as well, use your phone\'s own tools: Focus mode in Digital Wellbeing on Android, or Screen Time on iPhone.')+'</small>':'<b>Relaxed:</b> you can switch apps; only giving up kills the tree.';
 }
+/* ---------- Focus Guard: the Android helper app that blocks other apps ---------- */
+const GUARD_PKG='site.disciplinecreator.guard',GUARD_APK='https://github.com/nethminthishakya/disciplinecreator/releases/latest/download/FocusGuard.apk';
+function guardable(){try{return /Android/i.test(navigator.userAgent)&&window.top===window}catch(e){return false}}
+function guardURL(what,q,fb){const base=location.origin+location.pathname;return `intent://${what}${q?'?'+q:''}#Intent;scheme=dcguard;package=${GUARD_PKG};S.browser_fallback_url=${encodeURIComponent(base+'#'+(fb||'focus-noguard'))};end`}
+function drawGuard(){const c=$('guardC');if(!c)return;c.hidden=!guardable();$('useGuard').checked=!!S.useGuard;$('guardDl').href=GUARD_APK}
+$('useGuard').onchange=e=>{S.useGuard=e.target.checked;save();drawFace()};
+$('guardOpen').onclick=()=>{location.href=guardURL('setup')};
+function hashCmd(){const h=location.hash;
+ if(h==='#focus-giveup'){history.replaceState(null,'','#focus');if(S.run)finish(false,'You gave up in Focus Guard, so your tree withered.');show();return}
+ if(h==='#focus-noguard'){history.replaceState(null,'','#focus');if(S.run&&S.run.guard){S.run.guard=false;save()}show();drawFace();
+  modal('','Focus Guard is not installed',`${S.run?'Your tree is still growing here in deep focus mode. ':''}To block other apps, download Focus Guard, open it and allow each step, then plant again.`,[['Download Focus Guard','go',()=>{location.href=GUARD_APK}],['OK','quit']])}}
+addEventListener('hashchange',hashCmd);
+let wLock=null;
+async function keepAwake(on){try{if(on){if(navigator.wakeLock&&!wLock&&document.visibilityState==='visible'){wLock=await navigator.wakeLock.request('screen');wLock.addEventListener('release',()=>{wLock=null})}}else if(wLock){const w=wLock;wLock=null;await w.release()}}catch(e){wLock=null}}
+function goFull(on){try{if(on){if(matchMedia('(pointer:coarse)').matches&&!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}else if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}catch(e){}}
+function nudge(t,b){try{if(!window.Notification||Notification.permission!=='granted')return;const o={body:b,tag:'dc-focus'},f=()=>{try{new Notification(t,o)}catch(e){}};
+ if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(g=>g?g.showNotification(t,o):f()).catch(f);else f()}catch(e){}}
+const awayTxt=ms=>{const s=Math.round(ms/1000);return s>=120?Math.round(s/60)+' minutes':s+' seconds'};
+function askAway(r,away){if(S.run!==r)return;r.ask=Math.max(11,Math.round(away/1000));save();const t=awayTxt(r.ask*1000),p=Math.max(.08,Math.min(1,1-(r.end-Date.now())/(r.mins*60000)));
+ modal(tree(r.sp,p),'Welcome back',`You were away for ${t}. In deep focus, phone calls and a locked screen are fine, but other apps are not. What happened?`,
+  [['Call or screen lock','go',()=>{if(S.run!==r)return;delete r.ask;save();drawFace()}],['Used another app','quit',()=>{if(S.run!==r)return;delete r.ask;finish(false,`You left the app for ${t}.`)}]])}
+function backFrom(){const r=S.run;if(!r||!r.hid)return;const away=Date.now()-r.hid;delete r.hid;save();if(r.strict){keepAwake(true);if(away>10000)askAway(r,away)}}
 function finish(ok,why){
- const r=S.run;if(!r)return;S.run=null;const m0=fmin();
+ const r=S.run;if(!r)return;S.run=null;keepAwake(false);goFull(false);const m0=fmin();
  const nt=placeNew({id:uid(),sp:r.sp,mins:r.mins,tag:r.tag,at:Date.now(),ok});S.forest.push(nt);const unl=ok?unlockedBetween(m0,fmin()):'';const b=ok?bonusCheck():null;save();renderAll();
  ok?modal(tree(r.sp,1),`Your ${SP[r.sp].n} grew!`,`${r.mins} minutes of focus. It is now in your garden.${b?` All four missions done, bonus: ${DECO[b].n}!`:''}${unl?` Unlocked: ${unl}.`:''}${nt.pos?'':' Your land is full, so it went into storage.'}`,[['See garden','go',()=>location.hash='garden'],['OK','quit']])
    :modal(tree(r.sp,1,true),'Your tree withered',why||'You gave up this session. Try a shorter one next time.',[['OK','go']]);
@@ -914,11 +985,13 @@ $('mins').oninput=e=>{sel.mins=+e.target.value;drawSetup();drawFace()};
 $('species').onclick=e=>{const b=e.target.closest('[data-sp]');if(!b)return;const v=SP[b.dataset.sp],m=fmin();if(m<v.u)return modal(tree(b.dataset.sp,1),`${v.n} is locked`,`Focus for ${v.u-m} more minutes to unlock it. You have ${m} minutes so far.`,[['OK','go']]);sel.sp=b.dataset.sp;drawSetup();drawFace()};
 $('tag').onchange=e=>sel.tag=e.target.value;
 $('strict').onchange=e=>{S.strict=e.target.checked;save();drawFace()};
-$('plant').onclick=()=>{S.run={sp:sel.sp,mins:sel.mins,tag:sel.tag,end:Date.now()+sel.mins*60000,strict:S.strict};save();drawFace()};
-$('quit').onclick=()=>modal(tree(S.run.sp,.5,true),'Give up?','Your tree will wither and go into your garden as a dead tree.',[['Keep going','go'],['Give up','quit',()=>finish(false)]]);
-document.addEventListener('visibilitychange',()=>{const r=S.run;if(!r||!r.strict)return;
- if(document.hidden){r.hid=Date.now();save()}
- else if(r.hid){const away=Date.now()-r.hid;delete r.hid;save();if(away>10000)finish(false,`You left the tab for ${Math.round(away/1000)} seconds.`)}});
+$('plant').onclick=()=>{const g=!!(S.useGuard&&guardable());S.run={sp:sel.sp,mins:sel.mins,tag:sel.tag,end:Date.now()+sel.mins*60000,strict:S.strict,guard:g};save();drawFace();
+ if(g){location.href=guardURL('start','end='+S.run.end+'&tree='+encodeURIComponent(SP[sel.sp].n));return}
+ if(S.strict){keepAwake(true);goFull(true);if(window.Notification&&Notification.permission==='default'&&!S.nAsk){S.nAsk=1;save();try{const q=Notification.requestPermission();q&&q.catch&&q.catch(()=>{})}catch(e){}}}};
+$('quit').onclick=()=>modal(tree(S.run.sp,.5,true),'Give up?','Your tree will wither and go into your garden as a dead tree.',[['Keep going','go'],['Give up','quit',()=>{const g=S.run&&S.run.guard;finish(false);if(g&&guardable())location.href=guardURL('stop','','focus')}]]);
+document.addEventListener('visibilitychange',()=>{const r=S.run;if(!r||!r.strict||r.guard)return;
+ if(document.hidden){if(!r.ask&&!r.hid){r.hid=Date.now();save();nudge('Your tree is still growing','Come back within 10 seconds or it withers. Calls are fine.')}}
+ else{keepAwake(true);backFrom()}});
 
 /* ---------- sound ---------- */
 let ac,amb=null,nodes=[],master;
@@ -1062,8 +1135,8 @@ function groupByM(ex){const g=new Map();ex.forEach(e=>{if(!g.has(e.m))g.set(e.m,
 
 function drawGym(){
  document.querySelectorAll('#gTabs [data-gt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.gt===gTab));
- ['today','plan','alarm'].forEach(t=>$('gt-'+t).hidden=t!==gTab);
- if(gTab==='today')drawToday();if(gTab==='plan')drawPlan();if(gTab==='alarm')drawAlarm();
+ if(gTab==='alarm')gTab='today';['today','plan'].forEach(t=>$('gt-'+t).hidden=t!==gTab);
+ if(gTab==='today')drawToday();if(gTab==='plan')drawPlan();
 }
 function weekCards(edit){const td=new Date().getDay(),wk=weekDates();
  return ORD.map((d,i)=>{const r=W.rest.includes(d),ws=dayW(d),fin=S.rw[day(wk[i])]?.gym;
@@ -1148,20 +1221,87 @@ async function decodeFile(f){const url=URL.createObjectURL(f);try{
 async function qrSvg(text){await loadLib(QRGEN);const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount(),m=4;let r='';
  for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))r+=`M${x+m} ${y+m}h1v1h-1z`;
  return `<svg viewBox="0 0 ${n+2*m} ${n+2*m}" class="qr" role="img" aria-label="Your alarm QR code"><rect width="100%" height="100%" fill="#fff"/><path d="${r}" fill="#000"/></svg>`}
+/* object scan: ORB-style keypoints + geometric check, all on the device */
+const OBJ=(()=>{const MAXD=360,PR=15,NB=256;
+ let seed=20261210;const rnd=()=>(seed=(seed*48271)%2147483647)/2147483647,gauss=()=>{let u=0,v=0;while(!u)u=rnd();v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+ const PAIRS=new Int8Array(NB*4);for(let i=0;i<NB*4;i++){let v;do{v=Math.round(gauss()*31/5)}while(Math.abs(v)>13);PAIRS[i]=v}
+ const CIRC=[[0,-3],[1,-3],[2,-2],[3,-1],[3,0],[3,1],[2,2],[1,3],[0,3],[-1,3],[-2,2],[-3,1],[-3,0],[-3,-1],[-2,-2],[-1,-3]];
+ function grayOf(src,w,h){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(src,0,0,w,h);const d=x.getImageData(0,0,w,h).data,g=new Uint8Array(w*h);for(let i=0,p=0;i<w*h;i++,p+=4)g[i]=(d[p]*77+d[p+1]*150+d[p+2]*29)>>8;return g}
+ function blur(g,w,h){const t=new Uint8Array(w*h),o=new Uint8Array(w*h);for(let y=0;y<h;y++){let s=0;const r=y*w;for(let x=-2;x<=2;x++)s+=g[r+Math.min(w-1,Math.max(0,x))];for(let x=0;x<w;x++){t[r+x]=s/5;s+=g[r+Math.min(w-1,x+3)]-g[r+Math.max(0,x-2)]}}
+  for(let x=0;x<w;x++){let s=0;for(let y=-2;y<=2;y++)s+=t[Math.min(h-1,Math.max(0,y))*w+x];for(let y=0;y<h;y++){o[y*w+x]=s/5;s+=t[Math.min(h-1,y+3)*w+x]-t[Math.max(0,y-2)*w+x]}}return o}
+ function fast(g,w,h,th,B){const off=CIRC.map(([dx,dy])=>dy*w+dx),sc=new Float32Array(w*h),out=[];
+  for(let y=B;y<h-B;y++)for(let x=B;x<w-B;x++){const i=y*w+x,c=g[i],hi=c+th,lo=c-th;
+   const a=g[i+off[0]],b=g[i+off[8]];if(!((a>hi||a<lo)||(b>hi||b<lo)))continue;const e=g[i+off[4]],f=g[i+off[12]];let nb=(a>hi)+(b>hi)+(e>hi)+(f>hi),nd=(a<lo)+(b<lo)+(e<lo)+(f<lo);if(nb<2&&nd<2)continue;
+   let run=0,best=0,kind=0;for(let k=0;k<25;k++){const v=g[i+off[k&15]],s=v>hi?1:v<lo?-1:0;if(s&&s===kind)run++;else{kind=s;run=s?1:0}if(run>best)best=run}
+   if(best>=9){let s=0;for(let k=0;k<16;k++){const dv=Math.abs(g[i+off[k]]-c)-th;if(dv>0)s+=dv}sc[i]=s}}
+  for(let y=B;y<h-B;y++)for(let x=B;x<w-B;x++){const i=y*w+x,s=sc[i];if(!s)continue;if(s>=sc[i-1]&&s>=sc[i+1]&&s>=sc[i-w]&&s>=sc[i+w]&&s>=sc[i-w-1]&&s>=sc[i-w+1]&&s>=sc[i+w-1]&&s>=sc[i+w+1])out.push([x,y,s])}
+  return out}
+ function angle(g,w,x,y){let m01=0,m10=0;for(let dy=-PR;dy<=PR;dy++){const r=Math.floor(Math.sqrt(PR*PR-dy*dy));for(let dx=-r;dx<=r;dx++){const v=g[(y+dy)*w+x+dx];m10+=dx*v;m01+=dy*v}}return Math.atan2(m01,m10)}
+ function brief(sm,w,x,y,a){const c=Math.cos(a),s=Math.sin(a),d=new Uint32Array(8);
+  for(let i=0;i<NB;i++){const x1=Math.round(PAIRS[4*i]*c-PAIRS[4*i+1]*s),y1=Math.round(PAIRS[4*i]*s+PAIRS[4*i+1]*c),x2=Math.round(PAIRS[4*i+2]*c-PAIRS[4*i+3]*s),y2=Math.round(PAIRS[4*i+2]*s+PAIRS[4*i+3]*c);
+   if(sm[(y+y1)*w+x+x1]<sm[(y+y2)*w+x+x2])d[i>>5]|=1<<(i&31)}return d}
+ function features(src){const W=src.videoWidth||src.naturalWidth||src.width,H=src.videoHeight||src.naturalHeight||src.height,k0=MAXD/Math.max(W,H),w0=Math.round(W*k0),h0=Math.round(H*k0),kps=[];
+  for(const [li,sc,cap] of [[0,1,260],[1,.76,170],[2,.58,110],[3,.44,70]]){const w=Math.round(w0*sc),h=Math.round(h0*sc);if(Math.min(w,h)<60)break;const g=grayOf(src,w,h),sm=blur(g,w,h),B=PR+3;
+   let f=fast(g,w,h,22,B);if(f.length<cap)f=fast(g,w,h,12,B);f.sort((p,q)=>q[2]-p[2]);f=f.slice(0,cap);
+   for(const [x,y] of f){const a=angle(g,w,x,y);kps.push({x:x/sc,y:y/sc,l:li,d:brief(sm,w,x,y,a)})}}
+  return {w:w0,h:h0,k:kps}}
+ const pc=v=>{v=v-((v>>>1)&0x55555555);v=(v&0x33333333)+((v>>>2)&0x33333333);return (((v+(v>>>4))&0x0F0F0F0F)*0x01010101)>>>24};
+ function ham(a,b){let s=0;for(let i=0;i<8;i++)s+=pc(a[i]^b[i]);return s}
+ function match(A,B){const ms=[];for(const q of B.k){let b1=999,b2=999,bi=-1;for(let i=0;i<A.k.length;i++){const d=ham(A.k[i].d,q.d);if(d<b1){b2=b1;b1=d;bi=i}else if(d<b2)b2=d}
+   if(bi>=0&&b1<=70&&b1<.82*b2)ms.push([A.k[bi].x,A.k[bi].y,q.x,q.y])}
+  if(ms.length<6)return {m:ms.length,inl:0};
+  let best=0;const tol=Math.max(A.w,A.h,B.w,B.h)*.03,n=ms.length;
+  for(let it=0;it<400;it++){const i=Math.floor(rnd()*n),j=Math.floor(rnd()*n),k=Math.floor(rnd()*n);if(i===j||j===k||i===k)continue;
+   const [a,b,c]=[ms[i],ms[j],ms[k]],det=(b[0]-a[0])*(c[1]-a[1])-(c[0]-a[0])*(b[1]-a[1]);if(Math.abs(det)<40)continue;
+   const sx=(p,q,r)=>{const m1=((q-p)*(c[1]-a[1])-(r-p)*(b[1]-a[1]))/det,m2=((r-p)*(b[0]-a[0])-(q-p)*(c[0]-a[0]))/det;return [m1,m2,p-m1*a[0]-m2*a[1]]};
+   const X=sx(a[2],b[2],c[2]),Y=sx(a[3],b[3],c[3]),dt=X[0]*Y[1]-X[1]*Y[0];if(dt<.12||dt>8)continue;
+   let cnt=0;for(const m of ms){const ex=X[0]*m[0]+X[1]*m[1]+X[2]-m[2],ey=Y[0]*m[0]+Y[1]*m[1]+Y[2]-m[3];if(ex*ex+ey*ey<tol*tol)cnt++}if(cnt>best)best=cnt}
+  return {m:ms.length,inl:best}}
+ function pack(F){const n=F.k.length,b=new Uint8Array(n*36),dv=new DataView(b.buffer);F.k.forEach((p,i)=>{dv.setUint16(i*36,Math.round(p.x*8),true);dv.setUint16(i*36+2,Math.round(p.y*8),true);for(let j=0;j<8;j++)dv.setUint32(i*36+4+j*4,p.d[j],true)});
+  let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return {w:F.w,h:F.h,k:btoa(s)}}
+ function unpack(P){const s=atob(P.k),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);const dv=new DataView(b.buffer),k=[];
+  for(let i=0;i+36<=b.length;i+=36){const d=new Uint32Array(8);for(let j=0;j<8;j++)d[j]=dv.getUint32(i+4+j*4,true);k.push({x:dv.getUint16(i,true)/8,y:dv.getUint16(i+2,true)/8,d})}return {w:P.w,h:P.h,k}}
+ return {features,match,pack,unpack}})();
+const objOk=r=>r.inl>=25||(r.inl>=11&&r.inl>=.55*r.m);
+let OREFS=null,OREFK=null;
+function objRefs(){const o=S.alObj;if(!o||!o.refs)return [];const key=o.refs.length+':'+o.refs[0].k.length;if(OREFK!==key){OREFS=o.refs.map(OBJ.unpack);OREFK=key}return OREFS}
+function objCheck(F){let best={m:0,inl:0,ok:false};for(const R of objRefs()){const r=OBJ.match(R,F);if(objOk(r))return Object.assign(r,{ok:true});if(r.inl>best.inl)best=r}return best}
+async function fileImg(f){const url=URL.createObjectURL(f);try{const im=await new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=url});
+ const k=Math.min(1,1080/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c}finally{URL.revokeObjectURL(url)}}
+const thumbOf=c=>{const k=220/Math.max(c.width,c.height),t=document.createElement('canvas');t.width=Math.round(c.width*k);t.height=Math.round(c.height*k);t.getContext('2d').drawImage(c,0,0,t.width,t.height);return t.toDataURL('image/jpeg',.72)};
+const canCam=()=>!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
+let camStream=null,camT=0;
+function camClose(){clearTimeout(camT);if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}{const a=$('rCam'),b=$('alTestCam');if(a)a.textContent='Scan with camera';if(b)b.textContent='Test with camera'}['rCamBox','alCamBox'].forEach(id=>{const b=$(id);if(b)b.innerHTML=''})}
+async function camOpen(box,onOk,say){camClose();try{camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:960},height:{ideal:720}},audio:false})}catch(e){say('Could not open the camera here. Use "Take a photo" instead.');return}
+ box.innerHTML='<video class="camv" playsinline muted autoplay></video>';{const bt=box.id==='rCamBox'?$('rCam'):$('alTestCam');if(bt)bt.textContent='Close camera'}const v=box.querySelector('video');v.srcObject=camStream;try{await v.play()}catch(e){}let hits=0;say(`Point the camera at your ${S.alObj.n}.`);
+ const tick=()=>{if(!camStream)return;if(v.videoWidth){const r=objCheck(OBJ.features(v));hits=r.ok?hits+1:0;if(hits>=2){onOk();return}say(r.ok?'Found it, hold still…':`Point the camera at your ${S.alObj.n}.`)}camT=setTimeout(tick,200)};tick()}
 function drawAlarm(){
  $('alList').innerHTML=S.alarms.length?S.alarms.map(a=>`<div class="it ${a.on?'':'off'}"><span class="nm"><b class="alt">${esc(a.time)}</b><small>${esc(a.label||'Alarm')} · ${a.days.length?ORD.filter(d=>a.days.includes(d)).map(d=>DN[d]).join(', '):'Every day'}</small></span><label class="tog"><input type="checkbox" data-alon="${a.id}" ${a.on?'checked':''}> On</label><button class="x" data-aldel="${a.id}" aria-label="Delete alarm">×</button></div>`).join(''):'<p class="note">No alarms yet.</p>';
  $('alDays').innerHTML=ORD.map(d=>`<button type="button" class="chip" data-ald="${d}" aria-pressed="${alDays.includes(d)}">${DN[d]}</button>`).join('');
- const c=S.alCode;
- if(!c)$('alCode').innerHTML=`<p class="note">Choose a code that must be scanned to stop the alarm. Put it somewhere you have to walk to, like the bathroom or your gym bag.</p><div class="row"><button class="btn go sm" id="alMake">Create my code</button><label class="btn quit sm file">Use a QR code I have<input type="file" accept="image/*" capture="environment" id="alOwn"></label></div><p class="note" id="alMsg"></p>`;
- else{$('alCode').innerHTML=`<div id="alQr" class="qrbox">${c.mine?'<p class="note">Loading code…</p>':'<p class="note">You are using your own QR code.</p>'}</div><p class="note">${c.mine?'Take a screenshot of this code, print it, and stick it where you want to walk to. ':''}To stop the alarm you will take a photo of it.</p><div class="row"><label class="btn quit sm file">Test scan<input type="file" accept="image/*" capture="environment" id="alTest"></label><button class="btn quit sm" id="alReset">Change code</button></div><p class="note" id="alMsg"></p>`;
+ const c=S.alCode,ob=S.alObj,cam=canCam();
+ if(ob)$('alCode').innerHTML=`<div class="othumbs">${ob.th.map(t=>`<img src="${t}" alt="">`).join('')}</div><p><b>${esc(ob.n)}</b><br><span class="note">${ob.refs.length===1?'1 photo':ob.refs.length+' photos'} saved. When the alarm rings, scan this to stop it. Test it now from where you will stand in the morning.</span></p>
+  <div class="row">${cam?'<button class="btn go sm" id="alTestCam">Test with camera</button>':''}<label class="btn ${cam?'quit':'go'} sm file">Test with a photo<input type="file" accept="image/*" capture="environment" id="alObjTest"></label>${ob.refs.length<3?'<label class="btn quit sm file">Add another photo<input type="file" accept="image/*" capture="environment" id="alObjAdd"></label>':''}<button class="btn quit sm" id="alObjDel">Change</button></div><div id="alCamBox"></div><p class="note" id="alMsg"></p>
+  <p class="note">Tip: a second photo from a slightly different angle, or with the lights on and off, makes scanning easier.</p>`;
+ else if(c){$('alCode').innerHTML=`<div id="alQr" class="qrbox">${c.mine?'<p class="note">Loading code…</p>':'<p class="note">You are using your own QR code.</p>'}</div><p class="note">${c.mine?'Take a screenshot of this code, print it, and stick it where you want to walk to. ':''}To stop the alarm you will take a photo of it.</p><div class="row"><label class="btn quit sm file">Test scan<input type="file" accept="image/*" capture="environment" id="alTest"></label><button class="btn quit sm" id="alReset">Use an object instead</button></div><p class="note" id="alMsg"></p>`;
   if(c.mine)qrSvg(c.text).then(s=>{const b=$('alQr');if(b)b.innerHTML=s}).catch(()=>{const b=$('alQr');if(b)b.innerHTML=`<p class="note">Could not load the QR maker. Check your internet and open this tab again.</p>`})}
+ else $('alCode').innerHTML=`<p class="note">Choose something you have to walk to, like the kettle in the kitchen, a picture on the wall, your school bag or a box with printing on it. Things with lots of detail work best. Plain walls, doors and empty tables do not work.</p>
+  <label class="l" for="alObjName">What is it?</label><input type="text" id="alObjName" placeholder="e.g. Kitchen kettle" maxlength="40">
+  <div class="row"><label class="btn go sm file">Take a photo of it<input type="file" accept="image/*" capture="environment" id="alObjNew"></label></div><p class="note" id="alMsg"></p>
+  <details class="note"><summary>Prefer a QR code?</summary><p>You can also stop the alarm by scanning a QR code.</p><div class="row"><button class="btn quit sm" id="alMake">Create my code</button><label class="btn quit sm file">Use a QR code I have<input type="file" accept="image/*" capture="environment" id="alOwn"></label></div></details>`;
  $('alSound').hidden=audioOK;
 }
 const alMsg=t=>{const m=$('alMsg');if(m)m.textContent=t};
 $('alCode').onclick=e=>{
  if(e.target.closest('#alMake')){S.alCode={text:'THURU-'+uid()+uid(),mine:true};save();drawAlarm()}
- if(e.target.closest('#alReset'))modal('','Change your code?','Your old code will stop working. You will need to set a new one.',[['Change','go',()=>{S.alCode=null;save();drawAlarm()}],['Keep it','quit']]);};
+ if(e.target.closest('#alReset'))modal('','Stop using this code?','You can then choose an object to scan instead.',[['Yes','go',()=>{S.alCode=null;save();drawAlarm()}],['Keep it','quit']]);
+ if(e.target.closest('#alObjDel'))modal('','Choose something else?','The photos you saved for this will be removed.',[['Yes','go',()=>{camClose();S.alObj=null;save();drawAlarm()}],['Keep it','quit']]);
+ if(e.target.closest('#alTestCam')){if(camStream){camClose();return}camOpen($('alCamBox'),()=>{camClose();alMsg('✓ Found it. Your alarm will stop when you scan this.')},alMsg)}};
 $('alCode').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const id=e.target.id;e.target.value='';alMsg('Reading the photo…');
+ if(id==='alObjNew'||id==='alObjAdd'||id==='alObjTest'){let F,cv;try{cv=await fileImg(f);F=OBJ.features(cv)}catch(err){return alMsg('Could not read that photo. Try again.')}
+  if(id==='alObjTest'){const r=objCheck(F);return alMsg(r.ok?'✓ It matches. Your alarm will stop when you scan this.':`✗ That does not look like your ${S.alObj.n}. Take it from the same side, with some light, and fill the photo with it.`)}
+  if(F.k.length<140)return alMsg('There is not enough detail in this photo. Pick something with patterns, writing or many edges, or get a little closer.');
+  if(id==='alObjAdd'&&S.alObj){if(S.alObj.refs.length>=3)return;S.alObj.refs.push(OBJ.pack(F));S.alObj.th.push(thumbOf(cv));save();drawAlarm();return alMsg('Saved. Scanning will now accept either photo.')}
+  const n=($('alObjName')&&$('alObjName').value.trim())||'object';S.alObj={n,refs:[OBJ.pack(F)],th:[thumbOf(cv)],at:Date.now()};S.alCode=null;save();drawAlarm();return alMsg('Saved. Now test it: walk away, come back and tap Test.')}
  let t=null;try{t=await decodeFile(f)}catch(err){return alMsg('Could not read the photo. Check your internet connection and try again.')}
  if(!t)return alMsg('No QR code found. Get closer, keep it flat and in good light, and try again.');
  if(id==='alOwn'){S.alCode={text:t,mine:false};save();drawAlarm();alMsg('Saved. This QR code now stops your alarm.')}
@@ -1177,17 +1317,21 @@ function alarmCheck(){
  for(const a of S.alarms){if(!a.on||a.time!==hm||S.alFired[a.id]===k)continue;if(a.days.length&&!a.days.includes(n.getDay()))continue;S.alFired[a.id]=k;save();snoozeN=0;return ring(a)}}
 function beep(){try{const a=getAC();[0,.25,.5].forEach((t,i)=>{const o=a.createOscillator(),g=a.createGain();o.type='square';o.frequency.value=i%2?1320:880;g.gain.setValueAtTime(.35,a.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+.2);o.connect(g);g.connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+.21)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([400,200,400])}catch(e){}}
 function ring(a){ringing=a;$('rT').textContent=a.time||'Alarm';$('rL').textContent=a.label||'Time to get up';
- $('rP').textContent=S.alCode?'Take a photo of your code to stop the alarm.':'You have not set a code yet, so you can stop this alarm with the button. Set a code in Gym → Alarm.';
- $('rScanL').hidden=!S.alCode;$('rStop').hidden=!!S.alCode;$('rSnooze').hidden=snoozeN>=2;$('rMath').hidden=!S.alCode;$('rMathBox').innerHTML='';$('rMsg').textContent='';
+ const ob=!!(S.alObj&&S.alObj.refs&&S.alObj.refs.length),lk=ob||!!S.alCode;camClose();
+ $('rP').textContent=ob?`Get up and scan your ${S.alObj.n} to stop the alarm.`:S.alCode?'Take a photo of your code to stop the alarm.':'You have not chosen anything to scan yet, so you can stop this alarm with the button. Choose one on the Alarm page.';
+ $('rThumb').hidden=!ob;if(ob)$('rThumb').src=S.alObj.th[0];$('rScanT').textContent=ob?'Take a photo of it':'Scan code to stop';$('rCam').hidden=!(ob&&canCam());
+ $('rScanL').hidden=!lk;$('rStop').hidden=lk;$('rSnooze').hidden=snoozeN>=2;$('rMath').hidden=!lk;$('rMathBox').innerHTML='';$('rMsg').textContent='';
  $('ringO').hidden=false;document.title='⏰ '+(a.label||'Alarm');beep();clearInterval(ringT);ringT=setInterval(beep,1100);
  if(S.alCode)loadLib(JSQR).catch(()=>{});
  if(desk?.notification)desk.notification.show({body:`Alarm ${a.time}: ${a.label||'Time to get up'}`}).catch(()=>{});}
-function stopRing(msg){clearInterval(ringT);ringing=null;$('ringO').hidden=true;document.title=baseTitle;try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}if(msg)modal('',msg,'Have a good day.',[['OK','go']])}
+function stopRing(msg){camClose();clearInterval(ringT);ringing=null;$('ringO').hidden=true;document.title=baseTitle;try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}if(msg)modal('',msg,'Have a good day.',[['OK','go']])}
+$('rCam').onclick=()=>{if(camStream){camClose();return}camOpen($('rCamBox'),()=>stopRing('Alarm stopped. Good morning!'),t=>$('rMsg').textContent=t)};
 $('rScan').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;$('rMsg').textContent='Checking…';
+ if(S.alObj&&S.alObj.refs&&S.alObj.refs.length){let r={ok:false};try{r=objCheck(OBJ.features(await fileImg(f)))}catch(err){}if(r.ok)stopRing('Alarm stopped. Good morning!');else $('rMsg').textContent=`That does not look like your ${S.alObj.n}. Get closer and take it from the same side as your photo.`;return}
  let t=null;try{t=await decodeFile(f)}catch(err){$('rMsg').textContent='Could not read the photo (no internet?). Use "Can\'t scan?" instead.';return}
  if(t&&t===S.alCode.text)stopRing('Alarm stopped. Good morning!');else $('rMsg').textContent=t?'That is not your code. Find your code and try again.':'No code found. Get closer, use good light, and try again.'};
 $('rStop').onclick=()=>stopRing('Alarm stopped');
-$('rSnooze').onclick=()=>{snoozeN++;S.snoozeAt=Date.now()+5*60000;S.snoozeId=ringing.id;save();clearInterval(ringT);ringing=null;$('ringO').hidden=true;document.title=baseTitle};
+$('rSnooze').onclick=()=>{camClose();snoozeN++;S.snoozeAt=Date.now()+5*60000;S.snoozeId=ringing.id;save();clearInterval(ringT);ringing=null;$('ringO').hidden=true;document.title=baseTitle};
 $('rMath').onclick=()=>{const qs=Array.from({length:3},()=>{const a=12+Math.floor(Math.random()*80),b=12+Math.floor(Math.random()*80);return [a,b,a+b]});
  $('rMathBox').innerHTML=`<p>Solve all three to stop the alarm:</p>`+qs.map((q,i)=>`<label class="mq">${q[0]} + ${q[1]} = <input type="number" inputmode="numeric" data-q="${q[2]}" aria-label="Answer ${i+1}"></label>`).join('')+`<button class="btn go sm" id="rMathGo">Stop alarm</button>`;
  $('rMathGo').onclick=()=>{const ok=[...$('rMathBox').querySelectorAll('[data-q]')].every(i=>+i.value===+i.dataset.q);if(ok)stopRing('Alarm stopped');else $('rMsg').textContent='Not all answers are right. Try again.'}};
@@ -1265,8 +1409,8 @@ async function drawAlerts(){
 }
 function drawTbar(){
  const td=today(),open=S.tasks.filter(t=>!t.done),todays=open.filter(t=>!t.due||day(t.due)<=td),now=Date.now();
- const nxt=open.filter(t=>t.due).sort((a,b)=>dueMs(a)-dueMs(b))[0],late=nxt&&dueMs(nxt)<now;
- $('tbar').innerHTML=`<span><b>${todays.length}</b> ${todays.length===1?'task':'tasks'} today</span>${nxt?`<span class="${late?'late':''}">${late?'Late':'Next'}: <b>${esc(nxt.n)}</b> · ${fmtDue(nxt.due)}</span>`:'<span>No reminders set</span>'}<a href="#tasks">Open tasks</a>`;
+ const nxt=open.filter(t=>t.due).sort((a,b)=>dueMs(a)-dueMs(b))[0],late=nxt&&dueMs(nxt)<now,rn=rmNextAny(now),useR=rn&&!late&&(!nxt||rn[0]<dueMs(nxt));
+ $('tbar').innerHTML=`<span><b>${todays.length}</b> ${todays.length===1?'task':'tasks'} today</span>${useR?`<span>Next: <b>${esc(rn[1].n)}</b> · ${fmtDue(rn[0])}</span>`:nxt?`<span class="${late?'late':''}">${late?'Late':'Next'}: <b>${esc(nxt.n)}</b> · ${fmtDue(nxt.due)}</span>`:'<span>No reminders set</span>'}<a href="#${useR?'reminders':'tasks'}">${useR?'Open reminders':'Open tasks'}</a>`;
 }
 function completeTask(id,done){
  const t=S.tasks.find(x=>x.id===id);if(!t)return;t.done=done;t.doneAt=done?Date.now():null;
@@ -1299,8 +1443,76 @@ function fire(t,late){
  if(desk?.notification)desk.notification.show({body:'Discipline Creator reminder: '+body}).catch(()=>{});
  else{try{if(window.Notification&&Notification.permission==='granted'){const sw=navigator.serviceWorker;(sw&&sw.controller?sw.ready.then(r=>r.showNotification('Discipline Creator reminder',{body,icon:'icon-192.png'})):Promise.reject()).catch(()=>{try{new Notification('Discipline Creator reminder',{body})}catch(e){}})}}catch(e){}}
 }
+/* ---------- reminders: anything, any time, with repeats ---------- */
+const RM_IDEAS=[['Drink water','08:00','every',2,'20:00'],['Rest your eyes and stretch','09:00','every',1,'18:00'],['Plant a tree and focus','09:00','daily'],['Take your medicine','08:00','daily'],['Gym time','17:00','daily'],['Do your habits','20:00','daily'],['Plan tomorrow','21:30','daily'],['Go to sleep','22:30','daily']];
+const hmM=t=>{const [h,m]=String(t||'0:0').split(':').map(Number);return (h||0)*60+(m||0)};
+const hm12=t=>{const m=hmM(t);return new Date(2000,0,1,Math.floor(m/60),m%60).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})};
+function rmOcc(r,d){const at=m=>new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,m).getTime(),t=hmM(r.t);
+ if(r.rep==='once')return r.date===day(d)?[at(t)]:[];
+ if(r.rep==='days'&&!(r.days||[]).includes(d.getDay()))return [];
+ if(r.rep==='every'){const out=[],u=hmM(r.until||'23:59'),st=Math.max(15,Math.round((+r.every||1)*60));for(let m=t;m<=(u>=t?u:1439)&&out.length<96;m+=st)out.push(at(m));return out}
+ return [at(t)]}
+const rmDay=(now,i)=>{const d=new Date(now);d.setDate(d.getDate()+i);return d};
+function rmLast(r,now){let best=0;for(const i of [-1,0])rmOcc(r,rmDay(now,i)).forEach(t=>{if(t<=now&&t>best)best=t});return best}
+function rmNext(r,now){for(let i=0;i<8;i++){const t=rmOcc(r,rmDay(now,i)).find(x=>x>now);if(t)return t}return 0}
+function rmWhen(r){if(r.rep==='once')return `${hm12(r.t)}, ${r.date===today()?'today':new Date(r.date+'T00:00').toLocaleDateString([],{weekday:'short',day:'numeric',month:'short'})}`;
+ if(r.rep==='every'){const e=+r.every;return `Every ${e<1?'30 minutes':e===1?'hour':e+' hours'}, ${hm12(r.t)} to ${hm12(r.until)}`}
+ if(r.rep==='days')return `${ORD.filter(d=>(r.days||[]).includes(d)).map(d=>DN[d]).join(', ')} at ${hm12(r.t)}`;
+ return `Every day at ${hm12(r.t)}`}
+function notify(title,body){if(desk?.notification){desk.notification.show({body:title+': '+body}).catch(()=>{});return}
+ try{if(!window.Notification||Notification.permission!=='granted')return;const o={body,tag:'dc-rem-'+body.slice(0,30)},f=()=>{try{new Notification(title,o)}catch(e){}};
+  if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(g=>g?g.showNotification(title,o):f()).catch(f);else f()}catch(e){}}
+function rmFire(r,late){chime();notify('Discipline Creator reminder',r.n+(late?' (missed)':''));
+ const el=document.createElement('div');el.className='toast';el.setAttribute('role','alert');
+ const b=document.createElement('b');b.textContent=late?'Missed reminder':'Reminder';const sp=document.createElement('span');sp.textContent=r.n;
+ const sm=document.createElement('small');sm.textContent=rmWhen(r);const row=document.createElement('div');row.className='row';row.style.marginTop='10px';
+ const close=()=>{el.remove();if(!$('toasts').children.length)document.title=baseTitle};
+ [['Done','btn go sm',null],['Snooze 10 min','btn quit sm',()=>{r.sn=Date.now()+600000;save();drawRems()}]].forEach(([l,c,fn])=>{const x=document.createElement('button');x.className=c;x.textContent=l;x.onclick=()=>{fn&&fn();close()};row.appendChild(x)});
+ el.append(b,sp,sm,row);$('toasts').appendChild(el);document.title='Reminder: '+r.n}
+function rmCheck(){if(!S.rems||!S.rems.length)return;const now=Date.now();let ch=false;
+ S.rems.forEach(r=>{if(r.sn&&now>=r.sn){r.sn=0;ch=true;rmFire(r,false);return}if(!r.on)return;
+  const lo=rmLast(r,now);if(lo&&lo>(r.f||0)&&lo>=(r.at||0)){r.f=lo;ch=true;if(now-lo<6*36e5)rmFire(r,now-lo>120000);if(r.rep==='once')r.on=false}});
+ if(ch){save();drawTbar();if(!$('v-reminders').hidden)drawRems()}}
+function rmNextAny(now){return (S.rems||[]).filter(r=>r.on).map(r=>[rmNext(r,now),r]).filter(a=>a[0]).sort((a,b)=>a[0]-b[0])[0]}
+let rmDaysSel=[],rmEdit=null;
+function rmUpcoming(now){const end=now+864e5,out=[];
+ (S.rems||[]).filter(r=>r.on).forEach(r=>{for(const i of [0,1])rmOcc(r,rmDay(now,i)).forEach(t=>{if(t>now&&t<=end)out.push([t,r.n,'r'])})});
+ S.tasks.filter(t=>!t.done&&t.due).forEach(t=>{const m=dueMs(t);if(m>now&&m<=end)out.push([m,t.n,'t'])});
+ (S.alarms||[]).filter(a=>a.on).forEach(a=>{for(const i of [0,1]){const d=rmDay(now,i);if(a.days&&a.days.length&&!a.days.includes(d.getDay()))continue;const m=hmM(a.time),t=new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,m).getTime();if(t>now&&t<=end)out.push([t,a.label||'Alarm','a'])}});
+ return out.sort((a,b)=>a[0]-b[0]).slice(0,10)}
+function rmForm(r){const nh=new Date();nh.setHours(nh.getHours()+1,0,0,0);
+ $('rmText').value=r?r.n:'';$('rmTime').value=r?r.t:String(nh.getHours()).padStart(2,'0')+':00';$('rmRep').value=r?r.rep:'daily';$('rmDate').value=r&&r.date||today();
+ $('rmEvery').value=String(r&&r.every||2);$('rmUntil').value=r&&r.until||'20:00';rmDaysSel=r&&r.days?r.days.slice():[];$('rmErr').textContent='';rmShow()}
+function rmShow(){const v=$('rmRep').value;$('rmOnceW').hidden=v!=='once';$('rmDaysW').hidden=v!=='days';$('rmEveryW').hidden=v!=='every';
+ $('rmDays').innerHTML=ORD.map(d=>`<button type="button" class="chip" data-rmd="${d}" aria-pressed="${rmDaysSel.includes(d)}">${DN[d]}</button>`).join('');
+ $('rmSave').textContent=rmEdit?'Save changes':'Add reminder';$('rmCancel').hidden=!rmEdit;$('rmFormH').textContent=rmEdit?'Change this reminder':'Add a reminder'}
+function drawRems(){if(!S.rems)S.rems=[];const now=Date.now();
+ $('rmList').innerHTML=S.rems.length?S.rems.map(r=>{const nx=r.on?rmNext(r,now):0;return `<div class="it rmi ${r.on?'':'off'}"><span class="nm" data-rme="${r.id}" role="button" tabindex="0" title="Change">${esc(r.n)}<small>${esc(rmWhen(r))}${r.sn?` · snoozed until ${new Date(r.sn).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}`:nx?` · next ${esc(fmtDue(nx))}`:r.rep==='once'&&!r.on?' · done':''}</small></span><label class="tog"><input type="checkbox" data-rmo="${r.id}" ${r.on?'checked':''} aria-label="Reminder on"></label><button class="x" data-rmx="${r.id}" aria-label="Delete reminder">×</button></div>`}).join(''):'<p class="note">No reminders yet. Add one below, or tap a quick idea.</p>';
+ const up=rmUpcoming(now),TG={r:['Reminder',''],t:['Task','t'],a:['Alarm','a']};
+ $('rmNext').innerHTML=up.length?up.map(([t,n,k])=>`<div class="it rmn"><b class="alt">${new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}</b><span class="nm">${esc(n)}<small><span class="rtag ${TG[k][1]}">${TG[k][0]}</span>${day(t)===today()?'Today':'Tomorrow'}</small></span></div>`).join(''):'<p class="note">Nothing in the next 24 hours.</p>';
+ $('rmIdeas').innerHTML=RM_IDEAS.map((x,i)=>`<button type="button" class="chip" data-rmi="${i}">${esc(x[0])}</button>`).join('');
+ let h='';if(!desk?.notification&&window.Notification){const st=Notification.permission;h=st==='granted'?'<p><b>Notifications are on.</b></p>':st==='denied'?'<p><b>Notifications are blocked</b> in your browser settings, so reminders only show inside the app.</p>':'<p><button type="button" class="btn go sm" id="rmAsk">Turn on notifications</button></p>'}
+ $('rmNote').innerHTML=h+'<p>Reminders ring while Discipline Creator is open, or running in the background on a computer. A phone may pause websites in the background, so for very important things also set your phone\'s own alarm. Need a loud alarm you must walk to turn off? Use the <a href="#alarm">Alarm</a> page.</p>';
+ const ask=$('rmAsk');if(ask)ask.onclick=()=>{try{const q=Notification.requestPermission(drawRems);q&&q.then&&q.then(drawRems,drawRems)}catch(e){}}}
+$('rmRep').onchange=rmShow;
+$('rmDays').onclick=e=>{const b=e.target.closest('[data-rmd]');if(!b)return;const d=+b.dataset.rmd;rmDaysSel=rmDaysSel.includes(d)?rmDaysSel.filter(x=>x!==d):[...rmDaysSel,d];rmShow()};
+$('rmIdeas').onclick=e=>{const b=e.target.closest('[data-rmi]');if(!b)return;const [n,t,rp,ev,un]=RM_IDEAS[+b.dataset.rmi];rmEdit=null;rmForm({n,t,rep:rp,every:ev,until:un});$('rmText').focus();$('rmAdd').scrollIntoView({behavior:'smooth',block:'center'})};
+$('rmCancel').onclick=()=>{rmEdit=null;rmForm(null)};
+$('rmAdd').onsubmit=e=>{e.preventDefault();const n=$('rmText').value.trim(),t=$('rmTime').value,rp=$('rmRep').value,er=$('rmErr');
+ if(!n){er.textContent='Write what you want to remember.';return}if(!t){er.textContent='Choose a time.';return}
+ if(rp==='days'&&!rmDaysSel.length){er.textContent='Choose at least one day.';return}
+ if(rp==='every'&&hmM($('rmUntil').value)<=hmM(t)){er.textContent='The end time must be after the start time.';return}
+ if(!S.rems)S.rems=[];const o={n,t,rep:rp,date:rp==='once'?($('rmDate').value||today()):null,days:rp==='days'?rmDaysSel.slice().sort():null,every:rp==='every'?+$('rmEvery').value:null,until:rp==='every'?$('rmUntil').value:null,on:true,at:Date.now(),f:0,sn:0};
+ if(rp==='once'&&new Date(o.date+'T'+t).getTime()<=Date.now()){er.textContent='That time has already passed. Choose a later time.';return}
+ const old=rmEdit&&S.rems.find(r=>r.id===rmEdit);if(old)Object.assign(old,o);else S.rems.push(Object.assign({id:uid()},o));
+ rmEdit=null;rmForm(null);save();drawRems();drawTbar();try{getAC()}catch(x){}};
+$('rmList').onclick=e=>{const x=e.target.closest('[data-rmx]');if(x){S.rems=S.rems.filter(r=>r.id!==x.dataset.rmx);if(rmEdit===x.dataset.rmx){rmEdit=null;rmForm(null)}save();drawRems();drawTbar();return}
+ const ed=e.target.closest('[data-rme]');if(ed){const r=S.rems.find(q=>q.id===ed.dataset.rme);if(r){rmEdit=r.id;rmForm(r);$('rmAdd').scrollIntoView({behavior:'smooth',block:'center'})}}};
+$('rmList').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-rme]')){e.preventDefault();e.target.click()}};
+$('rmList').onchange=e=>{const c=e.target.closest('[data-rmo]');if(!c)return;const r=S.rems.find(q=>q.id===c.dataset.rmo);if(!r)return;r.on=c.checked;if(r.on){r.at=Date.now();r.sn=0;if(r.rep==='once'&&new Date(r.date+'T'+r.t).getTime()<=Date.now()){r.date=day(Date.now()+(hmM(r.t)<=new Date().getHours()*60+new Date().getMinutes()?864e5:0))}}save();drawRems();drawTbar()};
+rmForm(null);
 function remCheck(){
- const now=Date.now();let ch=false;
+ try{rmCheck()}catch(e){}const now=Date.now();let ch=false;
  S.tasks.forEach(t=>{if(t.done||t.notified||!t.due||t.rem<0)return;const at=t.snooze||dueMs(t)-(t.rem||0)*60000;
   if(now>=at){t.notified=true;t.snooze=0;ch=true;fire(t,now-at>120000)}});
  if(ch){save();drawTbar();if(!$('v-tasks').hidden)drawTasks()}
@@ -1328,7 +1540,8 @@ function rprims(pr,dx,dy,P,lock){let s='';const p=P.p,U=P.U,col=c=>lock?(c==='#b
    s+=`<ellipse cx="${B[0].toFixed(1)}" cy="${B[1].toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="${shade(cc,.75)}"/><rect x="${(B[0]-rx).toFixed(1)}" y="${T[1].toFixed(1)}" width="${(2*rx).toFixed(1)}" height="${Math.max(0,B[1]-T[1]).toFixed(1)}" fill="${shade(cc,.8)}"/><ellipse cx="${T[0].toFixed(1)}" cy="${T[1].toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="${shade(cc,1)}"/>`}
   else if(t==='sp'){const[,x,y,z,r,c]=q,cc=col(c),C=p(x+dx,y+dy,z),R=r*U*1.2;s+=`<circle cx="${C[0].toFixed(1)}" cy="${C[1].toFixed(1)}" r="${R.toFixed(1)}" fill="${shade(cc,.92)}"/><circle cx="${(C[0]-R*.3).toFixed(1)}" cy="${(C[1]-R*.3).toFixed(1)}" r="${(R*.45).toFixed(1)}" fill="${shade(cc,1.25)}" opacity=".7"/>`}
   else if(t==='py'){const[,x0,y0,z,w,d,h,c]=q,x=x0+dx,y=y0+dy,cc=col(c),A=p(x+w/2,y+d/2,z+h);
-   s+=`<polygon points="${pts([p(x,y+d,z),p(x+w,y+d,z),A])}" fill="${shade(cc,.9)}"/><polygon points="${pts([p(x+w,y,z),p(x+w,y+d,z),A])}" fill="${shade(cc,.72)}"/>`}}
+   s+=`<polygon points="${pts([p(x,y+d,z),p(x+w,y+d,z),A])}" fill="${shade(cc,.9)}"/><polygon points="${pts([p(x+w,y,z),p(x+w,y+d,z),A])}" fill="${shade(cc,.72)}"/>`}
+ else if(t==='ln'){const[,a,b,c,d,e,f,wd,cl]=q,A=p(a+dx,b+dy,c),B=p(d+dx,e+dy,f);s+=`<line x1="${A[0].toFixed(1)}" y1="${A[1].toFixed(1)}" x2="${B[0].toFixed(1)}" y2="${B[1].toFixed(1)}" stroke="${col(cl)}" stroke-width="${Math.max(.6,wd*U/TU).toFixed(2)}" stroke-linecap="round"/>`}}
  return s}
 // room item models (one floor tile, 0..1)
 const BC=['#c0392b','#2980b9','#27ae60','#f39c12','#8e44ad','#16a085'];
@@ -1496,7 +1709,7 @@ if(!S.town)S.town={rooms:{},seen:[]};
 let tSel=null,tIn=null,tVB=null,tAnim=0,rSel=null,rEdit=false;
 const TU=34;
 /* ---------- big town: world generation ---------- */
-const NB=17,BSZ=7,WN=NB*BSZ;
+const NB=17,BSZ=7,WN=NB*BSZ,WX=WN+42;
 const FEATPOS={library:[6,6],gym:[7,6],station:[8,6],lab:[9,6],pool:[10,6],home:[6,7],park:[7,7],office:[9,7],cafe:[10,7],market:[6,8],hall:[7,8],cinema:[9,8]};
 const SINGLE={'11,8':'stadium','11,6':'hospital','5,8':'police','5,10':'fire','11,10':'mall','11,4':'university','5,6':'school','6,2':'amuse','8,4':'hotel','3,2':'school'};
 const MERGED={air:1,army:1,lake:1,mount:1};
@@ -1520,6 +1733,46 @@ const VKIND={car:'Car',taxi:'Taxi',police:'Police car',bus:'Bus',truck:'Truck',f
 const SURN=['Perera','Silva','Fernando','Bandara','Herath','Kumara','Jayasinghe','Wijesinghe','Gunasekara','Ratnayake','Dias','Mendis','Peiris','Wickrama','Senaratne','Abeysekara'];
 const STREETS=['Lotus','Temple','Lake','Palm','Station','Market','Flower','Hill','Sea','Rose','Mango','King','Galle','Kandy','School','Mill','Park'];
 let WORLD=null;
+/* ---------- forest animals: each kind comes alive when its own goal is reached ---------- */
+const ANM=(()=>{const B=(x,y,z,w,d,h,c)=>['b',x,y,z,w,d,h,c],Sp=(x,y,z,r,c)=>['sp',x,y,z,r,c],Ln=(a,b,c,d,e,f,w,col)=>['ln',a,b,c,d,e,f,w,col],
+ legs=(xs,ys,w,h,c)=>{const o=[];ys.forEach(y=>xs.forEach(x=>o.push(B(x,y,0,w,w,h,c))));return o},spots=(a,c)=>a.map(([x,y,z])=>Sp(x,y,z,.022,c));
+ return {
+ fowl:{n:'Jungle fowl',d:"Sri Lanka's national bird. The rooster has a golden neck, a red comb and a long dark tail.",need:['k',5,'Finish 5 tasks','tasks','tasks done'],sz:[.5,.25,.5],small:1,
+  m:()=>({legs:[Ln(.24,.09,0,.24,.09,.16,2,'#c98b2b'),Ln(.24,.16,0,.24,.16,.16,2,'#c98b2b')],back:[Ln(.14,.125,.27,.02,.125,.46,5,'#1e3d2f'),Ln(.15,.11,.28,.05,.11,.48,4,'#2c6b4f')],body:[Sp(.24,.125,.25,.11,'#b5402a')],side:[Sp(.22,.16,.26,.06,'#2a2f45')],front:[Sp(.35,.125,.36,.065,'#e39a2e'),Sp(.37,.125,.44,.035,'#d63031'),Ln(.41,.125,.36,.47,.125,.34,2,'#f1c40f')]})},
+ peacock:{n:'Peacock',d:'Peacocks walk the forest floor dragging a long green train covered in blue eye spots.',need:['t',5,'Grow 5 trees in Focus','focus','trees grown'],sz:[.95,.32,.75],small:1,
+  m:()=>({legs:[Ln(.55,.12,0,.55,.12,.2,2,'#8a7a66'),Ln(.55,.2,0,.55,.2,.2,2,'#8a7a66')],back:[B(0,.06,.14,.44,.2,.04,'#2f8f5a'),...spots([[.08,.16,.19],[.2,.1,.19],[.2,.22,.19],[.33,.16,.19]],'#1b4f9c')],body:[Sp(.52,.16,.27,.12,'#1f6fb2')],side:[Sp(.5,.23,.27,.065,'#7a6a3a')],front:[Ln(.6,.16,.32,.68,.16,.56,5,'#1f6fb2'),Sp(.69,.16,.6,.05,'#1f6fb2'),Ln(.69,.16,.64,.67,.16,.72,1.5,'#1f6fb2'),Sp(.67,.16,.73,.022,'#1f6fb2'),Ln(.72,.16,.6,.78,.16,.58,2,'#d8c9a0')]})},
+ squirrel:{n:'Giant squirrel',d:'The Sri Lankan giant squirrel is as long as a cat, with a deep red coat and a huge bushy tail.',need:['ad',7,'Use the app on 7 different days','garden','active days'],sz:[.55,.2,.45],small:1,
+  m:()=>({legs:[],back:[Ln(.2,.1,.12,.06,.1,.3,8,'#5a1f1a'),Ln(.06,.1,.3,.1,.1,.43,7,'#6e2a22')],body:[Sp(.3,.1,.13,.1,'#7b2d26')],side:[Sp(.31,.15,.1,.055,'#e8c9a0')],front:[Sp(.42,.1,.22,.06,'#7b2d26'),Sp(.46,.1,.21,.033,'#e8c9a0'),Sp(.4,.07,.29,.02,'#5a1f1a'),Sp(.4,.13,.29,.02,'#5a1f1a')]})},
+ monkey:{n:'Toque monkeys',d:'Toque macaques live in noisy troops. Look for the swirl of hair on top of their heads.',need:['b',5,'Win brain games on 5 days','brain','days of brain games'],sz:[.42,.32,.52],small:1,
+  m:()=>({legs:[],back:[Ln(.1,.16,.1,0,.16,.3,3,'#8a6440'),Ln(0,.16,.3,.04,.16,.4,3,'#8a6440')],body:[Sp(.2,.16,.18,.13,'#a07850')],side:[Ln(.26,.25,.22,.32,.27,.05,3,'#8a6440')],front:[Sp(.27,.16,.37,.085,'#b48a5e'),Sp(.33,.16,.36,.05,'#e3b39a'),Sp(.24,.16,.45,.05,'#8a6440')]})},
+ deer:{n:'Spotted deer',d:'Herds of spotted deer graze in forest clearings. Only the stags carry antlers.',need:['f',600,'Focus for 10 hours in total','focus','focus minutes'],sz:[1,.32,1.06],
+  m:()=>({legs:legs([.22,.74],[.04,.22],.06,.42,'#7a4a24'),back:[Sp(.15,.16,.62,.045,'#f5e6c8')],body:[B(.15,.03,.4,.68,.26,.26,'#b86b2e')],side:spots([[.3,.29,.52],[.45,.29,.57],[.6,.29,.5],[.72,.29,.58],[.38,.2,.66],[.55,.12,.66],[.25,.12,.66]],'#f6e7c9'),
+   front:[B(.74,.1,.6,.1,.12,.24,'#b86b2e'),B(.76,.08,.8,.22,.16,.13,'#b86b2e'),B(.96,.12,.81,.04,.08,.06,'#3b2a1a'),Ln(.8,.08,.9,.78,0,.96,3,'#a8642a'),Ln(.8,.24,.9,.78,.32,.96,3,'#a8642a'),Ln(.82,.11,.92,.74,.02,1.05,2,'#d8c3a0'),Ln(.82,.21,.92,.74,.3,1.05,2,'#d8c3a0')]})},
+ boar:{n:'Wild boar',d:'Wild boars dig for roots with their snouts and run surprisingly fast.',need:['w',5,'Finish 5 workouts','gym','workouts'],sz:[.88,.32,.52],
+  m:()=>({legs:legs([.18,.62],[.04,.22],.07,.2,'#2e2520'),back:[Ln(.12,.16,.4,.05,.16,.3,2,'#2e2520')],body:[B(.1,.02,.18,.6,.28,.28,'#4a3b32')],side:[B(.2,.11,.46,.42,.1,.04,'#2e2520')],front:[B(.68,.05,.2,.16,.22,.2,'#4a3b32'),B(.82,.1,.22,.05,.12,.09,'#6b5a4e'),Ln(.83,.08,.26,.87,.06,.34,2,'#f2efe6'),Ln(.83,.24,.26,.87,.26,.34,2,'#f2efe6')]})},
+ buffalo:{n:'Water buffalo',d:'Buffaloes love the paddy fields and cool off in the river on hot days.',need:['h',7,'Finish every habit on 7 days','habits','days with every habit'],sz:[1.25,.52,1],
+  m:()=>({legs:legs([.22,.95],[.05,.37],.1,.4,'#2b2b2b'),back:[Ln(.16,.26,.7,.08,.26,.42,2,'#2b2b2b')],body:[B(.15,.03,.38,.88,.46,.4,'#3a3a3a')],side:[],front:[B(.98,.13,.46,.24,.26,.24,'#333333'),B(1.2,.17,.46,.05,.18,.1,'#5b5b5b'),Ln(1.04,.15,.7,.92,-.08,.8,4,'#8c8070'),Ln(1.04,.37,.7,.92,.6,.8,4,'#8c8070')]})},
+ hornbill:{n:'Hornbill',d:'Pied hornbills fly over the treetops. Their big yellow bills are hard to miss.',need:['e',100,'Do 100 exercises in the Gym','gym','exercises'],sz:[.55,.6,.3],fly:1.7,small:1,
+  m:()=>({legs:[],back:[Ln(.18,.3,.06,.02,.3,.04,5,'#f0f0f0')],body:[Sp(.26,.3,.06,.09,'#1c1c1c')],side:[Ln(.26,.3,.08,.22,.02,.17,6,'#1c1c1c'),Ln(.26,.3,.08,.22,.58,.17,6,'#1c1c1c'),Sp(.29,.33,.02,.05,'#f0f0f0')],front:[Sp(.35,.3,.1,.055,'#1c1c1c'),Ln(.38,.3,.1,.53,.3,.05,4,'#f1c40f'),Ln(.38,.3,.14,.48,.3,.12,3,'#e1b12c')]})},
+ croc:{n:'Mugger crocodile',d:'Muggers lie still in the river with only their eyes above the water.',need:['st',7,'Reach a 7-day streak','focus','days in a row'],sz:[1.5,.36,.22],
+  m:()=>({legs:[B(.42,0,0,.08,.06,.05,'#3f4b25'),B(.85,0,0,.08,.06,.05,'#3f4b25'),B(.42,.3,0,.08,.06,.05,'#3f4b25'),B(.85,.3,0,.08,.06,.05,'#3f4b25')],back:[B(0,.13,0,.38,.1,.07,'#4e5d2f')],body:[B(.35,.06,0,.65,.24,.12,'#4e5d2f')],side:[B(.4,.15,.12,.55,.06,.03,'#3f4b25')],front:[B(1,.1,0,.45,.16,.08,'#5b6b38'),Sp(1.04,.11,.1,.025,'#e1d06b'),Sp(1.04,.25,.1,.025,'#e1d06b')]})},
+ butterfly:{n:'Butterflies',d:'Bright butterflies dance over the forest clearings on sunny days.',need:['bo',5,'Finish all four daily missions on 5 days','garden','perfect days'],sz:[.22,.26,.1],fly:.55,small:1,
+  m:(c='#f2c12e')=>({legs:[],back:[],body:[Ln(.04,.13,.02,.18,.13,.02,2,'#2c2c2c')],side:[['fl',.05,0,.03,.12,.11,c],['fl',.05,.15,.03,.12,.11,c],['fl',.02,.02,.031,.06,.06,'#ffffff'],['fl',.02,.18,.031,.06,.06,'#ffffff']],front:[]})},
+ sambar:{n:'Sambar deer',d:'The biggest deer in Sri Lanka. Stags grow huge, branching antlers.',need:['f',1800,'Focus for 30 hours in total','focus','focus minutes'],sz:[1.2,.4,1.34],
+  m:()=>({legs:legs([.25,.85],[.05,.27],.08,.48,'#4a3220'),back:[Sp(.17,.2,.72,.05,'#3a2818')],body:[B(.17,.03,.46,.78,.34,.3,'#6b4a2f')],side:[],front:[B(.86,.12,.68,.12,.14,.28,'#6b4a2f'),B(.88,.1,.92,.25,.18,.15,'#6b4a2f'),B(1.1,.14,.93,.04,.1,.07,'#2a1d12'),Ln(.92,.12,1.06,.82,-.02,1.32,3,'#c9b08a'),Ln(.92,.26,1.06,.82,.42,1.32,3,'#c9b08a'),Ln(.88,.05,1.2,.97,-.04,1.3,2,'#c9b08a'),Ln(.88,.35,1.2,.97,.44,1.3,2,'#c9b08a')]})},
+ bear:{n:'Sloth bear',d:'Shaggy sloth bears use their long claws to dig out termites and honey.',need:['w',20,'Finish 20 workouts','gym','workouts'],sz:[.98,.44,.66],
+  m:()=>({legs:legs([.16,.66],[.05,.3],.1,.2,'#1f1b19'),back:[],body:[B(.1,.04,.18,.66,.36,.34,'#26211e')],side:[Sp(.3,.22,.55,.1,'#2e2825'),Sp(.55,.2,.55,.1,'#2e2825'),B(.7,.39,.3,.06,.02,.14,'#e8e0d0')],front:[B(.74,.1,.26,.2,.24,.22,'#26211e'),B(.92,.16,.28,.06,.12,.09,'#c9b8a2'),Sp(.8,.1,.5,.035,'#26211e'),Sp(.8,.32,.5,.035,'#26211e')]})},
+ elephant:{n:'Elephants',d:'A family herd of Sri Lankan elephants. Only a few of the males grow tusks.',need:['t',50,'Grow 50 trees in Focus','focus','trees grown'],sz:[1.95,.9,1.5],
+  m:(tusk)=>({legs:legs([.28,1.28],[.08,.58],.22,.56,'#7d7873'),back:[Ln(.2,.45,1,.1,.45,.55,3,'#6e6964')],body:[B(.18,.06,.5,1.32,.78,.66,'#8a8580')],side:[],front:[B(1.4,-.06,.62,.06,.32,.56,'#7d7873'),B(1.38,.2,.72,.42,.5,.5,'#8a8580'),B(1.4,.64,.62,.06,.32,.56,'#7d7873'),Ln(1.8,.45,.95,1.9,.45,.55,7,'#857f7a'),Ln(1.9,.45,.55,1.88,.45,.2,6,'#857f7a'),...(tusk?[Ln(1.78,.34,.8,1.96,.31,.7,3,'#f5f0e1'),Ln(1.78,.56,.8,1.96,.59,.7,3,'#f5f0e1')]:[])]})},
+ leopard:{n:'Leopard',d:'The Sri Lankan leopard is the top hunter of the island. It is shy and rarely seen.',need:['st',30,'Reach a 30-day streak','focus','days in a row'],sz:[1.2,.32,.66],
+  m:()=>({legs:legs([.32,.82],[.04,.22],.06,.3,'#c9932f'),back:[Ln(.3,.16,.5,.12,.16,.38,3,'#d9a441'),Ln(.12,.16,.38,.02,.16,.5,3,'#3b2a14')],body:[B(.3,.04,.3,.62,.24,.2,'#d9a441')],side:spots([[.4,.28,.42],[.52,.28,.37],[.64,.28,.44],[.76,.28,.38],[.46,.16,.5],[.7,.12,.5],[.58,.22,.51],[.82,.2,.5]],'#3b2a14'),front:[B(.9,.07,.4,.2,.18,.17,'#d9a441'),B(1.08,.11,.41,.04,.1,.07,'#f0dcb0'),Sp(.95,.09,.59,.03,'#d9a441'),Sp(.95,.23,.59,.03,'#d9a441')]})}
+ }})();
+const anOpen=(k,m)=>{const q=ANM[k].need;return (m||metrics())[q[0]]>=q[1]};
+function anModel(k,mir,v){const A=ANM[k],M=A.m(v),L=A.sz[0],mx=q=>{const c=q.slice(),t=q[0];if(t==='b'||t==='fl'||t==='py')c[1]=L-q[1]-q[4];else if(t==='cy'||t==='sp')c[1]=L-q[1];else if(t==='ln'){c[1]=L-q[1];c[4]=L-q[4]}return c},
+ ck=q=>q[0]==='ln'?(q[1]+q[4]+q[2]+q[5])/2:q[0]==='b'||q[0]==='fl'?q[1]+q[4]/2+q[2]+q[5]/2:q[1]+q[2],f=a=>(mir?a.map(mx):a.slice()).sort((p,q)=>ck(p)-ck(q)),g=a=>mir?a.map(mx):a;
+ return mir?[...f(M.legs),...g(M.front),...g(M.body),...g(M.side),...g(M.back)]:[...f(M.legs),...g(M.back),...g(M.body),...g(M.side),...g(M.front)]}
+function anSvg(k,lock){const A=ANM[k],[L,W,H]=A.sz,U=Math.min(64/(L+W),48/((L+W)/2+H)),pad=4,P=mkP(U,W*U+pad,H*U+pad);
+ return `<svg viewBox="0 0 ${((L+W)*U+2*pad).toFixed(1)} ${(((L+W)/2+H)*U+2*pad).toFixed(1)}" aria-hidden="true">${rprims(anModel(k,false,k==='elephant'?1:undefined),0,0,P,!!lock)}</svg>`}
 function genWorld(){
  let sd=24681357;const R=()=>(sd=(sd*16807)%2147483647)/2147483647,pick=a=>a[Math.floor(R()*a.length)];
  const O=[],G=[],L=[],occ=new Set(),Z={};let curZ=null;
@@ -1570,6 +1823,78 @@ function genWorld(){
  // labels
  const zc=z=>{let x1=99,y1=99,x2=0,y2=0;for(let a=0;a<NB;a++)for(let b=0;b<NB;b++)if(zoneOf(a,b)===z){x1=Math.min(x1,a);y1=Math.min(y1,b);x2=Math.max(x2,a);y2=Math.max(y2,b)}return [(x1+x2+1)*BSZ/2,(y1+y2+1)*BSZ/2]};
  [['air','Airport'],['army','Army base'],['farm','Farms'],['mount','Mountains'],['lake','Lake'],['ind','Industrial area'],['harbor','Harbour'],['down','Downtown']].forEach(([z,t])=>{const [x,y]=zc(z);L.push({x,y,z:1,t,lv:0})});
+
+ // ---- more trees inside the town (added last so older ids stay the same) ----
+ {const used=new Set(),mk=(x,y,w,d)=>{for(let i=Math.floor(x);i<Math.ceil(x+w);i++)for(let j=Math.floor(y);j<Math.ceil(y+d);j++)used.add(i+','+j)};
+  O.forEach(o=>{if(!o.dyn)mk(o.x-.15,o.y-.15,o.w+.3,o.d+.3)});G.forEach(q=>{if(q[3]>.0035||q[6]==='#3fa9d6')mk(q[1],q[2],q[4],q[5])});
+  const zp={res:.3,mount:.55,lake:.35,farm:.06};
+  for(let i=0;i<WN;i++)for(let j=0;j<WN;j++){const z=zoneOf(Math.floor(i/BSZ),Math.floor(j/BSZ)),p=zp[z];if(!p||used.has(i+','+j)||R()>=p)continue;const x=i+(R()-.5)*.3,y=j+(R()-.5)*.3;
+   if(z==='mount'&&R()<.6)pine(x,y,.8+R()*.5);else if(R()<.08)tree(x,y,pick(['#e57373','#f2c12e','#f48fb1']));else tree(x,y)}}
+ // ---- countryside around the town: forests, tea estate, paddy fields, coconut grove, river and waterfall ----
+ curZ='country';
+ const blk=new Set(),bk=(x,y,w,d)=>{for(let i=Math.floor(x);i<Math.ceil(x+w);i++)for(let j=Math.floor(y);j<Math.ceil(y+d);j++)blk.add(i+','+j)},free=(i,j)=>!blk.has(i+','+j);
+ const palm=(x,y)=>{const tx=.62+(R()-.5)*.3,ty=.45+(R()-.5)*.3,th=1.2+R()*.5,fr=[];for(let a=0;a<7;a++){const an=a/7*Math.PI*2+R();fr.push(['ln',tx,ty,th,tx+Math.cos(an)*.55,ty+Math.sin(an)*.55,th-.28,4,a%2?'#3f9b52':'#4caf50'])}
+  return add('tree',x,y,1,1,th,[['ln',.5,.5,0,tx,ty,th,4,'#8b6b4a'],...fr,['sp',tx,ty,th-.06,.07,'#7a5230']],{small:1,np:1,lo:[['ln',.5,.5,0,tx,ty,th,3,'#8b6b4a'],['sp',tx,ty,th-.05,.32,'#4caf50']]})};
+ const bigTree=(x,y)=>{const c=pick(['#2f7d42','#3f9b52','#2e6b3a']);return add('tree',x,y,1,1,1.4,[['cy',.5,.5,0,.07,.45,'#6e4527'],['sp',.5,.5,.78,.42,c],['sp',.32,.58,.62,.28,'#4caf50'],['sp',.66,.38,.95,.26,'#66bb6a']],{small:1,np:1,lo:[['sp',.5,.5,.78,.42,c]]})};
+ const forestAt=(i,j,p)=>{if(!free(i,j)||R()>=p)return;const x=i+(R()-.5)*.35,y=j+(R()-.5)*.35,r=R();if(r<.35)pine(x,y,.8+R()*.7);else if(r<.55)bigTree(x,y);else if(r<.6)tree(x,y,pick(['#e57373','#f2c12e']));else tree(x,y,pick(['#2f7d42','#3f9b52','#2e6b3a','#4caf50']))};
+ const road='#cfc8bb',C0=WN+1;
+ // country roads, joined to the town streets
+ g(C0,0,1,WX-1,road,.006);g(C0+.47,0,.06,WX-1,'#ffffff',.01);g(0,C0,WX-1,1,road,.006);g(0,C0+.47,WX-1,.06,'#ffffff',.01);bk(C0,0,1,WX);bk(0,C0,WX,1);
+ for(let j=0;j<NB-1;j++){if(j!==rail){g(WN-1,j*BSZ+6,2,1,road,.006);bk(WN-1,j*BSZ+6,2,1)}g(j*BSZ+6,WN-1,1,2,road,.006);bk(j*BSZ+6,WN-1,1,2)}
+ for(let i=0;i<10;i++){const a=R()<.5,c=pick(['#d9485f','#2b8fd6','#f2c12e','#ffffff','#2fa58c']),l=R()<.5;
+  if(a)veh('car',C0+(l?.08:.52),R()*140,VM.car(c,false),.42,.9,.45,{col:c,ax:false,np:1,noIn:1,dyn:{t:'lane',a:'y',min:0,max:WX-3,sp:(l?-1:1)*(1.4+R()*1.2)}});
+  else veh('car',R()*140,C0+(l?.08:.52),VM.car(c,true),.9,.42,.45,{col:c,ax:true,np:1,noIn:1,dyn:{t:'lane',a:'x',min:0,max:WX-3,sp:(l?1:-1)*(1.4+R()*1.2)}})}
+ // river from the waterfall to the sea
+ const rY=x=>WN+21+Math.sin(x/9)*3+Math.sin(x/23)*2;
+ for(let x=-1;x<WX-14;x++){const yc=rY(x);g(x,yc-1.3,1.05,2.6,'#3fa9d6',.005);g(x,yc-1.45,1.05,.15,'#cfe7c0',.0045);bk(x,yc-1.6,1,3.2)}
+ {const yc=rY(C0);add('deco',C0-.3,yc-1.7,1.6,3.4,.4,[['b',0,0,.18,1.6,3.4,.12,'#8b6b4a'],['b',0,0,.3,.1,3.4,.25,'#6e4527'],['b',1.5,0,.3,.1,3.4,.25,'#6e4527']],{np:1})}
+ // waterfall and hills in the far corner
+ const WFX=WX-15,WFY=rY(WFX)-1.5;
+ add('deco',WFX,WFY-3,5,3,3.4,[['b',0,0,0,5,3,2.6,'#8a8d86'],['b',.6,.4,2.6,3.6,2.2,.8,'#9da197'],['b',1.9,2.98,.1,1.3,.04,2.9,'#d8f0ff'],['b',2.1,2.99,.2,.8,.03,2.6,'#ffffff'],['sp',.4,2.6,.3,.5,'#7b7f78'],['sp',4.5,2.5,.3,.45,'#7b7f78'],['sp',2.3,3.25,.12,.32,'#ffffff'],['sp',2.9,3.3,.1,.26,'#eaf6ff'],['sp',1.9,3.3,.1,.22,'#eaf6ff']],{np:1});
+ g(WFX+.6,WFY,4,2.2,'#3fa9d6',.006);bk(WFX-1,WFY-4,7,7);
+ [[WX-10,WN+9,5],[WX-29,WN+8,4],[WX-9,WX-8,6],[WN+10,WX-7,5]].forEach(([x,y,r])=>{add('deco',x-r,y-r,2*r,2*r,r*.9,[['py',0,0,0,2*r,2*r,r*.9,'#6c9a5b']],{np:1});bk(x-r,y-r,2*r,2*r)});
+ // tea estate on terraces (east, north part)
+ const T0=WN+3;
+ for(let j=0;j<40;j++){g(T0,j,WX-T0,1,j%2?'#86bd62':'#93c86c',.004);for(let i=T0;i<WX;i++){if(!free(i,j))continue;if(R()<.06){tree(i,j,'#2f7d42');continue}if(R()<.9)add('deco',i,j,1,1,.35,[['sp',.2,.5,.15,.2,'#3d8b3d'],['sp',.5,.5,.15,.21,'#469c46'],['sp',.8,.5,.15,.2,'#3d8b3d']],{small:1,np:1,lo:[['fl',0,.3,.02,1,.4,'#4c9a3c']]})}}
+ add('deco',T0+16,17,4,2.6,1.6,[['b',0,0,0,4,2.6,1.2,'#f4f1ea'],['b',.3,2.58,.2,3.4,.03,.5,'#8fb8d6'],['py',-.1,-.1,1.2,4.2,2.8,.6,'#c0392b']],{np:1});bk(T0+15,16,6,5);
+ // clearings for forest animals (no trees here)
+ const GLADE=[[127,46,8,6],[140,58,8,6],[128,70,8,6],[138,88,8,6],[127,104,7,6],[88,125,10,7],[102,150,10,6]];GLADE.forEach(([x,y,w,d])=>bk(x,y,w,d));
+ // forest (east, middle) and hill forest (east, south)
+ g(T0,40,WX-T0,WN-40,'#6a9a52',.004);
+ for(let j=40;j<WN;j++)for(let i=T0;i<WX;i++)forestAt(i,j,j<82?.78:.55);
+ // south: coconut grove, paddy fields, forest
+ const S0=WN+3;g(0,S0,40,WX-S0,'#c7dc95',.004);g(40,S0,44,WX-S0,'#a8d66b',.004);g(84,S0,WN-84+1,WX-S0,'#6a9a52',.004);g(T0,S0,WX-T0,WX-S0,'#6f9e58',.004);
+ for(let j=S0;j<WX;j++)for(let i=0;i<40;i++){if(free(i,j)&&R()<.3)palm(i+(R()-.5)*.3,j+(R()-.5)*.3)}
+ for(let px=41;px<83;px+=5)for(let py=S0+1;py<WX-1;py+=4){if(!free(px,py)||!free(px+3,py+2))continue;g(px,py,4.6,3.6,pick(['#9fd36b','#a8db74','#b8e07f','#d8d27a']),.0042);g(px,py,4.6,.12,'#8b7a4a',.0046);g(px,py,.12,3.6,'#8b7a4a',.0046)}
+ for(let k=0;k<14;k++){const i=42+Math.floor(R()*38),j=S0+2+Math.floor(R()*36);if(!free(i,j))continue;if(R()<.6)add('deco',i,j,1,1,.9,[['b',.12,.12,0,.76,.7,.45,'#d9c39a'],['b',.4,.81,.05,.25,.02,.32,'#6e4527'],['py',0,0,.45,1,.95,.45,'#a5793f']],{np:1});else add('deco',i,j,1,1,1,[['ln',.5,.5,0,.5,.5,.95,3,'#8b6b4a'],['ln',.2,.5,.7,.8,.5,.7,3,'#8b6b4a'],['sp',.5,.5,1,.13,'#f2c12e']],{small:1,np:1});bk(i,j,1,1)}
+ for(let j=S0;j<WX;j++)for(let i=84;i<WN+1;i++)forestAt(i,j,.75);
+ for(let j=S0;j<WX;j++)for(let i=T0;i<WX;i++)forestAt(i,j,.5);
+ [['Tea estate',T0+19,12],['Forest',T0+19,60],['Hill forest',T0+19,100],['Coconut grove',18,S0+28],['Paddy fields',62,S0+30],['River',C0+9,rY(C0+9)+.5],['Waterfall',WFX+2.5,WFY-2],['Jungle',102,S0+30]].forEach(([t,x,y])=>L.push({x,y,z:1,t,lv:0}));
+ // ---- forest animals (added last so older ids stay the same) ----
+ GLADE.forEach(([x,y,w,d])=>g(x+.2,y+.2,w-.4,d-.4,'#93c26e',.0045));
+ {const anim=(k,x,y,ax,mv,v)=>{const A=ANM[k],[L,W,H]=A.sz,z0=A.fly||0,lift=pr=>z0?pr.map(q=>{const c=q.slice();c[3]+=z0;if(q[0]==='ln')c[6]+=z0;return c}):pr;
+   let a=lift(anModel(k,false,v)),b=lift(anModel(k,true,v)),w=L,d=W;if(ax==='y'){a=swapXY(a);b=swapXY(b);w=W;d=L}
+   return add('an',x,y,w,d,H+z0,a,Object.assign({an:k,prB:off(b,x,y),dyn:Object.assign({a:ax},mv)},A.small?{small:1}:{}))};
+  const ow=(amp,w,ph,hop,hf)=>({t:'osc',amp,w,ph,hop:hop||0,hf:hf||0}),fl=(amp,w,ph)=>({t:'fly',amp,w,ph});
+  [['deer',129.5,47,'x',ow(1.3,.2,0)],['deer',130.6,48.4,'x',ow(1.2,.17,1.3)],['deer',129.2,49.8,'x',ow(1.4,.15,2.6)],
+   ['peacock',131.8,50.4,'x',ow(.8,.25,.5)],['peacock',133.6,47,'y',ow(.6,.3,2)],
+   ['fowl',128,51,'x',ow(.6,.5,0,.05,9)],['fowl',128.9,51.4,'x',ow(.5,.6,1.5,.05,9)],['fowl',134,50.2,'y',ow(.4,.55,3,.05,9)],
+   ['butterfly',130.5,49,'x',fl(1.3,.7,0),'#f2c12e'],['butterfly',133,48.5,'x',fl(1,.9,2),'#3d7bd9'],
+   ['monkey',141,59,'x',ow(.6,.4,0,.12,6)],['monkey',142.2,60.2,'x',ow(.5,.5,1,.12,6)],['monkey',143.6,59.2,'y',ow(.5,.45,2,.12,6)],['monkey',141.5,62.4,'x',ow(.6,.35,3,.12,6)],
+   ['squirrel',145.6,59.6,'x',ow(.6,.6,0,.06,7)],['squirrel',146.3,62,'y',ow(.6,.5,2,.06,7)],
+   ['hornbill',144,61,'x',fl(2.2,.35,0)],['hornbill',143,60.5,'x',fl(1.6,.45,3)],
+   ['sambar',129.6,71,'x',ow(1.2,.13,0)],['sambar',131.4,73.6,'x',ow(1.1,.12,2)],
+   ['boar',133.6,71.4,'y',ow(.9,.3,1)],['boar',130,74.6,'x',ow(1,.28,3)],
+   ['bear',139.6,89,'x',ow(1,.18,0)],['bear',142.6,91.6,'x',ow(.9,.16,2)],['boar',144.4,89.2,'y',ow(.8,.3,1)],
+   ['leopard',128.8,105.4,'x',ow(1,.2,0)],['sambar',130.6,107.6,'x',ow(1,.12,1.5)],
+   ['elephant',89.4,125.6,'x',ow(.9,.06,0),1],['elephant',91.8,127.4,'x',ow(.6,.05,1.5)],['elephant',89.6,129.4,'x',ow(.9,.055,3)],['elephant',96.2,125.6,'y',ow(.5,.05,2)],
+   ['deer',94,130.6,'x',ow(1,.18,1)],['deer',91,131.2,'x',ow(.8,.16,4)],
+   ['peacock',103.2,151,'x',ow(.8,.25,0)],['peacock',106.5,154.6,'x',ow(.9,.22,2)],['monkey',109.5,151,'x',ow(.5,.4,0,.12,6)],['monkey',110.4,153.2,'y',ow(.5,.45,1,.12,6)],
+   ['fowl',104,153.6,'x',ow(.6,.5,2,.05,9)],['fowl',107.8,151.6,'x',ow(.5,.55,4,.05,9)],
+   ['butterfly',105,152,'x',fl(1.2,.8,1),'#e67e22'],['butterfly',108,154,'x',fl(1,.7,3),'#f2c12e'],['butterfly',103.5,155,'x',fl(.8,.9,5),'#3d7bd9'],
+   ['croc',95.4,rY(96.2)-.22,'x',ow(1,.07,0)],['croc',108,rY(108.8)-.2,'x',ow(1,.06,2)],
+   ['buffalo',58,rY(58.6)-2.4,'x',ow(.8,.1,0)],['buffalo',66.5,rY(67.1)-2.4,'x',ow(.7,.09,2)],['buffalo',72,rY(72.6)-2.4,'x',ow(.8,.1,4)]
+  ].forEach(a=>anim(...a))}
  return {O,G,L,occ,Z};
 
  function house(x,y,sz){const wc=pick(['#fbf8f3','#f6efe2','#fdf2e9','#eef3f6','#f9ebea','#fff6e0']),rc=pick(['#e07a5f','#d9485f','#81b29a','#3d405b','#f2cc8f','#7fb3d5','#8b5a2b']),h=.6+R()*.5,w=sz;
@@ -1765,7 +2090,9 @@ function gClick(o,e){const st=gState(o),g=e.target.closest('[data-it]'),t=e.targ
 
 /* ---------- big town: canvas renderer ---------- */
 const CV=$('tCv'),CX=CV.getContext('2d'),SHC=new Map();
-const PX=(x,y,z)=>[(x-y)*TU,(x+y)*TU/2-z*TU];
+let PC=1,PS=0;
+const PX=(x,y,z)=>{if(PS!==0&&!tIn){const h=WX/2,dx=x-h,dy=y-h;x=h+dx*PC-dy*PS;y=h+dx*PS+dy*PC}return [(x-y)*TU,(x+y)*TU/2-z*TU]};
+const PXR=(x,y,z)=>PX(x,y,z);
 const shK=(c,f)=>{const k=c+f;let v=SHC.get(k);if(!v){v=shade(c,f);SHC.set(k,v)}return v};
 let cam=null,cvW=0,cvH=0,dpr=1,frame=[],rq2=0,townM=null,tSelO=null,BK=null;
 const CELL=700;
@@ -1778,10 +2105,24 @@ function primPts(q){const t=q[0];if(t==='b'){const[,x,y,z,w,d,h]=q;return [PX(x,
 function bbox(pr){let a=1e9,b=1e9,c=-1e9,d=-1e9;pr.forEach(q=>primPts(q).forEach(([x,y])=>{a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x);d=Math.max(d,y)}));return [a,b,c,d]}
 function hull(o){const c=o.cur||[0,0,0],x=o.x+c[0],y=o.y+c[1],w=o.w,d=o.d,h=o.h+c[2];return [PX(x,y,h),PX(x+w,y,h),PX(x+w,y,0),PX(x+w,y+d,0),PX(x,y+d,0),PX(x,y+d,h)]}
 function inPoly(pt,a){let c=false;for(let i=0,j=a.length-1;i<a.length;j=i++){if(((a[i][1]>pt[1])!==(a[j][1]>pt[1]))&&(pt[0]<(a[j][0]-a[i][0])*(pt[1]-a[i][1])/(a[j][1]-a[i][1])+a[i][0]))c=!c}return c}
-function buildWorld(){if(WORLD)return;WORLD=genWorld();WORLD.D=WORLD.O.filter(o=>o.dyn);BK=new Map();const put=(bb,ref,key)=>{for(let i=Math.floor(bb[0]/CELL);i<=Math.floor(bb[2]/CELL);i++)for(let j=Math.floor(bb[1]/CELL);j<=Math.floor(bb[3]/CELL);j++){const k=i+','+j;if(!BK.has(k))BK.set(k,{o:[],g:[]});BK.get(k)[key].push(ref)}};
- WORLD.O.forEach(o=>{o.bb=bbox(o.pr);if(!o.dyn)put(o.bb,o,'o')});WORLD.G.forEach(q=>{const bb=bbox([q]);put(bb,q,'g')});buildSolid();spawn();orderWorld()}
+/* turning the town map: the world is turned in quarter steps around the centre of the land */
+const RT=(x,y,r)=>r===1?[WX-y,x]:r===2?[WX-x,WX-y]:r===3?[y,WX-x]:[x,y];
+const RR=(x,y,w,d,r)=>r===1?[WX-y-d,x,d,w]:r===2?[WX-x-w,WX-y-d,w,d]:r===3?[y,WX-x-w,d,w]:[x,y,w,d];
+const rotV=(c,r)=>r===1?[-c[1],c[0],c[2]]:r===2?[-c[0],-c[1],c[2]]:r===3?[c[1],-c[0],c[2]]:c;
+function rotPrim(q,r){const t=q[0],c=q.slice();
+ if(t==='b'||t==='py'||t==='fl'){const n=RR(q[1],q[2],q[4],q[5],r);c[1]=n[0];c[2]=n[1];c[4]=n[2];c[5]=n[3]}
+ else if(t==='cy'||t==='sp'){const n=RT(q[1],q[2],r);c[1]=n[0];c[2]=n[1]}
+ else if(t==='ln'){const a=RT(q[1],q[2],r),b=RT(q[4],q[5],r);c[1]=a[0];c[2]=a[1];c[4]=b[0];c[5]=b[1]}return c}
+const townAng=()=>{const t=S.town||{};return t.ang!=null?+t.ang:(((t.rot|0)&3)*90)};
+const townRot=()=>Math.round(townAng()/90)&3;
+function applyAng(){const a=townAng(),f=(a-Math.round(a/90)*90)*Math.PI/180;PC=Math.cos(f);PS=Math.abs(f)<1e-6?0:Math.sin(f)}
+function rotateWorld(W,r){if(!r)return;W.O.forEach(o=>{o.x0=o.x;o.y0=o.y;o.pr=o.pr.map(q=>rotPrim(q,r));if(o.lo)o.lo=o.lo.map(q=>rotPrim(q,r));if(o.prB)o.prB=o.prB.map(q=>rotPrim(q,r));const n=RR(o.x,o.y,o.w,o.d,r);o.x=n[0];o.y=n[1];o.w=n[2];o.d=n[3];o.k=o.x+o.y+(o.w+o.d)/2});
+ W.G=W.G.map(q=>rotPrim(q,r));W.L.forEach(l=>{const n=RT(l.x,l.y,r);l.x=n[0];l.y=n[1]})}
+function buildWorld(){if(WORLD)return;const ps=PS,pc=PC;PS=0;PC=1;try{buildWorld0()}finally{PS=ps;PC=pc}}
+function buildWorld0(){WORLD=genWorld();WORLD.rot=townRot();orderWorld();buildSolid();rotateWorld(WORLD,WORLD.rot);WORLD.D=WORLD.O.filter(o=>o.dyn);BK=new Map();const put=(bb,ref,key)=>{for(let i=Math.floor(bb[0]/CELL);i<=Math.floor(bb[2]/CELL);i++)for(let j=Math.floor(bb[1]/CELL);j<=Math.floor(bb[3]/CELL);j++){const k=i+','+j;if(!BK.has(k))BK.set(k,{o:[],g:[]});BK.get(k)[key].push(ref)}};
+ WORLD.O.forEach(o=>{o.bb=bbox(o.pr);if(!o.dyn)put(o.bb,o,'o')});WORLD.G.forEach(q=>{const bb=bbox([q]);put(bb,q,'g')});spawn()}
 function cpoly(a,f){CX.beginPath();CX.moveTo(a[0][0],a[0][1]);for(let i=1;i<a.length;i++)CX.lineTo(a[i][0],a[i][1]);CX.closePath();CX.fillStyle=f;CX.fill()}
-function cprims(pr,lock,ox=0,oy=0,oz=0){const PX=(x,y,z)=>[(x+ox-y-oy)*TU,(x+ox+y+oy)*TU/2-(z+oz)*TU];for(const q of pr){const t=q[0],col=c=>lock?(c==='#bfe3ff'||c==='#aed6f1'?'#dcd9d2':'#ebe8e2'):c;
+function cprims(pr,lock,ox=0,oy=0,oz=0){const PX=PS!==0?(x,y,z)=>PXR(x+ox,y+oy,z+oz):(x,y,z)=>[(x+ox-y-oy)*TU,(x+ox+y+oy)*TU/2-(z+oz)*TU];for(const q of pr){const t=q[0],col=c=>lock?(c==='#bfe3ff'||c==='#aed6f1'?'#dcd9d2':'#ebe8e2'):c;
  if(t==='b'){const[,x,y,z,w,d,h,c]=q,cc=col(c);cpoly([PX(x,y+d,z),PX(x+w,y+d,z),PX(x+w,y+d,z+h),PX(x,y+d,z+h)],shK(cc,.84));cpoly([PX(x+w,y,z),PX(x+w,y+d,z),PX(x+w,y+d,z+h),PX(x+w,y,z+h)],shK(cc,.7));cpoly([PX(x,y,z+h),PX(x+w,y,z+h),PX(x+w,y+d,z+h),PX(x,y+d,z+h)],cc)}
  else if(t==='fl'){const[,x,y,z,w,d,c]=q;cpoly([PX(x,y,z),PX(x+w,y,z),PX(x+w,y+d,z),PX(x,y+d,z)],col(c))}
  else if(t==='py'){const[,x,y,z,w,d,h,c]=q,cc=col(c),A=PX(x+w/2,y+d/2,z+h);cpoly([PX(x,y+d,z),PX(x+w,y+d,z),A],shK(cc,.9));cpoly([PX(x+w,y,z),PX(x+w,y+d,z),A],shK(cc,.72))}
@@ -1789,29 +2130,34 @@ function cprims(pr,lock,ox=0,oy=0,oz=0){const PX=(x,y,z)=>[(x+ox-y-oy)*TU,(x+ox+
  else if(t==='sp'){const[,x,y,z,r,c]=q,cc=col(c),C=PX(x,y,z),R=r*TU*1.2;CX.fillStyle=shK(cc,.92);CX.beginPath();CX.arc(C[0],C[1],R,0,Math.PI*2);CX.fill();CX.fillStyle=shK(cc,1.25);CX.globalAlpha=.6;CX.beginPath();CX.arc(C[0]-R*.3,C[1]-R*.3,R*.45,0,Math.PI*2);CX.fill();CX.globalAlpha=1}
  else if(t==='ln'){const[,a,b,c,d,e,f,wd,cl]=q,A=PX(a,b,c),B=PX(d,e,f);CX.strokeStyle=col(cl);CX.lineWidth=wd;CX.beginPath();CX.moveTo(A[0],A[1]);CX.lineTo(B[0],B[1]);CX.stroke()}}}
 function sizeCanvas(){const r=CV.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);if(r.width!==cvW||r.height!==cvH){cvW=r.width;cvH=r.height;CV.width=Math.round(cvW*dpr);CV.height=Math.round(cvH*dpr)}}
-function homeCam(){const c=PX(59,59,0);return {x:c[0],y:c[1],s:innerWidth>760?.55:.42}}
-function minS(){return Math.max(.06,cvW/(2*WN*TU*1.05))}
-function clampCam(){cam.s=Math.min(2.4,Math.max(minS(),cam.s));cam.x=Math.min(WN*TU,Math.max(-WN*TU,cam.x));cam.y=Math.min(WN*TU,Math.max(-200,cam.y))}
+function homeCam(){const t=RT(59,59,townRot()),c=PX(t[0],t[1],0);return {x:c[0],y:c[1],s:innerWidth>760?.55:.42}}
+function minS(){return Math.max(.035,cvW/(2*WX*TU*1.03),cvH/(WX*TU*1.06))}
+function clampCam(){cam.s=Math.min(2.4,Math.max(minS(),cam.s));const hw=cvW/2/cam.s,hh=cvH/2/cam.s,L=[PX(0,0,0),PX(WX,0,0),PX(WX,WX,0),PX(0,WX,0)];
+ let x0=Math.min(...L.map(p=>p[0])),x1=Math.max(...L.map(p=>p[0])),y0=Math.min(...L.map(p=>p[1])),y1=Math.max(...L.map(p=>p[1]));const ex=(x1-x0)*.015,ey=(y1-y0)*.03;x0-=ex;x1+=ex;y0-=ey*1.7;y1+=ey*.35;
+ cam.x=2*hw>=x1-x0?(x0+x1)/2:Math.min(x1-hw,Math.max(x0+hw,cam.x));cam.y=2*hh>=y1-y0?(y0+y1)/2:Math.min(y1-hh,Math.max(y0+hh,cam.y))}
 function req(){if(!rq2)rq2=requestAnimationFrame(()=>{rq2=0;render()})}
 function render(){
  if(!cam||tIn)return;sizeCanvas();if(!cvW)return;clampCam();const m=townM||metrics(),s=cam.s;
- CX.setTransform(dpr,0,0,dpr,0,0);CX.clearRect(0,0,cvW,cvH);
+ CX.setTransform(dpr,0,0,dpr,0,0);CX.fillStyle='#7cc4dc';CX.fillRect(0,0,cvW,cvH);
  CX.setTransform(dpr*s,0,0,dpr*s,dpr*(cvW/2-cam.x*s),dpr*(cvH/2-cam.y*s));
  const vx0=cam.x-cvW/2/s,vy0=cam.y-cvH/2/s,vx1=cam.x+cvW/2/s,vy1=cam.y+cvH/2/s;
- cpoly([PX(-60,-60,0),PX(WN+40,-60,0),PX(WN+40,-.6,0),PX(-.6,-.6,0),PX(-.6,WN+40,0),PX(-60,WN+40,0)],'#7cc4dc');
- cpoly([PX(-.6,-.6,0),PX(WN+.6,-.6,0),PX(WN+.6,0,0),PX(0,0,0),PX(0,WN+.6,0),PX(-.6,WN+.6,0)],'#f6ead0');
- cpoly([PX(WN,0,0),PX(WN,WN,0),PX(WN,WN,-1),PX(WN,0,-1)],'#c9b38a');cpoly([PX(0,WN,0),PX(WN,WN,0),PX(WN,WN,-1),PX(0,WN,-1)],'#dccba6');
- cpoly([PX(0,0,0),PX(WN,0,0),PX(WN,WN,0),PX(0,WN,0)],'#e9e2d0');
+ let qx0=vx0,qy0=vy0,qx1=vx1,qy1=vy1;if(PS!==0){const c=[[vx0,vy0],[vx1,vy0],[vx0,vy1],[vx1,vy1]].map(w=>{const g=scrGrid(w);return [(g[0]-g[1])*TU,(g[0]+g[1])*TU/2]});qx0=Math.min(...c.map(p=>p[0]))-450;qx1=Math.max(...c.map(p=>p[0]))+450;qy0=Math.min(...c.map(p=>p[1]))-250;qy1=Math.max(...c.map(p=>p[1]))+650}
+ const KR=PS!==0?(x,y)=>{const h=WX/2;return (x-h)*(PC+PS-1)+(y-h)*(PC-PS-1)}:null;
+ const r0=WORLD.rot,RP=(x,y,z)=>{const t=RT(x,y,r0);return PX(t[0],t[1],z)};
+ cpoly([RP(-60,-60,0),RP(WX+40,-60,0),RP(WX+40,-.6,0),RP(-.6,-.6,0),RP(-.6,WX+40,0),RP(-60,WX+40,0)],'#7cc4dc');
+ cpoly([RP(-.6,-.6,0),RP(WX+.6,-.6,0),RP(WX+.6,0,0),RP(0,0,0),RP(0,WX+.6,0),RP(-.6,WX+.6,0)],'#f6ead0');
+ cpoly([PX(WX,0,0),PX(WX,WX,0),PX(WX,WX,-1),PX(WX,0,-1)],'#c9b38a');cpoly([PX(0,WX,0),PX(WX,WX,0),PX(WX,WX,-1),PX(0,WX,-1)],'#dccba6');
+ cpoly([PX(0,0,0),PX(WX,0,0),PX(WX,WX,0),PX(0,WX,0)],'#cfe0b4');{const t=RR(0,0,WN,WN,r0);cpoly([PX(t[0],t[1],0),PX(t[0]+t[2],t[1],0),PX(t[0]+t[2],t[1]+t[3],0),PX(t[0],t[1]+t[3],0)],'#e9e2d0')}
  const seenG=new Set(),seenO=new Set(),objs=[];
- for(let i=Math.floor(vx0/CELL);i<=Math.floor(vx1/CELL);i++)for(let j=Math.floor(vy0/CELL);j<=Math.floor(vy1/CELL);j++){const b=BK.get(i+','+j);if(!b)continue;
-  b.g.forEach(q=>{if(!seenG.has(q)){seenG.add(q)}});b.o.forEach(o=>{if(!seenO.has(o)&&!o.dyn&&!o.hidden&&!(o.type==='veh'&&o.start!=null&&TN<=o.start)&&o.bb[2]>=vx0&&o.bb[0]<=vx1&&o.bb[3]>=vy0&&o.bb[1]<=vy1){seenO.add(o);o.cur=null;objs.push(o)}})}
- const T=performance.now()/1000;const pv=6+WORLD.PEDS*Math.min(1,TN/WORLD.TOT);WORLD.D.forEach(o=>{if(o.hidden||(o.start!=null&&TN<=o.start)||(o.pi!=null&&o.pi>pv))return;const c=dynOff(o,T),P=PX(c[0],c[1],c[2]);if(o.bb[2]+P[0]>=vx0&&o.bb[0]+P[0]<=vx1&&o.bb[3]+P[1]>=vy0&&o.bb[1]+P[1]<=vy1){o.cur=c;o.sk=o.k+c[0]+c[1];objs.push(o)}});
- if(play&&me)objs.push({player:1,sk:me[0]+me[1]+.3});
+ for(let i=Math.floor(qx0/CELL);i<=Math.floor(qx1/CELL);i++)for(let j=Math.floor(qy0/CELL);j<=Math.floor(qy1/CELL);j++){const b=BK.get(i+','+j);if(!b)continue;
+  b.g.forEach(q=>{if(!seenG.has(q)){seenG.add(q)}});b.o.forEach(o=>{if(!seenO.has(o)&&!o.dyn&&!o.hidden&&!(o.type==='veh'&&o.start!=null&&TN<=o.start)&&o.bb[2]>=qx0&&o.bb[0]<=qx1&&o.bb[3]>=qy0&&o.bb[1]<=qy1){seenO.add(o);o.cur=null;o.zk=KR?o.k+KR(o.x+o.w/2,o.y+o.d/2):o.k;objs.push(o)}})}
+ const T=performance.now()/1000;const pv=6+WORLD.PEDS*Math.min(1,TN/WORLD.TOT);WORLD.D.forEach(o=>{if(o.hidden||(o.start!=null&&TN<=o.start)||(o.pi!=null&&o.pi>pv))return;const al=o.an&&!anOpen(o.an,m),c=al?[0,0,0]:rotV(dynOff(o,T),WORLD.rot),P=[(c[0]-c[1])*TU,(c[0]+c[1])*TU/2-c[2]*TU];if(o.bb[2]+P[0]>=qx0&&o.bb[0]+P[0]<=qx1&&o.bb[3]+P[1]>=qy0&&o.bb[1]+P[1]<=qy1){o.cur=c;o.sk=o.k+c[0]+c[1];o.zk=KR?o.sk+KR(o.x+c[0]+o.w/2,o.y+c[1]+o.d/2):o.sk;if(o.an)o.back=!al&&o.dyn.t==='osc'&&Math.cos(T*o.dyn.w+o.dyn.ph)<0;objs.push(o)}});
+ if(play&&me)objs.push({player:1,zk:me[0]+me[1]+.3+(KR?KR(me[0],me[1]):0)});
  const gl=[...seenG];gl.sort((a,b)=>a[3]-b[3]);cprims(gl,false);
- objs.sort((a,b)=>(a.sk??a.k)-(b.sk??b.k));const lo=s<.42,tiny=s<.2;frame=[];
- for(const o of objs){if(o.player){drawMe();continue}if(tiny&&o.small)continue;const lock=lockOf(o,m),c=o.cur;if(c)cprims(o.pr,lock,c[0],c[1],c[2]);else cprims(lo&&o.lo?o.lo:o.pr,lock);if(!o.np)frame.push(o)}
+ objs.sort((a,b)=>a.zk-b.zk);const lo=s<.42,tiny=s<.2;frame=[];
+ for(const o of objs){if(o.player){drawMe();continue}if(tiny&&o.small)continue;const lock=lockOf(o,m),c=o.cur;if(c)cprims(o.back&&o.prB?o.prB:o.pr,lock,c[0],c[1],c[2]);else cprims(lo&&o.lo?o.lo:o.pr,lock);if(!o.np)frame.push(o)}
  if(play&&me){CX.globalAlpha=.35;drawMe(true);CX.globalAlpha=1}
- if(bOpen('lighthouse',m)){const c=PX(.8,.8,2.05);CX.fillStyle='#fff6b0';CX.globalAlpha=.3;CX.beginPath();CX.moveTo(c[0],c[1]);CX.lineTo(c[0]-420,c[1]-150);CX.lineTo(c[0]-420,c[1]-20);CX.fill();CX.globalAlpha=.5;CX.fillStyle='#ffe066';CX.beginPath();CX.arc(c[0],c[1],16,0,7);CX.fill();CX.globalAlpha=1}
+ if(bOpen('lighthouse',m)){const c=RP(.8,.8,2.05);CX.fillStyle='#fff6b0';CX.globalAlpha=.3;CX.beginPath();CX.moveTo(c[0],c[1]);CX.lineTo(c[0]-420,c[1]-150);CX.lineTo(c[0]-420,c[1]-20);CX.fill();CX.globalAlpha=.5;CX.fillStyle='#ffe066';CX.beginPath();CX.arc(c[0],c[1],16,0,7);CX.fill();CX.globalAlpha=1}
  if(tSelO){CX.strokeStyle='#ffc145';CX.lineWidth=3/s;CX.beginPath();hull(tSelO).forEach((p,i)=>i?CX.lineTo(p[0],p[1]):CX.moveTo(p[0],p[1]));CX.closePath();CX.stroke()}
  CX.setTransform(dpr,0,0,dpr,0,0);
  const lab=(x,y,z,t,sub,dark,big)=>{const P=PX(x,y,z),sx=(P[0]-cam.x)*s+cvW/2,sy=(P[1]-cam.y)*s+cvH/2;if(sx<-100||sx>cvW+100||sy<-60||sy>cvH+60)return;
@@ -1825,15 +2171,15 @@ function render(){
   WORLD.O.filter(o=>o.feat).forEach(o=>{const b=TB[o.feat],lk=!bOpen(o.feat,m),un=b.items.filter(i=>itOpen(i,m)).length;lab(o.x+o.w/2,o.y+o.d/2,o.h+.2,b.n,lk?'Locked':b.items.length?`${un} of ${b.items.length} inside`:b.landmark?'On':'Open',tSelO===o,false)})}
 }
 function toWorld(sx,sy){return [(sx-cvW/2)/cam.s+cam.x,(sy-cvH/2)/cam.s+cam.y]}
-function pickAt(sx,sy){const w=toWorld(sx,sy);for(let i=frame.length-1;i>=0;i--){const o=frame[i],c=o.cur?PX(o.cur[0],o.cur[1],o.cur[2]):[0,0];if(w[0]<o.bb[0]+c[0]||w[0]>o.bb[2]+c[0]||w[1]<o.bb[1]+c[1]||w[1]>o.bb[3]+c[1])continue;if(inPoly(w,hull(o)))return o}return null}
+function pickAt(sx,sy){const w=toWorld(sx,sy);for(let i=frame.length-1;i>=0;i--){const o=frame[i];if(PS===0){const c=o.cur?[(o.cur[0]-o.cur[1])*TU,(o.cur[0]+o.cur[1])*TU/2-o.cur[2]*TU]:[0,0];if(w[0]<o.bb[0]+c[0]||w[0]>o.bb[2]+c[0]||w[1]<o.bb[1]+c[1]||w[1]>o.bb[3]+c[1])continue}if(inPoly(w,hull(o)))return o}return null}
 function drawTown(){
  const m=metrics();townM=m;TN=townScore();
  if(tIn){if(String(tIn).startsWith('o:'))return drawGInside(WORLD.O[+tIn.slice(2)]);return drawInside(m)}
- $('tMap').hidden=false;$('tInside').hidden=true;buildWorld();sizeCanvas();if(!cam){cam=homeCam();if(play&&me){const c=PX(me[0],me[1],.4);cam={x:c[0],y:c[1],s:playS}}}
- const keys=[];Object.entries(TB).forEach(([id,b])=>{if(bOpen(id,m))keys.push(id);b.items.forEach(i=>{if(bOpen(id,m)&&itOpen(i,m))keys.push(id+':'+i[0])})});
+ $('tMap').hidden=false;$('tInside').hidden=true;applyAng();if(WORLD&&WORLD.rot!==townRot())WORLD=null;buildWorld();sizeCanvas();if(!cam){cam=homeCam();if(play&&me){const c=PX(me[0],me[1],.4);cam={x:c[0],y:c[1],s:playS}}}
+ const keys=[];Object.entries(TB).forEach(([id,b])=>{if(bOpen(id,m))keys.push(id);b.items.forEach(i=>{if(bOpen(id,m)&&itOpen(i,m))keys.push(id+':'+i[0])})});Object.keys(ANM).forEach(k=>{if(anOpen(k,m))keys.push('an:'+k)});
  const seen=new Set(S.town.seen),fresh=keys.filter(k=>!seen.has(k));
- if(fresh.length&&S.town.seen.length){const names=fresh.slice(0,6).map(k=>{const [b,i]=k.split(':');return i?`${TB[b].items.find(x=>x[0]===i)[1]} (${TB[b].n})`:`${TB[b].n} is open`});$('tNew').innerHTML=`<b>New in town:</b> ${names.map(esc).join(', ')}${fresh.length>6?'…':''}`;$('tNew').hidden=false}else $('tNew').hidden=true;
- S.town.seen=keys;save();drawTProg();
+ if(fresh.length&&S.town.seen.length){const names=fresh.slice(0,6).map(k=>{const [b,i]=k.split(':');if(b==='an')return `${ANM[i].n} came to life in the forest`;return i?`${TB[b].items.find(x=>x[0]===i)[1]} (${TB[b].n})`:`${TB[b].n} is open`});$('tNew').innerHTML=`<b>New in town:</b> ${names.map(esc).join(', ')}${fresh.length>6?'…':''}`;$('tNew').hidden=false}else $('tNew').hidden=true;
+ S.town.seen=keys;save();drawTProg();drawAni(m);
  if(tSel)drawTPanel(m);else drawGPanel();startLoop()}
 function checkGain(){if(S.testAll)return;const n=townScore();if(S.town.lastN==null){S.town.lastN=n;return}if(n<=S.town.lastN){if(n<S.town.lastN)S.town.lastN=n;return}
  buildWorld();const a=S.town.lastN,tot=WORLD.TOT,b=Math.min(n,tot);S.town.lastN=n;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}if(a>=tot)return;
@@ -1845,7 +2191,19 @@ function checkGain(){if(S.testAll)return;const n=townScore();if(S.town.lastN==nu
  el.append(h,sp,sm,row);$('toasts').appendChild(el);setTimeout(()=>el.remove(),9000);if(!$('v-town').hidden){TN=n;drawTProg()}}
 function drawTProg(){const tot=WORLD.TOT,n=Math.min(TN,tot),td=S.testAll?0:townDay(today());
  $('tProg').innerHTML=`<div class="row" style="justify-content:space-between"><div><b class="tpn">${fmtN(n)}</b> <span class="note">of ${fmtN(tot)} town items unlocked (${(n/tot*100).toFixed(n/tot<.1?1:0)}%)</span></div><span class="note"><b>+${fmtN(td)}</b> today</span></div><div class="prog"><i style="width:${Math.max(.3,n/tot*100)}%"></i></div><p class="note" style="margin:4px 0 0">Each task you finish = 1 item · every 30 focus minutes = 1 · each exercise = 1 · a finished workout = 10 · a day with every habit = 3 · a day of brain games = 1. Houses and vehicles open from downtown outwards. With 8 hours of focus, a daily workout and about 20 small tasks a day you earn about 55 items a day, so the whole town takes around two years. The harder you work, the sooner it opens.</p>`}
-function drawGPanel(){const pn=$('tPanel');if(!tSelO){pn.classList.remove('on');return}const o=tSelO,v=o.type==='veh';
+function drawAnPanel(o){const pn=$('tPanel'),A=ANM[o.an],m=townM||metrics(),q=A.need,op=m[q[0]]>=q[1],v=Math.min(m[q[0]],q[1]),cnt=WORLD.O.filter(x=>x.an===o.an).length;
+ pn.innerHTML=`<div class="tph"><span class="tpk">${op?'In your forest':'Locked'}</span><button class="tpx" id="tClose" aria-label="Close">×</button></div><div class="anico">${anSvg(o.an,!op)}</div><h3>${esc(A.n)}</h3><p>${esc(A.d)}</p>`+(op?`<div class="tpl"><b>Unlocked!</b><span>${cnt>1?`${cnt} of them live`:'It lives'} in your forest. Goal reached: ${esc(q[2].toLowerCase())}.</span></div>`
+  :`<div class="tpl"><b>How to unlock</b><span>${esc(q[2])}. Until then it stands here as a grey statue. You have ${fmtN(v)} of ${fmtN(q[1])} ${esc(q[4])}.</span><div class="tpb"><i style="width:${v/q[1]*100}%"></i></div></div><a class="btn go sm" href="#${q[3]}">Go to ${TABN[q[3]]}</a>`);
+ pn.classList.add('on');$('tClose').onclick=()=>selectO(null)}
+function drawAni(m){const ks=Object.keys(ANM),on=ks.filter(k=>anOpen(k,m)).length;
+ $('tAni').innerHTML=`<div class="row" style="justify-content:space-between;align-items:baseline"><h3 style="margin:0">Forest animals</h3><span class="note"><b>${on}</b> of ${ks.length} came to life</span></div><p class="note" style="margin:4px 0 10px">Each animal has its own goal. Until you reach it, the animal stands in the forest as a grey statue. Tap one to find it on the map.</p><div class="anl">${ks.map(k=>{const A=ANM[k],q=A.need,v=Math.min(m[q[0]],q[1]),op=v>=q[1];return `<button class="an${op?' on':''}" data-an="${k}">${anSvg(k,!op)}<span><b>${esc(A.n)}</b><small>${op?'In your forest':esc(q[2])}</small>${op?'':`<span class="pb"><i style="width:${(v/q[1]*100).toFixed(1)}%"></i></span>`}</span></button>`}).join('')}</div>`}
+$('tAni').onclick=e=>{const b=e.target.closest('[data-an]');if(!b||!WORLD)return;const o=WORLD.O.find(x=>x.an===b.dataset.an);if(!o)return;if(play)setPlay(false);$('tCv').scrollIntoView({behavior:'smooth',block:'center'});selectO(o)};
+function anGain(){if(S.testAll||!S.town||typeof ANM==='undefined')return;const m=metrics(),on=Object.keys(ANM).filter(k=>anOpen(k,m));if(!S.town.anOn){S.town.anOn=on;return}const nw=on.filter(k=>!S.town.anOn.includes(k));S.town.anOn=on;if(!nw.length)return;save();
+ const el=document.createElement('div');el.className='toast';el.setAttribute('role','status');const h=document.createElement('b');h.textContent=nw.length>1?'New animals in your forest!':`New in your forest: ${ANM[nw[0]].n}`;
+ const sp=document.createElement('span');sp.textContent=nw.length>1?nw.map(k=>ANM[k].n).join(', ')+' came to life.':`You reached the goal: ${ANM[nw[0]].need[2].toLowerCase()}.`;
+ const row=document.createElement('div');row.className='row';row.style.marginTop='10px';const go=document.createElement('button');go.className='btn go sm';go.textContent='See them';go.onclick=()=>{el.remove();location.hash='town';setTimeout(()=>{const o=WORLD&&WORLD.O.find(x=>x.an===nw[0]);if(o){$('tCv').scrollIntoView({block:'center'});selectO(o)}},400)};const x=document.createElement('button');x.className='btn quit sm';x.textContent='Close';x.onclick=()=>el.remove();row.append(go,x);
+ el.append(h,sp,row);$('toasts').appendChild(el);setTimeout(()=>el.remove(),10000)}
+function drawGPanel(){const pn=$('tPanel');if(!tSelO){pn.classList.remove('on');return}if(tSelO.an)return drawAnPanel(tSelO);const o=tSelO,v=o.type==='veh';
  const kind=v?VKIND[o.kind]||'Vehicle':{house:'House',apt:'Apartment block',tower:'Office tower',shop:'Shop',barn:'Barn',cool:'Power plant',factory:'Factory',ware:'Warehouse',stadium:'Stadium',hospital:'Hospital',police:'Police station',firest:'Fire station',mall:'Shopping mall',univ:'University',school:'School',hotel:'Hotel',ferris:'Ride',carousel:'Ride',terminal:'Airport',ctower:'Airport',hangar:'Airport',barracks:'Army base',hq:'Army base'}[o.type]||'Building';
  const lk=o.start!=null&&TN<=o.start,ul=o.start!=null?Math.max(0,Math.min(o.nIt,TN-o.start)):0;
  pn.innerHTML=`<div class="tph"><span class="tpk">${lk?'Locked':esc(kind)}</span><button class="tpx" id="tClose" aria-label="Close">×</button></div><h3>${esc(o.name||VKIND[o.kind]||kind)}</h3><p>${o.addr?esc(o.addr):v?'A vehicle you can get into.':'A building you can go into.'}</p>${lk?`<div class="tpl"><b>Opens after ${fmtN(o.start+1-TN)} more town items</b><span>Finish tasks, focus, train and keep your habits to earn items.</span><div class="tpb"><i style="width:${Math.min(100,TN/(o.start+1)*100)}%"></i></div></div>`:`<div class="tpl"><b>${ul} of ${o.nIt} things inside unlocked</b>${ul<o.nIt?`<span>The next one comes with your next town item${o.start+ul+1-TN>1?'s':''}.</span>`:'<span>Everything is unlocked!</span>'}</div><button class="btn go sm" id="tEnterG">${v?'Get in':'Go inside'}</button>`}`;
@@ -1857,7 +2215,7 @@ const ZKEY={air:'airport',army:'army'};
 let TN=0;
 function townDay(dk){const r=S.rw[dk]||{},fm=S.forest.filter(t=>t.ok&&day(t.at)===dk).reduce((a,t)=>a+t.mins,0);return S.tasks.filter(t=>t.done&&t.doneAt&&day(t.doneAt)===dk).length+Math.floor(fm/30)+Object.keys((S.gymHist||{})[dk]||{}).length+(r.gym?10:0)+(r.habits?3:0)+(r.brain?1:0)}
 function townScore(){if(S.testAll)return 1e9;const r=Object.values(S.rw),fm=S.forest.filter(t=>t.ok).reduce((a,t)=>a+t.mins,0);return S.tasks.filter(t=>t.done).length+Math.floor(fm/30)+Object.values(S.gymHist||{}).reduce((a,v)=>a+Object.keys(v).length,0)+10*r.filter(x=>x.gym).length+3*r.filter(x=>x.habits).length+r.filter(x=>x.brain).length}
-const enterable=o=>!o.feat&&(o.it||o.type==='house'||(o.type==='veh'&&IP[IPV[o.kind]||o.kind]));
+const enterable=o=>!o.feat&&!o.noIn&&(o.it||o.type==='house'||(o.type==='veh'&&IP[IPV[o.kind]||o.kind]));
 function orderWorld(){const ord=WORLD.O.filter(enterable).map(o=>{let d=Math.hypot(o.x+o.w/2-58,o.y+o.d/2-58);if(o.zone==='air'||o.zone==='army')d+=120;if(o.type==='veh')d+=3;return [d,o]}).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);
  let idx=0;ord.forEach(o=>{o.start=idx;o.nIt=interiorOf(o).items.length;idx+=o.nIt});WORLD.ORD=ord;WORLD.TOT=idx;
  const bl=ord.filter(o=>o.type!=='veh');WORLD.L.forEach(l=>{if(l.lv!==1)return;let bd=9,bo=null;bl.forEach(o=>{const d=Math.hypot(o.x+o.w/2-l.x,o.y+o.d/2-l.y);if(d<bd){bd=d;bo=o}});l.o=bo});let pi=0;WORLD.O.forEach(o=>{if(o.type==='ped')o.pi=pi++});WORLD.PEDS=pi}
@@ -1871,28 +2229,29 @@ function VMb(o,ax){const k=o.kind,c=o.col||'#d9485f';
  if(k==='truck'||k==='armytruck'||k==='fire'||k==='amb')return {pr:VM.truck(c,ax),w:ax?2.06:.55,d:ax?.55:2.06};
  if(k==='tractor')return {pr:VM.tractor(),w:.6,d:.45};if(k==='tank')return {pr:VM.tank(),w:2,d:1};
  return {pr:VM.car(c,ax),w:ax?.9:.42,d:ax?.42:.9}}
-const lockOf=(o,m)=>o.feat?!bOpen(o.feat,m):((o.start!=null&&TN<=o.start)||(o.zone&&ZKEY[o.zone]?!bOpen(ZKEY[o.zone],m):false));
+const lockOf=(o,m)=>o.an?!anOpen(o.an,m):o.feat?!bOpen(o.feat,m):((o.start!=null&&TN<=o.start)||(o.zone&&ZKEY[o.zone]?!bOpen(ZKEY[o.zone],m):false));
 let play=false,me=null,drive=null,keys={},joy=[0,0],goTo=null,playS=innerWidth>760?1.15:.95,loopOn=false,lastT=0,meT=0,walkPh=0,moving=false,lockZ=null,lockAt=0,promptKey='',SOL=null,GW=0;
 function isSolid(o){if(o.dyn||o.type==='veh'||o.type==='tree'||o.type==='ped'||o.type==='pier'||o.feat==='park')return false;if(o.type==='deco')return !!o.solid;return true}
 function buildSolid(){GW=WN*2;SOL=new Uint8Array(GW*GW);const mark=(x,y,w,d)=>{for(let i=Math.floor((x+.06)*2);i<Math.ceil((x+w-.06)*2);i++)for(let j=Math.floor((y+.06)*2);j<Math.ceil((y+d-.06)*2);j++)if(i>=0&&j>=0&&i<GW&&j<GW)SOL[j*GW+i]=1};
  WORLD.O.forEach(o=>{if(isSolid(o))mark(o.x,o.y,o.w,o.d)});WORLD.G.forEach(q=>{if(q[6]==='#3fa9d6')mark(q[1],q[2],q[4],q[5])})}
-function solidAt(x,y){if(x<0||y<0||x>=WN||y>=WN)return true;
+function solidAt(x,y){if(WORLD&&WORLD.rot){const c=RT(x,y,(4-WORLD.rot)&3);x=c[0];y=c[1]}if(x<0||y<0||x>=WN||y>=WN)return true;
  for(const z in WORLD.Z){const r=WORLD.Z[z];if(x>=r[0]-.3&&x<r[2]+.3&&y>=r[1]-.3&&y<r[3]+.3&&!bOpen(ZKEY[z],townM||metrics())){lockZ=z;lockAt=performance.now();return true}}
  return !!SOL[Math.floor(y*2)*GW+Math.floor(x*2)]}
 const free=(x,y,r)=>!solidAt(x-r,y-r)&&!solidAt(x+r,y-r)&&!solidAt(x-r,y+r)&&!solidAt(x+r,y+r);
-function spawn(){let p=S.town.me||[55.5,57.5];if(!free(p[0],p[1],.2))p=[55.5,57.5];me=p.slice()}
+function spawn(){const r=WORLD.rot;let p=S.town.me||[55.5,57.5];p=RT(p[0],p[1],r);if(!free(p[0],p[1],.2))p=RT(55.5,57.5,r);me=p.slice()}
 function dynOff(o,t){const d=o.dyn;if(d.t==='park')return [d.dx||0,d.dy||0,0];
- if(d.t==='lane'){const c0=d.a==='x'?o.x:o.y,L=d.max-d.min,cur=d.min+(((c0-d.min+d.sp*t)%L)+L)%L;return d.a==='x'?[cur-c0,0,0]:[0,cur-c0,0]}
- if(d.t==='osc'){const v=Math.sin(t*d.w+d.ph)*d.amp;return d.a==='x'?[v,0,0]:[0,v,0]}
+ if(d.t==='lane'){const c0=d.a==='x'?(o.x0??o.x):(o.y0??o.y),L=d.max-d.min,cur=d.min+(((c0-d.min+d.sp*t)%L)+L)%L;return d.a==='x'?[cur-c0,0,0]:[0,cur-c0,0]}
+ if(d.t==='osc'){const v=Math.sin(t*d.w+d.ph)*d.amp,z=d.hop?Math.abs(Math.sin(t*d.hf+d.ph))*d.hop:0;return d.a==='x'?[v,0,z]:[0,v,z]}
+ if(d.t==='fly'){const a=t*d.w+d.ph;return [Math.cos(a)*d.amp,Math.sin(a)*d.amp*.7,Math.sin(t*2.3+d.ph)*.15]}
  if(d.t==='take'){const p=(t%24)/24,x=p<.85?p*40:0;return [x,0,Math.max(0,(p-.45)*2.4)*7]}return [0,0,0]}
 function update(dt){
- let vx=joy[0],vy=joy[1];if(keys.l)vx-=1;if(keys.r)vx+=1;if(keys.u)vy-=1;if(keys.d)vy+=1;
- if(goTo&&!vx&&!vy){const dx=goTo[0]-me[0],dy=goTo[1]-me[1],dd=Math.hypot(dx,dy);if(dd<.15)goTo=null;else{const P=PX(dx,dy,0);vx=P[0];vy=P[1];const n=Math.hypot(vx,vy);vx/=n;vy/=n}}
+ let vx=joy[0],vy=joy[1],gw=null;if(keys.l)vx-=1;if(keys.r)vx+=1;if(keys.u)vy-=1;if(keys.d)vy+=1;
+ if(goTo&&!vx&&!vy){const dx=goTo[0]-me[0],dy=goTo[1]-me[1],dd=Math.hypot(dx,dy);if(dd<.15)goTo=null;else{gw=[dx/dd,dy/dd];vx=1;vy=0}}
  const mag=Math.min(1,Math.hypot(vx,vy));moving=mag>.05;
- if(moving){let wx=(vx+2*vy)/2,wy=(2*vy-vx)/2;const n=Math.hypot(wx,wy)||1;wx/=n;wy/=n;
+ if(moving){let wx=(vx+2*vy)/2,wy=(2*vy-vx)/2;if(gw){wx=gw[0];wy=gw[1]}else if(PS!==0){const a=wx*PC+wy*PS;wy=-wx*PS+wy*PC;wx=a}const n=Math.hypot(wx,wy)||1;wx/=n;wy/=n;
   const sp=(drive?(drive.kind==='tank'?5:drive.kind==='tractor'?4:drive.kind==='bus'?7:10):3.6)*mag*dt,r=drive?.3:.18,nx=me[0]+wx*sp,ny=me[1]+wy*sp;let ok=false;
   if(free(nx,me[1],r)){me[0]=nx;ok=true}if(free(me[0],ny,r)){me[1]=ny;ok=true}if(!ok)goTo=null;walkPh+=dt*12;if(drive)drive.face=Math.abs(wx)>Math.abs(wy)?'x':'y';
-  if(performance.now()-meT>2000){meT=performance.now();S.town.me=[+me[0].toFixed(2),+me[1].toFixed(2)];save()}}
+  if(performance.now()-meT>2000){meT=performance.now();{const c=RT(me[0],me[1],(4-WORLD.rot)&3);S.town.me=[+c[0].toFixed(2),+c[1].toFixed(2)]}save()}}
  const c=PX(me[0],me[1],.4),k=Math.min(1,dt*9);cam.x+=(c[0]-cam.x)*k;cam.y+=(c[1]-cam.y)*k;cam.s+=(playS-cam.s)*k;
  updPrompt()}
 function nearest(){if(drive)return null;let best=null,bd=1e9;for(const o of frame){if(o.player||!(o.feat||o.it||o.type==='house'||(o.type==='veh'&&IP[IPV[o.kind]||o.kind])))continue;const c=o.cur||[0,0,0],x=o.x+c[0],y=o.y+c[1],dx=Math.max(x-me[0],0,me[0]-(x+o.w)),dy=Math.max(y-me[1],0,me[1]-(y+o.d)),d=Math.hypot(dx,dy);if(d<(o.type==='veh'?.75:1)&&d<bd){bd=d;best=o}}return best}
@@ -1926,7 +2285,7 @@ function drawMe(ghost){if(drive){const sp=VMb(drive,(drive.face||'y')==='x');cpr
  const h=PX(me[0],me[1],1.05+Math.sin(performance.now()/300)*.05);CX.fillStyle='#ffc145';CX.strokeStyle='#14213d';CX.lineWidth=1.5;CX.beginPath();CX.moveTo(h[0]-7,h[1]-10);CX.lineTo(h[0]+7,h[1]-10);CX.lineTo(h[0],h[1]);CX.closePath();CX.fill();CX.stroke()}
 function loop(t){if($('v-town').hidden||tIn){loopOn=false;return}const dt=Math.min(.05,(t-(lastT||t))/1000);lastT=t;if(play&&me)update(dt);render();requestAnimationFrame(loop)}
 function startLoop(){if(!loopOn){loopOn=true;lastT=0;requestAnimationFrame(loop)}}
-function setPlay(p){play=p;$('tJoy').hidden=!p;$('tzHome').textContent=p?'Map view':'Play';if(p){goTo=null}else{$('tAct').hidden=true;promptKey='';cam.s=Math.max(minS(),.35)}$('tHint').textContent=p?'Move with the joystick, the arrow keys or W A S D, or tap where you want to walk. Walk up to a house or vehicle to go inside, or get in a car and drive.':'Map view: drag to look around, pinch or scroll to zoom, tap anything to see it. Tap Play to walk again.'}
+function setPlay(p){play=p;$('tJoy').hidden=!p;$('tzHome').textContent=p?'Map view':'Play';if(p){goTo=null}else{$('tAct').hidden=true;promptKey='';cam.s=Math.max(minS(),.35)}$('tHint').textContent=p?'Move with the joystick, the arrow keys or W A S D, or tap where you want to walk. Walk up to a house or vehicle to go inside, or get in a car and drive.':'Map view: drag to look around, pinch or scroll to zoom, twist with two fingers to turn the map, tap anything to see it. Tap Play to walk again.'}
 const KM={ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r'};
 addEventListener('keydown',e=>{if($('v-town').hidden||tIn||!play)return;if(/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))return;const k=KM[e.code];if(k){keys[k]=1;goTo=null;e.preventDefault()}
  if(e.code==='KeyE'){const b=$('tAct').querySelector('[data-a]');if(b){b.click();e.preventDefault()}}});
@@ -1958,21 +2317,42 @@ function selectO(o){tSelO=o;tSel=o&&o.feat?o.feat:null;
 function selectB(id){selectO(id?WORLD.O.find(o=>o.feat===id):null)}
 const tz={pts:new Map(),moved:false,c0:null,p0:null,d0:0};
 const tDist=()=>{const a=[...tz.pts.values()];return Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])};
+const tAng=()=>{const a=[...tz.pts.values()];return Math.atan2(a[1][1]-a[0][1],a[1][0]-a[0][0])};
 const tMid=()=>{const a=[...tz.pts.values()];return [(a[0][0]+a[1][0])/2,(a[0][1]+a[1][1])/2]};
-const rel=e=>{const r=CV.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+const rel=e=>{const r=CV.parentNode.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
 function zoomAt(base,f,pt){const w=[(pt[0]-cvW/2)/base.s+base.x,(pt[1]-cvH/2)/base.s+base.y],ns=Math.min(2.4,Math.max(minS(),base.s*f));cam={x:w[0]-(pt[0]-cvW/2)/ns,y:w[1]-(pt[1]-cvH/2)/ns,s:ns};req()}
-CV.addEventListener('pointerdown',e=>{try{CV.setPointerCapture(e.pointerId)}catch(x){}tz.pts.set(e.pointerId,rel(e));cancelAnimationFrame(camAnim);tz.c0={...cam};tz.p0=rel(e);if(tz.pts.size===1)tz.moved=false;else{tz.d0=tDist();tz.moved=true}});
+CV.addEventListener('contextmenu',e=>e.preventDefault());
+CV.addEventListener('pointerdown',e=>{try{CV.setPointerCapture(e.pointerId)}catch(x){}tz.pts.set(e.pointerId,rel(e));cancelAnimationFrame(camAnim);tz.c0={...cam};tz.p0=rel(e);
+ if(tz.pts.size===1){tz.moved=false;tz.rd=e.pointerType==='mouse'&&(e.button===2||e.shiftKey)&&!drive?{a:townAng(),keep:play?null:camGrid()}:null}
+ else{tz.d0=tDist();tz.al=tAng();tz.acc=0;tz.rot=false;tz.rd=null;tz.moved=true}});
 CV.addEventListener('pointermove',e=>{if(!tz.pts.has(e.pointerId))return;const p=rel(e);tz.pts.set(e.pointerId,p);
- if(tz.pts.size===1){const dx=p[0]-tz.p0[0],dy=p[1]-tz.p0[1];if(Math.hypot(dx,dy)>6)tz.moved=true;if(tz.moved&&!play){cam={x:tz.c0.x-dx/tz.c0.s,y:tz.c0.y-dy/tz.c0.s,s:tz.c0.s};req()}}
- else if(tz.pts.size===2&&tz.d0){if(play)playS=Math.min(2.4,Math.max(.35,tz.c0.s*tDist()/tz.d0));else zoomAt(tz.c0,tDist()/tz.d0,tMid())}});
+ if(tz.pts.size===1){const dx=p[0]-tz.p0[0],dy=p[1]-tz.p0[1];if(Math.hypot(dx,dy)>6)tz.moved=true;
+  if(tz.rd){if(tz.moved){cancelAnimationFrame(rotRaf);setTownAng(tz.rd.a-dx*.35,tz.rd.keep)}return}
+  if(tz.moved&&!play){cam={x:tz.c0.x-dx/tz.c0.s,y:tz.c0.y-dy/tz.c0.s,s:tz.c0.s};req()}}
+ else if(tz.pts.size===2&&tz.d0){const a=tAng();let d=a-tz.al;d=Math.atan2(Math.sin(d),Math.cos(d));tz.al=a;tz.acc+=d;
+  if(!tz.rot&&!drive&&Math.abs(tz.acc)>.12){tz.rot=true;tz.acc=0;tz.ang0=townAng();tz.keep=play?null:camGrid();tz.c0={...cam};tz.d0=tDist();cancelAnimationFrame(rotRaf)}
+  if(tz.rot){setTownAng(tz.ang0+tz.acc*180/Math.PI,tz.keep);const f=tDist()/tz.d0;if(play)playS=Math.min(2.4,Math.max(.35,tz.c0.s*f));else{cam.s=Math.min(2.4,Math.max(minS(),tz.c0.s*f));req()}return}
+  if(play)playS=Math.min(2.4,Math.max(.35,tz.c0.s*tDist()/tz.d0));else zoomAt(tz.c0,tDist()/tz.d0,tMid())}});
 const tUp=e=>{if(!tz.pts.has(e.pointerId))return;const one=tz.pts.size===1,p=rel(e);tz.pts.delete(e.pointerId);
- if(one&&!tz.moved&&e.type==='pointerup'){const o=pickAt(p[0],p[1]);if(o)selectO(o!==tSelO?o:null);else if(play&&!drive){const w=toWorld(p[0],p[1]);goTo=[(w[0]/TU+2*w[1]/TU)/2,(2*w[1]/TU-w[0]/TU)/2];if(tSelO||tSel)selectO(null)}else selectO(null)}
+ if(one&&!tz.moved&&e.type==='pointerup'){const o=pickAt(p[0],p[1]);if(o)selectO(o!==tSelO?o:null);else if(play&&!drive){const w=toWorld(p[0],p[1]);goTo=scrGrid(w);if(tSelO||tSel)selectO(null)}else selectO(null)}
+ if(tz.pts.size<2&&tz.rot){tz.rot=false;save()}if(!tz.pts.size&&tz.rd){tz.rd=null;save()}
  if(tz.pts.size===1){tz.p0=[...tz.pts.values()][0];tz.c0={...cam};tz.d0=0}};
 CV.addEventListener('pointerup',tUp);CV.addEventListener('pointercancel',tUp);
 CV.addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(camAnim);if(play)playS=Math.min(2.4,Math.max(.35,playS*Math.pow(.9985,e.deltaY)));else zoomAt(cam,Math.pow(.9985,e.deltaY),rel(e))},{passive:false});
 $('tzIn').onclick=()=>{if(play){playS=Math.min(2.4,playS*1.4);return}cancelAnimationFrame(camAnim);animCam({...cam,s:Math.min(2.4,cam.s*1.5)},300)};
 $('tzOut').onclick=()=>{if(play){playS=Math.max(.35,playS/1.4);return}cancelAnimationFrame(camAnim);animCam({...cam,s:Math.max(minS(),cam.s/1.5)},300)};
-$('tzAll').onclick=()=>{const c=PX(WN/2,WN/2,0);animCam({x:c[0],y:c[1],s:minS()})};
+function scrGrid(w){const X=w[0]/TU,Y=2*w[1]/TU;let gx=(X+Y)/2,gy=(Y-X)/2;if(PS!==0){const h=WX/2,dx=gx-h,dy=gy-h;gx=h+dx*PC+dy*PS;gy=h-dx*PS+dy*PC}return [gx,gy]}
+function camGrid(){const g=scrGrid([cam.x,cam.y]);return RT(g[0],g[1],(4-WORLD.rot)&3)}
+let rotRaf=0;
+function setTownAng(a,keep){if(!WORLD)return;a=((a%360)+360)%360;const r=Math.round(a/90)&3;S.town.ang=Math.round(a*100)/100;S.town.rot=r;
+ if(WORLD.rot!==r){const cm=me?RT(me[0],me[1],(4-WORLD.rot)&3):null;tSel=null;tSelO=null;$('tPanel').classList.remove('on');WORLD=null;buildWorld();if(cm){const n=RT(cm[0],cm[1],r);me=[n[0],n[1]];goTo=null}}
+ applyAng();if(keep){const n=RT(keep[0],keep[1],r),P=PX(n[0],n[1],0);cam.x=P[0];cam.y=P[1]}req()}
+function turnBy(d,ms=480){if(!WORLD||drive||!cam)return;cancelAnimationFrame(rotRaf);cancelAnimationFrame(camAnim);const a0=townAng(),keep=play?null:camGrid(),t0=performance.now();
+ const step=t=>{const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-(-2*k+2)**2/2;setTownAng(a0+d*e,keep);if(k<1)rotRaf=requestAnimationFrame(step);else save()};rotRaf=requestAnimationFrame(step)}
+$('tzRotL').onclick=()=>turnBy(-45);$('tzRotR').onclick=()=>turnBy(45);
+addEventListener('keydown',e=>{if($('v-town').hidden||tIn||play||e.ctrlKey||e.metaKey||e.altKey)return;if(/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))return;
+ if(e.code==='KeyQ')turnBy(-45);else if(e.code==='KeyE')turnBy(45);});
+$('tzAll').onclick=()=>{const c=PX(WX/2,WX/2,0);animCam({x:c[0],y:c[1],s:minS()})};
 $('tzHome').onclick=()=>animCam(homeCam());
 addEventListener('resize',()=>{if(!$('v-town').hidden)req()});
 // inside
@@ -2029,19 +2409,20 @@ $('rTray').addEventListener('click',e=>{if(String(tIn).startsWith('o:')){const x
 function modal(art,t,p,btns){$('mP').style.textAlign='';$('mP').style.whiteSpace='';$('mArt').innerHTML=art?`<svg viewBox="0 0 200 220" class="grow">${art}</svg>`:'';$('mT').textContent=t;$('mP').textContent=p;
  $('mB').innerHTML='';btns.forEach(([l,cls,fn])=>{const b=document.createElement('button');b.className='btn '+cls;b.textContent=l;b.onclick=()=>{$('modal').classList.remove('on');fn&&fn()};$('mB').appendChild(b)});
  $('modal').classList.add('on');$('mB').firstChild.focus()}
-const VIEWS=['garden','town','focus','brain','gym','habits','tasks','month','options'];
+const VIEWS=['garden','town','focus','brain','gym','habits','tasks','reminders','alarm','month','options'];
 function show(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'garden';
  VIEWS.forEach(k=>$('v-'+k).hidden=k!==v);document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- if(v==='garden'){drawGarden();drawPanel();drawMissions()}if(v==='gym'||v==='sched')drawGym();if(v==='habits')drawHabits();if(v==='tasks')drawTasks();if(v==='options')drawUnlocks();if(v==='month')drawMonth();if(v==='town')drawTown();if(v!=='garden'){mode='view';selId=null;bSel=null}}
+ if(v==='garden'){drawGarden();drawPanel();drawMissions()}if(v==='gym'||v==='sched')drawGym();if(v==='habits')drawHabits();if(v==='tasks')drawTasks();if(v==='reminders')drawRems();if(v==='alarm')drawAlarm();if(v==='options')drawUnlocks();if(v==='month')drawMonth();if(v==='town')drawTown();if(v!=='garden'){mode='view';selId=null;bSel=null}}
 addEventListener('hashchange',()=>{show();scrollTo(0,0)});
 function renderAll(){renderTop();drawTbar();drawSetup();drawFace();show()}
 
 if(S.run){const r=S.run;
  if(r.strict&&r.hid&&Date.now()-r.hid>10000){renderAll();finish(false,'You left the page while the tree was growing.')}
  else{delete r.hid;if(Date.now()>=r.end){renderAll();finish(true)}}}
-drawAmb();drawSongs();mmNew();renderAll();
+drawAmb();drawSongs();mmNew();renderAll();drawGuard();hashCmd();
 bootAuth();
-setInterval(()=>{if(S.run){if(Date.now()>=S.run.end)finish(true);else drawFace()}remCheck();alarmCheck()},1000);
+if(S.run&&S.run.strict&&!S.run.guard){if(S.run.hid)backFrom();else if(S.run.ask)askAway(S.run,S.run.ask*1000);else keepAwake(true)}
+setInterval(()=>{const r=S.run;if(r){if(r.hid&&!document.hidden)backFrom();if(r.ask){if(!document.hidden&&!$('modal').classList.contains('on'))askAway(r,r.ask*1000)}else if(!r.hid&&S.run===r){if(Date.now()>=r.end)finish(true);else drawFace()}}remCheck();alarmCheck()},1000);
 setInterval(drawTbar,30000);remCheck();
 }
 </script>
