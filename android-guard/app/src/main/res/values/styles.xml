@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#1F4D3A</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+        <item name="android:colorAccent">#2F7D42</item>
+        <item name="android:colorPrimary">#1F4D3A</item>
+        <item name="android:windowBackground">@android:color/white</item>
+    </style>
+    <style name="FocusTheme" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">#1F4D3A</item>
+        <item name="android:navigationBarColor">#1F4D3A</item>
+        <item name="android:colorAccent">#FFC145</item>
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+    <style name="Clear" parent="android:Theme.Translucent.NoTitleBar">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+</resources>

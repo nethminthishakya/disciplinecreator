@@ -1,0 +1,57 @@
+name: Build Focus Guard (Android)
+
+on:
+  push:
+    paths:
+      - 'android-guard/**'
+      - '.github/workflows/focus-guard.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Signing key (optional)
+        env:
+          KS_B64: ${{ secrets.FOCUS_GUARD_KEYSTORE }}
+        run: |
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/guard.jks"
+            echo "KS_FILE=$RUNNER_TEMP/guard.jks" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build the APK
+        working-directory: android-guard
+        env:
+          KS_PASS: ${{ secrets.FOCUS_GUARD_KEYSTORE_PASSWORD }}
+          KS_ALIAS: ${{ secrets.FOCUS_GUARD_KEY_ALIAS }}
+        run: gradle assembleRelease --no-daemon --stacktrace
+
+      - name: Name the file
+        run: cp android-guard/app/build/outputs/apk/release/app-release.apk FocusGuard.apk
+
+      - name: Publish a release with the APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: focus-guard-${{ github.run_number }}
+          name: Focus Guard 1.0.${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          make_latest: true
+          files: FocusGuard.apk
+          body: |
+            Focus Guard for Discipline Creator (Android). While a tree grows, it blocks other apps on your phone. Phone calls and messages still work.
+            Install: download FocusGuard.apk on your Android phone, open it, and allow your browser to install apps if asked. Then open Focus Guard and allow each step.
