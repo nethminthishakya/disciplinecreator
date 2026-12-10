@@ -123,6 +123,34 @@ input[type=range]{width:100%;accent-color:var(--leaf2);height:40px}
 audio{width:100%;margin-top:8px;height:40px}
 .file{position:relative;overflow:hidden}.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
 /* brain */
+.bgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:8px 0 16px}
+.bt{position:relative;display:flex;align-items:center;gap:10px;text-align:left;font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 12px;cursor:pointer;min-height:64px}
+.bt i{font-style:normal;font-size:26px;line-height:1;flex:none}.bt span{padding-right:12px}.bt b{display:block;font-size:15px;line-height:1.2}.bt small{display:block;color:var(--mute);font-size:12px;line-height:1.3;margin-top:2px}
+.bt.on{border-color:var(--leaf2);background:var(--sel)}.bt em{position:absolute;top:5px;right:9px;font-style:normal;font-weight:800;color:#2f9a4f;font-size:15px}
+.bpanel{max-width:760px}.bgame h3{margin-bottom:4px}
+.gbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:12px 0 6px}.gbar i{display:block;height:100%;width:100%;background:var(--leaf2);transition:width .1s linear}
+.lg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:340px;margin:12px 0}
+.lg button{aspect-ratio:1;border:0;border-radius:10px;background:light-dark(#e3e9dd,#22342a);cursor:pointer;padding:0;font-size:20px;transition:background .15s,transform .15s}
+.lg button.lit{background:#f2c12e;transform:scale(1.04)}.lg button.hit{background:#3f9b52}.lg button.hit::after{content:'🍃'}.lg button.miss{background:#d9485f}
+.nbx{font-size:80px;line-height:1;height:120px;display:grid;place-items:center;margin:10px 0;border-radius:18px;background:var(--bg);max-width:420px;transition:background .2s}
+.nbx.ok{background:light-dark(#dff1e2,#1f3d2a)}.nbx.no{background:light-dark(#fbe1e4,#4a1f27)}.nbb{max-width:420px}.nbb .btn{flex:1}
+.ccw{font:800 44px/1.2 "Baloo 2",sans-serif;text-align:center;padding:16px 10px;border-radius:18px;background:#fbf8ef;margin:8px 0 12px;letter-spacing:2px;min-height:85px;max-width:420px}
+.ccb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:420px;margin-bottom:12px}
+.ccb button{font:800 20px Nunito,sans-serif;padding:14px 8px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.ccb button:active,.shg button:active,.sup button:active{transform:scale(.96)}
+.qmq{text-align:center;max-width:420px;letter-spacing:2px}
+.shg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:360px;margin:12px 0}
+.shg button{aspect-ratio:1;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:800 21px "Baloo 2",sans-serif;cursor:pointer;padding:0}
+.shg button:disabled{cursor:default;background:var(--bg)}.shg button.ok{background:light-dark(#dff1e2,#1f3d2a);color:var(--mute);border-color:transparent}
+.oog{display:grid;gap:6px;max-width:340px;margin:12px 0}.oog button{aspect-ratio:1;border:0;border-radius:10px;cursor:pointer;padding:0}
+.sug{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));max-width:360px;margin:12px 0 10px;border:3px solid var(--ink);border-radius:12px;overflow:hidden}
+.sug button{aspect-ratio:1;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--card);color:var(--leaf2);font:800 22px "Baloo 2",sans-serif;cursor:pointer;padding:0}
+.sug button.gv{color:var(--ink)}.sug button.c2{border-right:3px solid var(--ink)}.sug button.ce{border-right:0}.sug button.r1{border-bottom:3px solid var(--ink)}.sug button.re{border-bottom:0}
+.sug button.same{background:light-dark(#eef6ef,#1c2d22)}.sug button.sel{background:var(--sel);box-shadow:inset 0 0 0 3px var(--leaf2)}.sug button.bad{color:#d62f2f;background:light-dark(#fbe1e4,#4a1f27)}
+.sup{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:360px;margin-bottom:12px}
+.sup button{font:800 20px "Baloo 2",sans-serif;padding:9px 0;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.shake{animation:shake .3s}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media(max-width:860px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .games{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
 .games .col{display:flex;flex-direction:column;gap:16px}
 .mm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:420px;margin:12px 0}
@@ -221,7 +249,9 @@ button.u{cursor:pointer}button.u:hover{border-color:var(--leaf2)}
 .alt{font:800 26px "Baloo 2",sans-serif}.it.off{opacity:.55}
 .camv{display:block;width:100%;max-height:42vh;border-radius:16px;background:#000;margin:10px 0;object-fit:cover}.rthumb{display:block;width:120px;height:120px;object-fit:cover;border-radius:18px;border:4px solid #fff;margin:8px auto 12px;box-shadow:0 6px 18px #0003}#rCam{margin-bottom:8px}
 .othumbs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}.othumbs img{width:84px;height:84px;object-fit:cover;border-radius:14px;border:2px solid var(--line)}.alok{color:#2f7d42;font-weight:800}.albad{color:#b5304a;font-weight:800}#alCode details{margin-top:14px}#alCode summary{cursor:pointer;font-weight:700}#alObjName{width:100%;margin:6px 0 10px}
-.guardc{margin-top:18px}.guardc ol{padding-left:20px;margin:6px 0}.guardc li{margin:4px 0}.guardc details{margin-top:12px}.guardc summary{cursor:pointer;font-weight:700}
+.guardc{margin-top:18px}.awayn{display:none}.guardc.away .awayn{display:block}.guardc.away .tog,.guardc.away>.row{display:none}
+.appsc .appr{padding:14px 0 2px;border-top:1px solid var(--line);margin-top:12px}.appt b{display:block;font-size:17px}.appt small{display:block;color:var(--mute);margin:2px 0 10px;font-size:14px}.appsc .row{gap:8px;flex-wrap:wrap}
+.guardc ol{padding-left:20px;margin:6px 0}.guardc li{margin:4px 0}.guardc details{margin-top:12px}.guardc summary{cursor:pointer;font-weight:700}
 .rmf{display:flex;flex-direction:column;gap:10px;margin-top:6px}.rmf .row{gap:8px;flex-wrap:wrap;align-items:center}.rmf input[type=text]{width:100%}.rmf .aerr:empty{display:none}.rmf .row .l{margin:0}
 .rmi .nm,.rmn .nm{min-width:0}.rmi .nm small,.rmn .nm small{display:block;white-space:normal;font-weight:600;margin-top:2px}.rmi .nm{cursor:pointer}.rmn .alt{font-size:20px;min-width:72px}.rtag{display:inline-block;font-size:11px;font-weight:800;padding:1px 7px;border-radius:99px;background:#e8f2e1;color:#2f7d42;margin-right:4px}.rtag.t{background:#e6eef9;color:#2b5d9b}.rtag.a{background:#fbe7e3;color:#b5304a}
 .ringo{position:fixed;inset:0;z-index:30;background:#b5304a;display:grid;place-items:center;padding:20px;color:#fff;animation:pulse 1.1s ease-in-out infinite}
@@ -334,9 +364,37 @@ button.u{cursor:pointer}button.u:hover{border-color:var(--leaf2)}
  <div class="card guardc" id="guardC" hidden>
   <h3>Block other apps on this phone</h3>
   <p class="note">Install the free <b>Focus Guard</b> app once and give it the access it asks for. Then, while your tree grows, your phone shows only your tree. Phone calls and messages still work.</p>
+  <p class="note awayn"><b>Open this page on your Android phone</b> to download Focus Guard and turn it on.</p>
   <label class="tog"><input type="checkbox" id="useGuard"> Use Focus Guard when I plant</label>
   <div class="row" style="margin-top:10px"><a class="btn go sm" id="guardDl" href="#" rel="noopener">Download Focus Guard</a><button type="button" class="btn quit sm" id="guardOpen">Open Focus Guard</button></div>
   <details class="note"><summary>How to install</summary><ol><li>Tap <b>Download Focus Guard</b> and open the file.</li><li>If your phone asks, let your browser install apps.</li><li>Open Focus Guard and tap <b>Allow</b> on each step. If Android says “Restricted setting”, open <b>App info</b>, tap <b>⋮</b> at the top right, choose <b>Allow restricted settings</b>, then try again.</li><li>Come back here, tick <b>Use Focus Guard when I plant</b>, and plant a tree.</li></ol><p>Focus Guard is not on the Play Store yet, so your phone may warn you before installing. It has no internet access, does not read your messages and does not send anything anywhere.</p></details>
+ </div>
+ <div class="card guardc" id="iosC" hidden>
+  <h3>Block apps on your iPhone</h3>
+  <p class="note">This uses Apple's free <b>Shortcuts</b> app. While your tree grows, the apps you pick close and take you to the Home Screen. Phone calls and messages still work.</p>
+  <p class="note awayn"><b>Open this page on your iPhone</b> to turn this on.</p>
+  <label class="tog"><input type="checkbox" id="useIos"> Use the iPhone shortcut when I plant</label>
+  <div class="row" style="margin-top:10px"><a class="btn go sm" id="iosGetF" href="#" target="_blank" rel="noopener" hidden>Add DC Focus</a><a class="btn go sm" id="iosGetC" href="#" target="_blank" rel="noopener" hidden>Add DC Check</a><button type="button" class="btn quit sm" id="iosTest">Test for 1 minute</button></div>
+  <details class="note"><summary>How to set it up (once)</summary><ol>
+   <li id="iosStep1"></li>
+   <li>In the Shortcuts app, tap <b>Automation</b>, then <b>+</b>.</li>
+   <li>Choose <b>App</b>, tap <b>Choose</b> and pick the apps that distract you, for example Instagram, TikTok, YouTube and games. Don't pick Phone or Messages.</li>
+   <li>Tick <b>Is Opened</b>, choose <b>Run Immediately</b> and turn off <b>Notify When Run</b>. Tap <b>Next</b>.</li>
+   <li>Tap <b>New Blank Automation</b>, add the action <b>Run Shortcut</b>, choose <b>DC Check</b> and tap <b>Done</b>.</li>
+   <li>Come back here, tick <b>Use the iPhone shortcut when I plant</b> and tap <b>Test for 1 minute</b>.</li></ol>
+   <p>Each time you plant, Safari asks to open Shortcuts. Tap <b>Open</b>, then tap <b>◀</b> at the top left of the screen to come back to your tree. The first time, Shortcuts may ask to use a file: tap <b>Always Allow</b>.</p></details>
+  <details class="note" id="iosMake"><summary>Make the two shortcuts yourself</summary>
+   <p><b>DC Focus</b> saves when your tree will finish. This page starts it when you plant.</p><ol>
+   <li>In Shortcuts, tap <b>+</b> and name the new shortcut <b>DC Focus</b>.</li>
+   <li>Add the action <b>Save File</b>. Tap its input and choose <b>Shortcut Input</b>.</li>
+   <li>Tap the small arrow on the action. Turn off <b>Ask Where to Save</b>, type <b>dc-focus.txt</b> as the path and turn on <b>Overwrite If File Exists</b>.</li></ol>
+   <p><b>DC Check</b> sends you to the Home Screen while a tree is growing. Your automation runs it.</p><ol>
+   <li>Make another new shortcut named <b>DC Check</b>.</li>
+   <li>Add <b>Get File from Folder</b>. Keep the folder <b>Shortcuts</b> and type <b>dc-focus.txt</b> as the path. Tap the small arrow and turn off <b>Error If Not Found</b>.</li>
+   <li>Add <b>Get Dates from Input</b>.</li>
+   <li>Add <b>If</b>. Set it to <b>Dates</b> · <b>is after</b> · <b>Current Date</b>.</li>
+   <li>Between <b>If</b> and <b>Otherwise</b>, add <b>Show Notification</b> with the text “Your tree is still growing 🌱” and then <b>Go to Home Screen</b>.</li></ol>
+   <p>Names matter: use exactly <b>DC Focus</b> and <b>DC Check</b>.</p></details>
  </div>
  <div class="music">
   <div class="card mapp am" id="mApp"><h3>Music</h3><div class="mtabs" id="mTabs" role="group" aria-label="Music app"><button type="button" data-ma="apple">Apple Music</button><button type="button" data-ma="spotify">Spotify</button><button type="button" data-ma="ytm">YouTube Music</button></div><p class="note" id="mAppP">Start your playlist in Apple Music, then come back and plant. On a phone it opens the Music app.</p>
@@ -350,16 +408,22 @@ button.u{cursor:pointer}button.u:hover{border-color:var(--leaf2)}
 </section>
 
 <section class="band view" id="v-brain" hidden>
- <h2>Brain games</h2><p class="sub">Short daily games that train memory. Win one a day to earn a garden reward.</p>
- <div class="games">
-  <div class="card"><h3>Tree pairs</h3><p class="note">Find all 8 pairs with as few moves as you can.</p><div class="mm" id="mm"></div><div class="row"><button class="btn go sm" id="mmGo">New game</button><span class="note" id="mmInfo"></span></div></div>
-  <div class="col">
-   <div class="card"><h3>Bird song</h3><p class="note">Watch the pads light up, then repeat the order. Reach 7 to win.</p><div class="pads" id="pads"></div><div class="row"><button class="btn go sm" id="smGo">Start</button><span class="note" id="smInfo"></span></div></div>
-   <div class="card"><h3>Number recall</h3><p class="note">Remember the number, then type it. Each round adds a digit. Reach 7 digits to win.</p>
-    <div class="big" id="nrShow"></div>
-    <form class="row" id="nrForm" hidden><input type="text" inputmode="numeric" id="nrIn" autocomplete="off" aria-label="Your answer" style="width:160px"><button class="btn go sm">Check</button></form>
-    <div class="row"><button class="btn go sm" id="nrGo">Start</button><span class="note" id="nrInfo"></span></div></div>
-  </div>
+ <h2>Brain games</h2><p class="sub">Ten short games for memory, focus and quick thinking. Win any one each day to earn a garden reward.</p>
+ <div class="bgrid" id="bGrid"></div>
+ <div class="bpanel">
+  <div class="card bgame" id="g-mm"><h3>Tree pairs</h3><p class="note">Find all 8 pairs with as few moves as you can.</p><div class="mm" id="mm"></div><div class="row"><button class="btn go sm" id="mmGo">New game</button><span class="note" id="mmInfo"></span></div></div>
+  <div class="card bgame" id="g-sm" hidden><h3>Bird song</h3><p class="note">Watch the pads light up, then repeat the order. Reach 7 to win.</p><div class="pads" id="pads"></div><div class="row"><button class="btn go sm" id="smGo">Start</button><span class="note" id="smInfo"></span></div></div>
+  <div class="card bgame" id="g-nr" hidden><h3>Number recall</h3><p class="note">Remember the number, then type it. Each round adds a digit. Reach 7 digits to win.</p>
+   <div class="big" id="nrShow"></div>
+   <form class="row" id="nrForm" hidden><input type="text" inputmode="numeric" id="nrIn" autocomplete="off" aria-label="Your answer" style="width:160px"><button class="btn go sm">Check</button></form>
+   <div class="row"><button class="btn go sm" id="nrGo">Start</button><span class="note" id="nrInfo"></span></div></div>
+  <div class="card bgame" id="g-lg" hidden><h3>Leaf grid</h3><p class="note">Some squares light up for a moment. Tap the same squares. Each level adds one more. Clear 9 squares to win. You have 3 lives.</p><div class="lg" id="lg"></div><div class="row"><button class="btn go sm" id="lgGo">Start</button><span class="note" id="lgInfo" aria-live="polite"></span></div></div>
+  <div class="card bgame" id="g-nb" hidden><h3>Look back</h3><p class="note">Pictures come one at a time. Is this picture the same as the one two turns ago? Get 15 of 18 right to win.</p><div class="nbx" id="nbShow" aria-live="polite"></div><div class="row nbb"><button type="button" class="btn go" id="nbSame" disabled>Same</button><button type="button" class="btn quit" id="nbDiff" disabled>Not the same</button></div><div class="row"><button class="btn go sm" id="nbGo">Start</button><span class="note" id="nbInfo" aria-live="polite"></span></div></div>
+  <div class="card bgame" id="g-cc" hidden><h3>Colour clash</h3><p class="note">Tap the colour of the ink, not the word. Score 20 in 45 seconds to win. A wrong tap takes a point away.</p><div class="gbar"><i id="ccBar"></i></div><div class="ccw" id="ccWord" aria-live="polite"></div><div class="ccb" id="ccBtns"></div><div class="row"><button class="btn go sm" id="ccGo">Start</button><span class="note" id="ccInfo" aria-live="polite"></span></div></div>
+  <div class="card bgame" id="g-sh" hidden><h3>Number hunt</h3><p class="note">Tap the numbers from 1 to 25 in order, as fast as you can. A wrong tap adds 1 second. Finish in 50 seconds to win.</p><div class="shg" id="shGrid"></div><div class="row"><button class="btn go sm" id="shGo">Start</button><span class="note" id="shInfo" aria-live="polite"></span></div></div>
+  <div class="card bgame" id="g-oo" hidden><h3>Odd one out</h3><p class="note">One square is a slightly different shade. Tap it. Clear 15 levels in 60 seconds to win. A wrong tap costs 3 seconds.</p><div class="gbar"><i id="ooBar"></i></div><div class="oog" id="ooGrid"></div><div class="row"><button class="btn go sm" id="ooGo">Start</button><span class="note" id="ooInfo" aria-live="polite"></span></div></div>
+  <div class="card bgame" id="g-qm" hidden><h3>Quick math</h3><p class="note">Answer as many sums as you can in 60 seconds. Get 20 right to win. A wrong answer costs 3 seconds.</p><div class="gbar"><i id="qmBar"></i></div><div class="big qmq" id="qmQ" aria-live="polite"></div><div class="ccb" id="qmBtns"></div><div class="row"><button class="btn go sm" id="qmGo">Start</button><span class="note" id="qmInfo" aria-live="polite"></span></div></div>
+  <div class="card bgame" id="g-su" hidden><h3>Mini sudoku</h3><p class="note">Fill the grid so every row, column and box has the numbers 1 to 6 once. Tap a square, then a number. Solve it to win.</p><div class="sug" id="suGrid"></div><div class="sup" id="suPad"></div><div class="row"><button class="btn go sm" id="suGo">New puzzle</button><span class="note" id="suInfo" aria-live="polite"></span></div></div>
  </div>
 </section>
 
@@ -446,6 +510,14 @@ button.u{cursor:pointer}button.u:hover{border-color:var(--leaf2)}
 <section class="band view" id="v-options" hidden>
  <h2>Settings and unlocks</h2><p class="sub">Focus time unlocks new trees and garden items. It is also what you spend on land and village buildings. Everything you can use shows in colour.</p>
  <h3 class="sh" style="margin-top:10px">Your profile</h3><div class="card" id="pCard"></div>
+ <h3 class="sh">Block other apps</h3>
+ <div class="card appsc">
+  <p class="note" style="margin:0">These keep you out of other apps while a tree grows. You can send the links to friends too.</p>
+  <div class="appr"><div class="appt"><b>Android phone</b><small>The free Focus Guard app blocks other apps until your tree has grown.</small></div>
+   <div class="row"><a class="btn go sm" id="sgDl" href="#" target="_blank" rel="noopener">Download</a><button type="button" class="btn quit sm" id="sgHow">How to install</button><button type="button" class="btn quit sm" id="sgShare">Share link</button></div></div>
+  <div class="appr"><div class="appt"><b>iPhone</b><small>Apple's free Shortcuts app closes the apps you pick until your tree has grown.</small></div>
+   <div class="row"><a class="btn go sm" id="siAddF" href="#" target="_blank" rel="noopener" hidden>Add DC Focus</a><a class="btn go sm" id="siAddC" href="#" target="_blank" rel="noopener" hidden>Add DC Check</a><button type="button" class="btn go sm" id="siHow">How to set up</button><button type="button" class="btn quit sm" id="siShare">Share link</button></div></div>
+ </div>
  <h3 class="sh">Focus time</h3>
  <div class="card"><div class="row" style="justify-content:space-between"><div><b id="uMin" style="font:800 30px 'Baloo 2',sans-serif"></b><div class="note">Total focus time</div><div class="note" id="uBal" style="font-weight:700;color:var(--leaf2)"></div></div><div id="uNext" style="font-weight:700"></div></div><div class="prog"><i id="uProg"></i></div></div>
  <h3 class="sh">Land</h3><div id="uLand"></div>
@@ -754,10 +826,10 @@ function unlockedBetween(a,b){const l=[];Object.values(SP).forEach(v=>{if(v.u>a&
 function pickDeco(){const cnt={},m=fmin();S.decor.forEach(d=>cnt[d.k]=(cnt[d.k]||0)+1);const ks=Object.keys(DECO).filter(k=>DECO[k].u<=m).sort((a,b)=>(cnt[a]||0)-(cnt[b]||0)+(Math.random()-.5)*1.5);return ks[0]}
 function giveDeco(){const k=pickDeco();S.decor.push(placeNew({id:uid(),k,at:Date.now()}));return k}
 function bonusCheck(){const r=RW();if(!r.bonus&&r.brain&&r.gym&&r.habits&&focusToday()){r.bonus=1;return giveDeco()}return null}
-function reward(kind,title){
+function reward(kind,title,cont){
  const r=RW();let k=null;if(!r[kind]){r[kind]=1;k=giveDeco()}const b=bonusCheck();save();renderTop();
- if(k)modal(deco(k),title,`New for your garden: ${DECO[k].n}.${b?` All four missions done, bonus: ${DECO[b].n}!`:''}`,[['See garden','go',()=>location.hash='garden'],['Later','quit']]);
- else modal('',title,`You already earned today's reward here. Come back tomorrow for another.`,[['OK','go']]);
+ if(k)modal(deco(k),title,`New for your garden: ${DECO[k].n}.${b?` All four missions done, bonus: ${DECO[b].n}!`:''}`,[['See garden','go',()=>location.hash='garden'],['Later','quit',cont]]);
+ else modal('',title,`You already earned today's reward here. Come back tomorrow for another.`,[['OK','go',cont]]);
 }
 function activeDays(){const s=new Set(Object.keys(S.rw).filter(d=>Object.keys(S.rw[d]).length));S.forest.forEach(t=>t.ok&&s.add(day(t.at)));return s}
 function streak(){const s=activeDays();let n=0,d=new Date();if(!s.has(day(d)))d.setDate(d.getDate()-1);while(s.has(day(d))){n++;d.setDate(d.getDate()-1)}return n}
@@ -952,9 +1024,25 @@ function drawFace(){
  if(r){const p=1-(r.end-Date.now())/(r.mins*60000);$('time').textContent=fmt(r.end-Date.now());$('tree').innerHTML=tree(r.sp,p);$('ring').style.strokeDashoffset=C*(1-Math.min(1,p));$('status').textContent=`Growing a ${SP[r.sp].n} · ${r.tag}. Stay focused.`}
  else{$('time').textContent=fmt(sel.mins*60000);$('tree').innerHTML=tree(sel.sp,1);$('ring').style.strokeDashoffset=C;$('status').textContent='Pick a tree and plant it. Stay in the app until it grows.'}
  $('setup').hidden=!!r;$('plant').hidden=!!r;$('quit').hidden=!r;
- const gOn=r?!!r.guard:!!(S.useGuard&&guardable());
- $('hint').innerHTML=gOn?'<b>Focus Guard:</b> while your tree grows, other apps on this phone are blocked. Phone calls and messages still work.':(r?r.strict:S.strict)?'<b>Deep focus:</b> if you leave the app for more than 10 seconds, your tree withers. Phone calls and message alerts are fine. Your screen stays on while the tree grows.<br><small>'+(guardable()?'Want other apps blocked too? Use Focus Guard below.':'A website cannot lock your other apps. To pause them as well, use your phone\'s own tools: Focus mode in Digital Wellbeing on Android, or Screen Time on iPhone.')+'</small>':'<b>Relaxed:</b> you can switch apps; only giving up kills the tree.';
+ const gOn=r?!!r.guard:!!(S.useGuard&&guardable()),iOn=!gOn&&(r?!!r.ios:!!(S.useIos&&iosable()));
+ $('hint').innerHTML=gOn?'<b>Focus Guard:</b> while your tree grows, other apps on this phone are blocked. Phone calls and messages still work.':iOn?'<b>iPhone shortcut:</b> while your tree grows, the apps you picked in Shortcuts close and take you to the Home Screen. Phone calls and messages still work.'+((r?r.strict:S.strict)?'<br><small>Deep focus is on too: if you leave this page for more than 10 seconds, your tree withers. A call or a locked screen is fine.</small>':''):(r?r.strict:S.strict)?'<b>Deep focus:</b> if you leave the app for more than 10 seconds, your tree withers. Phone calls and message alerts are fine. Your screen stays on while the tree grows.<br><small>'+(guardable()?'Want other apps blocked too? Use Focus Guard below.':iosable()?'Want apps like Instagram and TikTok to close while your tree grows? Use the iPhone shortcut below.':'A website cannot lock your other apps. To pause them as well, use your phone\'s own tools: Focus mode in Digital Wellbeing on Android, or Screen Time on iPhone.')+'</small>':'<b>Relaxed:</b> you can switch apps; only giving up kills the tree.';
 }
+/* ---------- iPhone: two Shortcuts (DC Focus, DC Check) close chosen apps while a tree grows ---------- */
+/* Paste iCloud links here once the shortcuts are shared from an iPhone; empty links show the build steps instead. */
+const IOS_SC={focus:'DC Focus',check:'DC Check'},IOS_LINK={focus:'',check:''};
+function iosable(){try{return (/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))&&window.top===window}catch(e){return false}}
+function isoLocal(ms){const d=new Date(ms),p=n=>String(Math.abs(n)).padStart(2,'0'),o=-d.getTimezoneOffset();
+ return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())+(o<0?'-':'+')+p(Math.trunc(o/60))+':'+p(o%60)}
+/* DC Focus saves this end time; DC Check sends you home while the saved time is in the future. Sending "now" ends the block. */
+const iosURL=ms=>'shortcuts://run-shortcut?name='+encodeURIComponent(IOS_SC.focus)+'&input=text&text='+encodeURIComponent(isoLocal(ms));
+function iosRun(ms){location.href=iosURL(ms)}
+function drawIos(){const c=$('iosC');if(!c)return;c.hidden=!iosable();$('useIos').checked=!!S.useIos;
+ const L=IOS_LINK.focus&&IOS_LINK.check;[['iosGetF','focus'],['iosGetC','check']].forEach(([id,k])=>{$(id).hidden=!L;if(L)$(id).href=IOS_LINK[k]});
+ $('iosStep1').innerHTML=L?'Tap <b>Add DC Focus</b> and <b>Add DC Check</b>, and add both shortcuts. Keep their names.':'Make the two shortcuts <b>DC Focus</b> and <b>DC Check</b>. The steps are below, under <b>Make the two shortcuts yourself</b>.';
+ $('iosMake').hidden=!!L;[['siAddF','focus'],['siAddC','check']].forEach(([id,k])=>{$(id).hidden=!L;if(L)$(id).href=IOS_LINK[k]})}
+$('useIos').onchange=e=>{S.useIos=e.target.checked;save();drawFace()};
+$('iosTest').onclick=()=>{if(S.run){modal(null,'Your tree is growing','Test the shortcut when no tree is growing.',[['OK','go']]);return}
+ modal(null,'Test the iPhone shortcut','Tap Start. When Safari asks to open Shortcuts, tap Open, then come back here. Within 1 minute, open one of the apps you picked: it should close and say your tree is still growing. After 1 minute it opens normally again.',[['Cancel','quit'],['Start','go',()=>iosRun(Date.now()+60000)]])};
 /* ---------- Focus Guard: the Android helper app that blocks other apps ---------- */
 const GUARD_PKG='site.disciplinecreator.guard',GUARD_APK='https://github.com/nethminthishakya/disciplinecreator/releases/latest/download/FocusGuard.apk';
 function guardable(){try{return /Android/i.test(navigator.userAgent)&&window.top===window}catch(e){return false}}
@@ -963,10 +1051,25 @@ function drawGuard(){const c=$('guardC');if(!c)return;c.hidden=!guardable();$('u
 $('useGuard').onchange=e=>{S.useGuard=e.target.checked;save();drawFace()};
 $('guardOpen').onclick=()=>{location.href=guardURL('setup')};
 function hashCmd(){const h=location.hash;
+ if(h==='#android'||h==='#iphone'){history.replaceState(null,'','#focus');show();showHelp(h.slice(1));return}
  if(h==='#focus-giveup'){history.replaceState(null,'','#focus');if(S.run)finish(false,'You gave up in Focus Guard, so your tree withered.');show();return}
  if(h==='#focus-noguard'){history.replaceState(null,'','#focus');if(S.run&&S.run.guard){S.run.guard=false;save()}show();drawFace();
   modal('','Focus Guard is not installed',`${S.run?'Your tree is still growing here in deep focus mode. ':''}To block other apps, download Focus Guard, open it and allow each step, then plant again.`,[['Download Focus Guard','go',()=>{location.href=GUARD_APK}],['OK','quit']])}}
 addEventListener('hashchange',hashCmd);
+/* ---------- Settings: links for the phone helpers ---------- */
+const SITE_URL='https://disciplinecreator.site/';
+function showHelp(k){const c=$(k==='android'?'guardC':'iosC');if(!c)return;c.hidden=false;c.classList.toggle('away',!(k==='android'?guardable():iosable()));
+ const d=c.querySelector('details');if(d)d.open=true;setTimeout(()=>c.scrollIntoView({block:'start',behavior:'smooth'}),80)}
+async function shareLink(url,title,text,btn){
+ try{if(navigator.share){await navigator.share({title,text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+ let ok=false;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(url);ok=true}}catch(e){}
+ if(!ok){try{const t=document.createElement('textarea');t.value=url;t.setAttribute('readonly','');t.style.cssText='position:fixed;opacity:0;top:0;left:0';document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(e){}}
+ if(ok&&btn){const o=btn.textContent;btn.textContent='Link copied ✓';setTimeout(()=>{btn.textContent=o},2000)}else if(!ok)modal(null,'Copy this link',url,[['OK','go']])}
+$('sgDl').href=GUARD_APK;
+$('sgHow').onclick=()=>{location.hash='android'};
+$('siHow').onclick=()=>{location.hash='iphone'};
+$('sgShare').onclick=e=>shareLink(GUARD_APK,'Focus Guard','Focus Guard blocks other apps while your tree grows in Discipline Creator. If Android says "Restricted setting", open App info, tap ⋮ and choose Allow restricted settings.',e.currentTarget);
+$('siShare').onclick=e=>shareLink(SITE_URL+'#iphone','Discipline Creator on iPhone','Close distracting apps while your tree grows. Open this link on your iPhone and follow the steps:',e.currentTarget);
 let wLock=null;
 async function keepAwake(on){try{if(on){if(navigator.wakeLock&&!wLock&&document.visibilityState==='visible'){wLock=await navigator.wakeLock.request('screen');wLock.addEventListener('release',()=>{wLock=null})}}else if(wLock){const w=wLock;wLock=null;await w.release()}}catch(e){wLock=null}}
 function goFull(on){try{if(on){if(matchMedia('(pointer:coarse)').matches&&!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}else if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}catch(e){}}
@@ -975,8 +1078,8 @@ function nudge(t,b){try{if(!window.Notification||Notification.permission!=='gran
 const awayTxt=ms=>{const s=Math.round(ms/1000);return s>=120?Math.round(s/60)+' minutes':s+' seconds'};
 function askAway(r,away){if(S.run!==r)return;r.ask=Math.max(11,Math.round(away/1000));save();const t=awayTxt(r.ask*1000),p=Math.max(.08,Math.min(1,1-(r.end-Date.now())/(r.mins*60000)));
  modal(tree(r.sp,p),'Welcome back',`You were away for ${t}. In deep focus, phone calls and a locked screen are fine, but other apps are not. What happened?`,
-  [['Call or screen lock','go',()=>{if(S.run!==r)return;delete r.ask;save();drawFace()}],['Used another app','quit',()=>{if(S.run!==r)return;delete r.ask;finish(false,`You left the app for ${t}.`)}]])}
-function backFrom(){const r=S.run;if(!r||!r.hid)return;const away=Date.now()-r.hid;delete r.hid;save();if(r.strict){keepAwake(true);if(away>10000)askAway(r,away)}}
+  [['Call or screen lock','go',()=>{if(S.run!==r)return;delete r.ask;save();drawFace()}],['Used another app','quit',()=>{if(S.run!==r)return;delete r.ask;finish(false,`You left the app for ${t}.`);if(r.ios&&iosable())iosRun(Date.now())}]])}
+function backFrom(){const r=S.run;if(!r||!r.hid)return;const away=Date.now()-r.hid,trip=r.grace&&r.hid<=r.grace;delete r.hid;delete r.grace;save();if(r.strict){keepAwake(true);if(away>10000&&!trip)askAway(r,away)}}
 function finish(ok,why){
  const r=S.run;if(!r)return;S.run=null;keepAwake(false);goFull(false);const m0=fmin();
  const nt=placeNew({id:uid(),sp:r.sp,mins:r.mins,tag:r.tag,at:Date.now(),ok});S.forest.push(nt);const unl=ok?unlockedBetween(m0,fmin()):'';const b=ok?bonusCheck():null;save();renderAll();
@@ -988,10 +1091,11 @@ $('mins').oninput=e=>{sel.mins=+e.target.value;drawSetup();drawFace()};
 $('species').onclick=e=>{const b=e.target.closest('[data-sp]');if(!b)return;const v=SP[b.dataset.sp],m=fmin();if(m<v.u)return modal(tree(b.dataset.sp,1),`${v.n} is locked`,`Focus for ${v.u-m} more minutes to unlock it. You have ${m} minutes so far.`,[['OK','go']]);sel.sp=b.dataset.sp;drawSetup();drawFace()};
 $('tag').onchange=e=>sel.tag=e.target.value;
 $('strict').onchange=e=>{S.strict=e.target.checked;save();drawFace()};
-$('plant').onclick=()=>{const g=!!(S.useGuard&&guardable());S.run={sp:sel.sp,mins:sel.mins,tag:sel.tag,end:Date.now()+sel.mins*60000,strict:S.strict,guard:g};save();drawFace();
+$('plant').onclick=()=>{const g=!!(S.useGuard&&guardable()),io=!g&&!!(S.useIos&&iosable());S.run={sp:sel.sp,mins:sel.mins,tag:sel.tag,end:Date.now()+sel.mins*60000,strict:S.strict,guard:g};if(io){S.run.ios=true;S.run.grace=Date.now()+90000}save();drawFace();
  if(g){location.href=guardURL('start','end='+S.run.end+'&tree='+encodeURIComponent(SP[sel.sp].n));return}
+ if(io){keepAwake(true);iosRun(S.run.end);return}
  if(S.strict){keepAwake(true);goFull(true);if(window.Notification&&Notification.permission==='default'&&!S.nAsk){S.nAsk=1;save();try{const q=Notification.requestPermission();q&&q.catch&&q.catch(()=>{})}catch(e){}}}};
-$('quit').onclick=()=>modal(tree(S.run.sp,.5,true),'Give up?','Your tree will wither and go into your garden as a dead tree.',[['Keep going','go'],['Give up','quit',()=>{const g=S.run&&S.run.guard;finish(false);if(g&&guardable())location.href=guardURL('stop','','focus')}]]);
+$('quit').onclick=()=>modal(tree(S.run.sp,.5,true),'Give up?','Your tree will wither and go into your garden as a dead tree.',[['Keep going','go'],['Give up','quit',()=>{const g=S.run&&S.run.guard,io=S.run&&S.run.ios;finish(false);if(g&&guardable())location.href=guardURL('stop','','focus');else if(io&&iosable())iosRun(Date.now())}]]);
 document.addEventListener('visibilitychange',()=>{const r=S.run;if(!r||!r.strict||r.guard)return;
  if(document.hidden){if(!r.ask&&!r.hid){r.hid=Date.now();save();nudge('Your tree is still growing','Come back within 10 seconds or it withers. Calls are fine.')}}
  else{keepAwake(true);backFrom()}});
@@ -1031,6 +1135,23 @@ pl.onended=()=>playSong(cur+1);
 
 /* ---------- brain games ---------- */
 const best=(k,v,lower)=>{const o=S.best[k];if(o==null||(lower?v<o:v>o)){S.best[k]=v;save();return true}return false};
+const BGAMES=[['mm','Tree pairs','🌳','Memory'],['sm','Bird song','🐦','Memory'],['nr','Number recall','🔢','Memory'],['lg','Leaf grid','🍃','Memory'],['nb','Look back','🔁','Memory'],['cc','Colour clash','🎨','Focus'],['sh','Number hunt','🎯','Focus'],['oo','Odd one out','👀','Focus'],['qm','Quick math','➕','Speed'],['su','Mini sudoku','🧩','Logic']];
+const fmtS=s=>s>=60?Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0'):s+'s';
+function bestTxt(k){const v=S.best[k];if(v==null)return '';return {mm:`best ${v} moves`,sm:`best level ${v}`,nr:`best ${v} digits`,lg:`best ${v} squares`,nb:`best ${v}/18`,cc:`best ${v}`,sh:`best ${v}s`,oo:`best ${v} levels`,qm:`best ${v}`,su:`best ${fmtS(v)}`}[k]||''}
+const bestLine=k=>{const t=bestTxt(k);return t?t[0].toUpperCase()+t.slice(1):''};
+let bgSel=BGAMES.some(g=>g[0]===S.bgame)?S.bgame:'mm';
+function drawBGrid(){const g=$('bGrid');if(!g)return;const w=S.bwin&&S.bwin.d===today()?S.bwin.g:[];
+ g.innerHTML=BGAMES.map(([k,n,ic,sk])=>{const b=bestTxt(k);return `<button type="button" class="bt${bgSel===k?' on':''}" data-g="${k}" aria-pressed="${bgSel===k}"><i aria-hidden="true">${ic}</i><span><b>${n}</b><small>${sk}${b?' · '+b:''}</small></span>${w.includes(k)?'<em aria-label="Won today">✓</em>':''}</button>`}).join('')}
+function pickGame(k,scroll){if(!BGAMES.some(g=>g[0]===k))return;if(bgSel!==k)bgStop();bgSel=k;if(S.bgame!==k){S.bgame=k;save()}
+ BGAMES.forEach(([g])=>{$('g-'+g).hidden=g!==k});drawBGrid();if(k==='su'){if(!su.sol.length)suNew();else suResume()}
+ if(scroll){const el=$('g-'+k),r=el.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.45)el.scrollIntoView({block:'start',behavior:'smooth'})}}
+$('bGrid').onclick=e=>{const b=e.target.closest('[data-g]');if(b)pickGame(b.dataset.g,true)};
+/* a win marks the game for today; the garden reward pops up only for the first brain win of the day */
+function bWin(k,title,cont){const d=today();if(!S.bwin||S.bwin.d!==d)S.bwin={d,g:[]};if(!S.bwin.g.includes(k))S.bwin.g.push(k);
+ const had=!!(S.rw[d]&&S.rw[d].brain);save();drawBGrid();if(had)return false;reward('brain',title,cont);return true}
+function bgStop(){lgStop();nbStop();ccStop();shStop();qmStop();ooStop();suPause()}
+const shake=b=>{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')};
+
 let mm={deck:[],open:[],got:new Set(),moves:0,t0:0,lock:false};
 function mmNew(){mm={deck:shuffle(shuffle(Object.keys(SP)).slice(0,8).flatMap(k=>[k,k])),open:[],got:new Set(),moves:0,t0:0,lock:false};mmDraw()}
 function mmDraw(){
@@ -1041,7 +1162,7 @@ $('mm').onclick=e=>{const b=e.target.closest('[data-i]');if(!b||mm.lock)return;c
  if(!mm.t0)mm.t0=Date.now();mm.open.push(i);tone(440,.08);
  if(mm.open.length===2){mm.moves++;const [a,c]=mm.open;
   if(mm.deck[a]===mm.deck[c]){mm.got.add(a);mm.got.add(c);mm.open=[];tone(660,.15);
-   if(mm.got.size===16){const sec=Math.round((Date.now()-mm.t0)/1000),nb=best('mm',mm.moves,true);mmDraw();setTimeout(()=>reward('brain',`All pairs in ${mm.moves} moves${nb?' · new best':''}`),400);return}}
+   if(mm.got.size===16){const nb=best('mm',mm.moves,true),t=`All pairs in ${mm.moves} moves${nb?' · new best':''}`;mmDraw();$('mmInfo').textContent=t;setTimeout(()=>bWin('mm',t),400);return}}
   else{mm.lock=true;setTimeout(()=>{mm.open=[];mm.lock=false;mmDraw()},800)}}
  mmDraw()};
 $('mmGo').onclick=mmNew;
@@ -1050,12 +1171,12 @@ const PADC=['#3f9b52','#f2c12e','#d9485f','#2b8fd6'],PADF=[330,392,494,587];
 let sm={seq:[],i:0,busy:true,on:false};
 $('pads').innerHTML=PADC.map((c,i)=>`<button data-p="${i}" style="background:${c};color:${c}" aria-label="Pad ${i+1}"></button>`).join('');
 function flash(p){const b=$('pads').children[p];b.classList.add('lit');tone(PADF[p],.35);setTimeout(()=>b.classList.remove('lit'),320)}
-function smNext(){sm.seq.push(Math.floor(Math.random()*4));sm.i=0;sm.busy=true;$('smInfo').textContent=`Level ${sm.seq.length}`;
+function smNext(){if(!sm.on)return;sm.seq.push(Math.floor(Math.random()*4));sm.i=0;sm.busy=true;$('smInfo').textContent=`Level ${sm.seq.length}`;
  sm.seq.forEach((p,k)=>setTimeout(()=>flash(p),600+k*600));setTimeout(()=>{sm.busy=false},600+sm.seq.length*600)}
 $('smGo').onclick=()=>{sm={seq:[],i:0,busy:true,on:true};smNext()};
 $('pads').onclick=e=>{const b=e.target.closest('[data-p]');if(!b||!sm.on||sm.busy)return;const p=+b.dataset.p;flash(p);
  if(p===sm.seq[sm.i]){sm.i++;if(sm.i===sm.seq.length){const lv=sm.seq.length;best('sm',lv);sm.busy=true;
-   if(lv===7){setTimeout(()=>reward('brain','You reached level 7!'),500)}setTimeout(smNext,900)}}
+   if(lv===7)setTimeout(()=>{if(!bWin('sm','You reached level 7!',smNext))smNext()},500);else setTimeout(smNext,900)}}
  else{sm.on=false;const lv=sm.seq.length-1;const nb=best('sm',lv);$('smInfo').textContent=`Game over at level ${lv+1}. Best: ${S.best.sm||0}${nb?' · new best':''}`;tone(150,.5)}};
 $('smInfo').textContent=S.best.sm?`Best: ${S.best.sm}`:'';
 
@@ -1065,9 +1186,136 @@ function nrRound(){nr.num=Array.from({length:nr.n},(_,i)=>i?Math.floor(Math.rand
  setTimeout(()=>{$('nrShow').textContent='?'.repeat(nr.n);$('nrForm').hidden=false;$('nrIn').value='';$('nrIn').focus()},1000+nr.n*600)}
 $('nrGo').onclick=()=>{nr.n=4;nrRound()};
 $('nrForm').onsubmit=e=>{e.preventDefault();const v=$('nrIn').value.replace(/\D/g,'');
- if(v===nr.num){best('nr',nr.n);tone(660,.15);if(nr.n===7)setTimeout(()=>reward('brain','7 digits remembered!'),300);nr.n++;$('nrShow').textContent='Correct!';$('nrForm').hidden=true;setTimeout(nrRound,800)}
+ if(v===nr.num){best('nr',nr.n);tone(660,.15);const w=nr.n===7;nr.n++;$('nrShow').textContent='Correct!';$('nrForm').hidden=true;
+  if(w)setTimeout(()=>{if(!bWin('nr','7 digits remembered!',nrRound))nrRound()},300);else setTimeout(nrRound,800)}
  else{$('nrShow').textContent=nr.num;$('nrForm').hidden=true;$('nrGo').hidden=false;$('nrGo').textContent='Try again';$('nrInfo').textContent=`You got ${nr.n-1} digits. Best: ${S.best.nr||0}`;tone(150,.5)}};
 $('nrInfo').textContent=S.best.nr?`Best: ${S.best.nr} digits`:'';
+
+/* Leaf grid: remember which squares lit up */
+let lg={on:false,n:3,done:0,cells:[],hit:new Set(),lives:3,show:false,t:0,won:false};
+$('lg').innerHTML=Array.from({length:25},(_,i)=>`<button type="button" data-c="${i}" aria-label="Square ${i+1}"></button>`).join('');
+const lgB=()=>[...$('lg').children];
+function lgInfo(){$('lgInfo').textContent=`${lg.n} squares · ${'♥'.repeat(lg.lives)}${'♡'.repeat(3-lg.lives)}`}
+function lgRound(){if(!lg.on)return;lgB().forEach(b=>b.className='');lg.cells=shuffle([...Array(25).keys()]).slice(0,lg.n);lg.hit=new Set();lg.show=true;lgInfo();
+ lg.t=setTimeout(()=>{lg.cells.forEach(i=>lgB()[i].classList.add('lit'));tone(520,.12);
+  lg.t=setTimeout(()=>{lgB().forEach(b=>b.classList.remove('lit'));lg.show=false},900+lg.n*220)},450)}
+$('lg').onclick=e=>{const b=e.target.closest('[data-c]');if(!b||!lg.on||lg.show)return;const i=+b.dataset.c;if(lg.hit.has(i))return;
+ if(lg.cells.includes(i)){lg.hit.add(i);b.classList.add('hit');tone(500+lg.hit.size*45,.08);
+  if(lg.hit.size===lg.n){lg.show=true;const n=lg.n;lg.done=n;best('lg',n);const next=()=>{if(!lg.on)return;lg.n=Math.min(n+1,16);lgRound()};
+   if(n>=9&&!lg.won){lg.won=true;$('lgInfo').textContent=`You won with ${n} squares!`;lg.t=setTimeout(()=>{if(!bWin('lg',`You remembered ${n} squares!`,next))next()},600)}
+   else lg.t=setTimeout(next,700)}}
+ else{lg.show=true;b.classList.add('miss');tone(150,.4);lg.lives--;lg.cells.forEach(c=>{if(!lg.hit.has(c))lgB()[c].classList.add('lit')});
+  if(!lg.lives){lg.on=false;$('lgInfo').textContent=`Game over. You cleared ${lg.done} squares. ${bestLine('lg')}`;$('lgGo').textContent='Play again'}
+  else{lgInfo();lg.t=setTimeout(lgRound,1300)}}};
+$('lgGo').onclick=()=>{clearTimeout(lg.t);lg={on:true,n:3,done:0,cells:[],hit:new Set(),lives:3,show:false,t:0,won:false};$('lgGo').textContent='Restart';lgRound()};
+function lgStop(){clearTimeout(lg.t);if(lg.on){lg.on=false;lgB().forEach(b=>b.className='');$('lgGo').textContent='Start';$('lgInfo').textContent=bestLine('lg')}}
+$('lgInfo').textContent=bestLine('lg');
+
+/* Look back: same as the picture two turns ago? */
+const NBS=['🍎','🌼','🐟','⭐','🍄','🦋'];
+let nb={on:false,seq:[],i:-1,score:0,t:0,wait:false};
+function nbSet(off){$('nbSame').disabled=off;$('nbDiff').disabled=off}
+function nbNext(){if(!nb.on)return;nb.i++;const N=nb.seq.length,el=$('nbShow');
+ if(nb.i>=N){nb.on=false;nbSet(true);el.textContent='';el.className='nbx';const s=nb.score,b=best('nb',s);$('nbInfo').textContent=`You got ${s} of ${N-2} right.${b?' New best!':''}`;$('nbGo').textContent='Play again';if(s>=15)bWin('nb',`${s} of ${N-2} right!`);return}
+ el.className='nbx';el.textContent='';nbSet(true);
+ nb.t=setTimeout(()=>{el.textContent=nb.seq[nb.i];tone(440,.05);
+  if(nb.i<2){$('nbInfo').textContent='Remember this picture';nb.t=setTimeout(nbNext,1400)}
+  else{nbSet(false);nb.wait=true;$('nbInfo').textContent=`${nb.i-1} of ${N-2} · Score ${nb.score}`}},250)}
+function nbAns(same){if(!nb.on||!nb.wait)return;nb.wait=false;nbSet(true);const ok=(nb.seq[nb.i]===nb.seq[nb.i-2])===same;if(ok){nb.score++;tone(660,.08)}else tone(180,.25);
+ $('nbShow').classList.add(ok?'ok':'no');nb.t=setTimeout(nbNext,450)}
+$('nbSame').onclick=()=>nbAns(true);$('nbDiff').onclick=()=>nbAns(false);
+$('nbGo').onclick=()=>{clearTimeout(nb.t);const q=[];for(let i=0;i<20;i++){if(i>=2&&Math.random()<.35)q.push(q[i-2]);else{let x;do{x=NBS[Math.floor(Math.random()*NBS.length)]}while(i>=2&&x===q[i-2]);q.push(x)}}
+ nb={on:true,seq:q,i:-1,score:0,t:0,wait:false};$('nbGo').textContent='Restart';nbNext()};
+function nbStop(){clearTimeout(nb.t);if(nb.on){nb.on=false;nbSet(true);$('nbShow').textContent='';$('nbShow').className='nbx';$('nbGo').textContent='Start';$('nbInfo').textContent=bestLine('nb')}}
+$('nbInfo').textContent=bestLine('nb');
+
+/* Colour clash: tap the ink colour, not the word */
+const CCS=[['Red','#d62f2f'],['Blue','#1f6fd1'],['Green','#1f8f45'],['Purple','#8a3fc7']];
+let cc={on:false,score:0,ok:0,bad:0,end:0,iv:0,ink:0};
+$('ccBtns').innerHTML=CCS.map(([n],i)=>`<button type="button" data-k="${i}">${n}</button>`).join('');
+function ccWord(){const w=Math.floor(Math.random()*4);let k=w;if(Math.random()<.75)while(k===w)k=Math.floor(Math.random()*4);cc.ink=k;const el=$('ccWord');el.textContent=CCS[w][0].toUpperCase();el.style.color=CCS[k][1]}
+function ccOver(){clearInterval(cc.iv);cc.on=false;$('ccWord').textContent='';$('ccBar').style.width='0%';const s=cc.score,b=best('cc',s);$('ccInfo').textContent=`Score ${s}: ${cc.ok} right, ${cc.bad} wrong.${b?' New best!':''}`;$('ccGo').textContent='Play again';if(s>=20)bWin('cc',`Colour clash score ${s}!`)}
+$('ccBtns').onclick=e=>{const b=e.target.closest('[data-k]');if(!b||!cc.on)return;if(+b.dataset.k===cc.ink){cc.score++;cc.ok++;tone(560+Math.min(cc.score,30)*12,.06)}else{cc.score=Math.max(0,cc.score-1);cc.bad++;tone(170,.2);shake(b)}
+ $('ccInfo').textContent=`Score ${cc.score}`;ccWord()};
+$('ccGo').onclick=()=>{clearInterval(cc.iv);cc={on:true,score:0,ok:0,bad:0,end:Date.now()+45000,iv:0,ink:0};$('ccGo').textContent='Restart';$('ccInfo').textContent='Score 0';ccWord();
+ cc.iv=setInterval(()=>{const left=cc.end-Date.now();$('ccBar').style.width=Math.max(0,left/450)+'%';if(left<=0)ccOver()},100)};
+function ccStop(){clearInterval(cc.iv);if(cc.on){cc.on=false;$('ccWord').textContent='';$('ccBar').style.width='100%';$('ccGo').textContent='Start';$('ccInfo').textContent=bestLine('cc')}}
+$('ccInfo').textContent=bestLine('cc');
+
+/* Number hunt: 1 to 25 in order */
+let sh={on:false,next:1,t0:0,pen:0,iv:0};
+const shBlank=()=>{$('shGrid').innerHTML=Array.from({length:25},()=>'<button type="button" disabled aria-hidden="true"></button>').join('')};shBlank();
+const shTime=()=>Math.round(((Date.now()-sh.t0)/1000+sh.pen)*10)/10;
+$('shGo').onclick=()=>{clearInterval(sh.iv);$('shGrid').innerHTML=shuffle([...Array(25)].map((_,i)=>i+1)).map(n=>`<button type="button" data-n="${n}">${n}</button>`).join('');
+ sh={on:true,next:1,t0:Date.now(),pen:0,iv:0};$('shGo').textContent='Restart';sh.iv=setInterval(()=>{$('shInfo').textContent=`Find ${sh.next} · ${shTime().toFixed(1)}s`},100)};
+$('shGrid').onclick=e=>{const b=e.target.closest('[data-n]');if(!b||!sh.on||b.classList.contains('ok'))return;const n=+b.dataset.n;
+ if(n===sh.next){b.classList.add('ok');tone(380+n*14,.05);sh.next++;
+  if(sh.next>25){clearInterval(sh.iv);sh.on=false;const t=shTime(),nb=best('sh',t,true);$('shInfo').textContent=`All 25 in ${t.toFixed(1)}s.${nb?' New best!':''}`;$('shGo').textContent='Play again';if(t<=50)bWin('sh',`All 25 numbers in ${t.toFixed(1)} seconds!`)}}
+ else{sh.pen++;tone(160,.15);shake(b)}};
+function shStop(){clearInterval(sh.iv);if(sh.on){sh.on=false;shBlank();$('shGo').textContent='Start';$('shInfo').textContent=bestLine('sh')}}
+$('shInfo').textContent=bestLine('sh');
+
+/* Odd one out: find the square with a different shade */
+let oo={on:false,lvl:0,end:0,iv:0,odd:0};
+function ooGen(){const L=oo.lvl,n=L<2?2:L<4?3:L<7?4:L<11?5:6,h=Math.floor(Math.random()*360),sa=55+Math.floor(Math.random()*15),l=46+Math.floor(Math.random()*10),d=Math.max(3.5,22*Math.pow(.88,L)),l2=l+(Math.random()<.5?d:-d);
+ oo.odd=Math.floor(Math.random()*n*n);const g=$('ooGrid');g.style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;
+ g.innerHTML=Array.from({length:n*n},(_,i)=>`<button type="button" data-i="${i}" aria-label="Square ${i+1}" style="background:hsl(${h},${sa}%,${(i===oo.odd?l2:l).toFixed(1)}%)"></button>`).join('');
+ $('ooInfo').textContent=`Level ${L+1}`}
+function ooOver(){clearInterval(oo.iv);oo.on=false;$('ooGrid').innerHTML='';$('ooBar').style.width='0%';const s=oo.lvl,b=best('oo',s);$('ooInfo').textContent=`You cleared ${s} levels.${b?' New best!':''}`;$('ooGo').textContent='Play again';if(s>=15)bWin('oo',`You cleared ${s} levels!`)}
+$('ooGrid').onclick=e=>{const b=e.target.closest('[data-i]');if(!b||!oo.on)return;if(+b.dataset.i===oo.odd){oo.lvl++;tone(500+Math.min(oo.lvl,30)*15,.06);ooGen()}else{oo.end-=3000;tone(170,.2);shake(b)}};
+$('ooGo').onclick=()=>{clearInterval(oo.iv);oo={on:true,lvl:0,end:Date.now()+60000,iv:0,odd:0};$('ooGo').textContent='Restart';ooGen();
+ oo.iv=setInterval(()=>{const left=oo.end-Date.now();$('ooBar').style.width=Math.max(0,left/600)+'%';if(left<=0)ooOver()},100)};
+function ooStop(){clearInterval(oo.iv);if(oo.on){oo.on=false;$('ooGrid').innerHTML='';$('ooBar').style.width='100%';$('ooGo').textContent='Start';$('ooInfo').textContent=bestLine('oo')}}
+$('ooInfo').textContent=bestLine('oo');
+
+/* Quick math: sums against the clock */
+let qm={on:false,score:0,bad:0,end:0,iv:0,ans:0};
+function qmGen(){const L=qm.score<6?0:qm.score<14?1:2,r=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),t=Math.floor(Math.random()*(L?4:2));let a,b,op,ans;
+ if(t===0){a=r(L?12:2,L?60:12);b=r(L?11:2,L?39:12);op='+';ans=a+b}
+ else if(t===1){a=r(L?25:6,L?99:20);b=r(L?11:2,a-1);op='−';ans=a-b}
+ else if(t===2){a=r(2,L>1?12:9);b=r(2,L>1?12:9);op='×';ans=a*b}
+ else{b=r(2,L>1?12:9);ans=r(2,L>1?12:9);a=b*ans;op='÷'}
+ qm.ans=ans;$('qmQ').textContent=`${a} ${op} ${b}`;
+ const opts=new Set([ans]),near=[1,-1,2,-2,10,-10,3,-3,5,-5];while(opts.size<4){const v=ans+near[Math.floor(Math.random()*near.length)];if(v>0)opts.add(v)}
+ $('qmBtns').innerHTML=shuffle([...opts]).map(v=>`<button type="button" data-v="${v}">${v}</button>`).join('')}
+function qmOver(){clearInterval(qm.iv);qm.on=false;$('qmQ').textContent='';$('qmBtns').innerHTML='';$('qmBar').style.width='0%';const s=qm.score,b=best('qm',s);$('qmInfo').textContent=`${s} right, ${qm.bad} wrong.${b?' New best!':''}`;$('qmGo').textContent='Play again';if(s>=20)bWin('qm',`${s} sums right in 60 seconds!`)}
+$('qmBtns').onclick=e=>{const b=e.target.closest('[data-v]');if(!b||!qm.on)return;if(+b.dataset.v===qm.ans){qm.score++;tone(600,.06)}else{qm.bad++;qm.end-=3000;tone(170,.2)}$('qmInfo').textContent=`${qm.score} right`;qmGen()};
+$('qmGo').onclick=()=>{clearInterval(qm.iv);qm={on:true,score:0,bad:0,end:Date.now()+60000,iv:0,ans:0};$('qmGo').textContent='Restart';$('qmInfo').textContent='0 right';qmGen();
+ qm.iv=setInterval(()=>{const left=qm.end-Date.now();$('qmBar').style.width=Math.max(0,left/600)+'%';if(left<=0)qmOver()},100)};
+function qmStop(){clearInterval(qm.iv);if(qm.on){qm.on=false;$('qmQ').textContent='';$('qmBtns').innerHTML='';$('qmBar').style.width='100%';$('qmGo').textContent='Start';$('qmInfo').textContent=bestLine('qm')}}
+$('qmInfo').textContent=bestLine('qm');
+
+/* Mini sudoku: 6 by 6, boxes of 2 rows and 3 columns */
+let su={sol:[],cur:[],giv:[],sel:-1,t:0,el:0,iv:0,done:true};
+function suOk(a,i,v){const r=Math.floor(i/6),c=i%6,br=r-r%2,bc=c-c%3;for(let k=0;k<6;k++)if(a[r*6+k]===v||a[k*6+c]===v)return false;
+ for(let y=br;y<br+2;y++)for(let x=bc;x<bc+3;x++)if(a[y*6+x]===v)return false;return true}
+function suCount(g,lim){const a=g.slice();let n=0;const go=()=>{const i=a.indexOf(0);if(i<0)return ++n>=lim;for(let v=1;v<=6;v++)if(suOk(a,i,v)){a[i]=v;if(go())return true;a[i]=0}return false};go();return n}
+function suGen(){const P=a=>shuffle(a.slice()),rows=P([0,1,2]).flatMap(b=>P([0,1]).map(x=>b*2+x)),cols=P([0,1]).flatMap(s=>P([0,1,2]).map(x=>s*3+x)),dig=P([1,2,3,4,5,6]),sol=[];
+ for(let r=0;r<6;r++)for(let c=0;c<6;c++){const R=rows[r];sol.push(dig[(3*(R%2)+Math.floor(R/2)+cols[c])%6])}
+ const g=sol.slice(),target=13+Math.floor(Math.random()*3);let left=36;
+ for(const i of shuffle([...Array(36).keys()])){if(left<=target)break;const v=g[i];g[i]=0;if(suCount(g,2)!==1)g[i]=v;else left--}
+ return {sol,g}}
+function suConf(){const s=new Set(),G=[];for(let k=0;k<6;k++){G.push([...Array(6)].map((_,j)=>k*6+j));G.push([...Array(6)].map((_,j)=>j*6+k))}
+ for(let br=0;br<6;br+=2)for(let bc=0;bc<6;bc+=3){const g=[];for(let y=br;y<br+2;y++)for(let x=bc;x<bc+3;x++)g.push(y*6+x);G.push(g)}
+ G.forEach(g=>{const seen={};g.forEach(i=>{const v=su.cur[i];if(v)(seen[v]=seen[v]||[]).push(i)});Object.values(seen).forEach(a=>{if(a.length>1)a.forEach(i=>s.add(i))})});return s}
+function suDraw(){const bad=suConf(),sv=su.sel>=0?su.cur[su.sel]:0;
+ $('suGrid').innerHTML=su.cur.map((v,i)=>{const r=Math.floor(i/6),c=i%6,cl=[su.giv[i]?'gv':'',c===2?'c2':'',c===5?'ce':'',r===1||r===3?'r1':'',r===5?'re':'',i===su.sel?'sel':'',sv&&v===sv&&i!==su.sel?'same':'',bad.has(i)?'bad':''].filter(Boolean).join(' ');
+  return `<button type="button" data-i="${i}" class="${cl}" aria-label="Row ${r+1}, column ${c+1}, ${v||'empty'}${su.giv[i]?', fixed':''}">${v||''}</button>`}).join('')}
+const suClock=()=>{$('suInfo').textContent=`Time ${fmtS(Math.floor((su.el+(su.t?Date.now()-su.t:0))/1000))}`};
+function suResume(){if(su.done||su.t)return;su.t=Date.now();clearInterval(su.iv);su.iv=setInterval(suClock,1000);suClock()}
+function suPause(){if(su.t){su.el+=Date.now()-su.t;su.t=0}clearInterval(su.iv)}
+function suNew(){suPause();const {sol,g}=suGen();su={sol,cur:g.slice(),giv:g.map(v=>!!v),sel:-1,t:0,el:0,iv:0,done:false};suDraw();suResume()}
+function suPut(n){if(su.done||su.sel<0||su.giv[su.sel])return;su.cur[su.sel]=n;tone(n?420+n*30:260,.05);suDraw();
+ if(su.cur.every((v,i)=>v===su.sol[i])){su.done=true;suPause();const sec=Math.round(su.el/1000),nb=best('su',sec,true);$('suInfo').textContent=`Solved in ${fmtS(sec)}.${nb?' New best!':''}`;tone(880,.3);bWin('su',`Sudoku solved in ${fmtS(sec)}!`)}}
+$('suPad').innerHTML=[1,2,3,4,5,6].map(n=>`<button type="button" data-n="${n}">${n}</button>`).join('')+'<button type="button" data-n="0" aria-label="Clear square">⌫</button>';
+$('suGrid').onclick=e=>{const b=e.target.closest('[data-i]');if(!b||su.done)return;su.sel=+b.dataset.i;suDraw()};
+$('suPad').onclick=e=>{const b=e.target.closest('[data-n]');if(b)suPut(+b.dataset.n)};
+$('suGo').onclick=suNew;
+addEventListener('keydown',e=>{if(location.hash!=='#brain'||bgSel!=='su'||su.done||!su.sol.length||(e.target.closest&&e.target.closest('input,textarea,select'))||e.ctrlKey||e.metaKey||e.altKey)return;
+ const n=+e.key;if(n>=1&&n<=6){suPut(n);e.preventDefault();return}if(['Backspace','Delete','0'].includes(e.key)){suPut(0);e.preventDefault();return}
+ const mv={ArrowLeft:-1,ArrowRight:1,ArrowUp:-6,ArrowDown:6}[e.key];if(mv!=null){e.preventDefault();let i=su.sel<0?0:su.sel+mv;if(mv===-1&&su.sel%6===0||mv===1&&su.sel%6===5)i=su.sel;su.sel=Math.max(0,Math.min(35,i));suDraw()}});
+
+pickGame(bgSel,false);
 
 /* ---------- gym ---------- */
 const MUS={legs:{n:'Legs',c:'#2b8fd6'},back:{n:'Back',c:'#8e6bd8'},biceps:{n:'Biceps',c:'#d9485f'},chest:{n:'Chest',c:'#e8743b'},shoulders:{n:'Shoulders',c:'#2fa58c'},triceps:{n:'Triceps',c:'#b8860b'},core:{n:'Core',c:'#5c9a2c'},cardio:{n:'Cardio',c:'#f25c7a'},stretch:{n:'Stretch',c:'#6b7a80'}};
@@ -2423,14 +2671,14 @@ function modal(art,t,p,btns){$('mP').style.textAlign='';$('mP').style.whiteSpace
 const VIEWS=['garden','town','focus','brain','gym','habits','tasks','reminders','alarm','month','options'];
 function show(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'garden';
  VIEWS.forEach(k=>$('v-'+k).hidden=k!==v);document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- if(v==='garden'){drawGarden();drawPanel();drawMissions()}if(v==='gym'||v==='sched')drawGym();if(v==='habits')drawHabits();if(v==='tasks')drawTasks();if(v==='reminders')drawRems();if(v==='alarm')drawAlarm();if(v==='options')drawUnlocks();if(v==='month')drawMonth();if(v==='town')drawTown();if(v!=='garden'){mode='view';selId=null;bSel=null}}
+ if(v==='garden'){drawGarden();drawPanel();drawMissions()}if(v==='gym'||v==='sched')drawGym();if(v==='habits')drawHabits();if(v==='tasks')drawTasks();if(v==='reminders')drawRems();if(v==='alarm')drawAlarm();if(v==='options')drawUnlocks();if(v==='brain')drawBGrid();else bgStop();if(v==='month')drawMonth();if(v==='town')drawTown();if(v!=='garden'){mode='view';selId=null;bSel=null}}
 addEventListener('hashchange',()=>{show();scrollTo(0,0)});
 function renderAll(){renderTop();drawTbar();drawSetup();drawFace();show()}
 
 if(S.run){const r=S.run;
- if(r.strict&&r.hid&&Date.now()-r.hid>10000){renderAll();finish(false,'You left the page while the tree was growing.')}
- else{delete r.hid;if(Date.now()>=r.end){renderAll();finish(true)}}}
-drawAmb();drawSongs();drawMApp();mmNew();renderAll();drawGuard();hashCmd();
+ if(r.strict&&r.hid&&Date.now()-r.hid>10000&&!(r.grace&&r.hid<=r.grace)){renderAll();finish(false,'You left the page while the tree was growing.')}
+ else{if(r.hid)delete r.grace;delete r.hid;if(Date.now()>=r.end){renderAll();finish(true)}}}
+drawAmb();drawSongs();drawMApp();mmNew();renderAll();drawGuard();drawIos();hashCmd();
 bootAuth();
 if(S.run&&S.run.strict&&!S.run.guard){if(S.run.hid)backFrom();else if(S.run.ask)askAway(S.run,S.run.ask*1000);else keepAwake(true)}
 setInterval(()=>{const r=S.run;if(r){if(r.hid&&!document.hidden)backFrom();if(r.ask){if(!document.hidden&&!$('modal').classList.contains('on'))askAway(r,r.ask*1000)}else if(!r.hid&&S.run===r){if(Date.now()>=r.end)finish(true);else drawFace()}}remCheck();alarmCheck()},1000);
