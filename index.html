@@ -137,8 +137,8 @@ audio{width:100%;margin-top:8px;height:40px}
 .medhow{margin-top:14px}
 .medtop{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-bottom:12px}.medtop h2{margin:0}
 .medlang{display:inline-flex;border:2px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}.medlang button{border:0;background:none;padding:7px 16px;font:800 14px Nunito,"Noto Sans Sinhala","Iskoola Pota","Sinhala Sangam MN",sans-serif;color:inherit;cursor:pointer}.medlang button[aria-pressed=true]{background:light-dark(#2b6a4f,#8fd6ab);color:light-dark(#fff,#10241a)}
-#v-meditation [lang=si]{font-family:Nunito,"Noto Sans Sinhala","Iskoola Pota","Sinhala Sangam MN","Sinhala MN",sans-serif;line-height:1.6}#v-meditation .medlang button{line-height:1.2}.medin span[lang=si]{font-size:14px}
-.medhow h3 small,.medtag small{font:700 14px Nunito,sans-serif;color:var(--mute);margin-left:8px}.medtag small{text-decoration:underline}
+#v-meditation [lang=si]{font-family:Nunito,"Noto Sans Sinhala","Iskoola Pota","Sinhala Sangam MN","Sinhala MN",sans-serif;line-height:1.6}#v-meditation .medlang button,#v-meditation .medhow .btn{line-height:1.2}.medin span[lang=si]{font-size:14px}
+.medhow h3 small,.medtag small{font:700 14px Nunito,sans-serif;color:var(--mute);margin-left:8px}.medhow h3 small{white-space:nowrap;display:inline-block}.medtag small{text-decoration:underline}
 .medtag{border:0;background:none;font:inherit;font-weight:800;color:inherit;cursor:pointer;padding:6px 0;text-align:left}
 .medverse{margin:12px 0;padding:12px 16px;border-left:4px solid #8e6bd8;background:var(--sel);border-radius:10px;font-style:italic;line-height:1.6}
 .medq{margin:8px 0 12px}.medq summary{cursor:pointer;font-weight:700}.medq ul{padding-left:20px;margin:8px 0}.medq li{margin:4px 0}
@@ -451,8 +451,8 @@ button.u{cursor:pointer}button.u:hover{border-color:var(--leaf2)}
  </div>
  <h3 class="sh" id="medKinds"></h3>
  <div class="bgrid" id="medTypes"></div>
- <div class="card medhow" id="medHow"></div>
- <div class="card medhow" id="medPre"></div>
+ <div id="medHow"></div>
+ <div id="medPre"></div>
 </section>
 
 <section class="band view" id="v-brain" hidden>
@@ -1312,7 +1312,7 @@ function medFace(){const r=S.medRun,m=medS(),ty=medType(),orb=$('medOrb');if(!or
 function medUI(){const r=S.medRun,m=medS(),ty=medType();
  $('medGo').hidden=!!r;$('medPause').hidden=!r;$('medEnd').hidden=!r;$('medGo').textContent=`Start · ${m.lvl} min`;
  $('medPause').textContent=r&&r.paused?'Resume':'Pause';$('medPause').className='btn '+(r&&r.paused?'go':'quit');
- const g2=$('medGo2');if(g2){g2.hidden=!!r;g2.textContent=`Start · ${m.lvl} min`}
+ document.querySelectorAll('.medgo2').forEach(g2=>{g2.hidden=!!r;g2.textContent=`Start · ${m.lvl} min`});
  $('medBell').checked=m.bell!==false;$('medTag').innerHTML=`${ty.ic} <span lang="${medL()}">${medL()==='si'?MT_SI[ty.k].n:ty.n}</span><small>Change</small>`;medFace()}
 function medStatus(){const m=medS(),t=today(),X=MT();
  if(!m.last)return X.first(MED_MIN,MED_MIN+1);
@@ -1321,12 +1321,13 @@ function medStatus(){const m=medS(),t=today(),X=MT();
  return X.missed(m.dec,m.lvl)}
 function medMsg(t){const e=$('medMsg');e.textContent=t;e.lang=medL()}
 function drawMedTypes(){const cur=medType().k,si=medL()==='si';$('medTypes').innerHTML=MTYPES.map(t=>`<button type="button" class="bt${t.k===cur?' on':''}" data-mt="${t.k}" aria-pressed="${t.k===cur}"${si?' lang="si"':''}><i aria-hidden="true">${t.ic}</i><span><b>${si?MT_SI[t.k].n:t.n}</b><small>${si?MT_SI[t.k].d:t.p}</small></span></button>`).join('')}
-function drawMedHow(){const t=medType(),si=medL()==='si',L=si?MT_SI[t.k]:t,X=MT(),la=si?' lang="si"':'';
- $('medHow').innerHTML=`<h3><span${la}>${t.ic} ${si?L.f:t.n}</span><small>${si?t.n:t.p}</small></h3><p${la}>${L.a}</p><ol class="medsteps"${la}>${L.st.map(x=>`<li>${x}</li>`).join('')}</ol>${L.x?`<div${la}>${L.x}</div>`:''}<p class="note"${la}><b>${X.tip}</b> ${L.tip}</p><button type="button" class="btn go" id="medGo2"></button>`;
- $('medGo2').onclick=()=>{$('medOrb').scrollIntoView({behavior:'smooth',block:'center'});medStart()}}
+function drawMedHow(){const t=medType(),lg=medL(),order=lg==='si'?['si','en']:['en','si'];
+ $('medHow').innerHTML=order.map(l=>{const si=l==='si',L=si?MT_SI[t.k]:t,X=MED_TXT[l];
+  return `<div class="card medhow" lang="${l}"><h3>${t.ic} ${si?L.f:t.n}<small lang="en">${si?t.n:t.p}</small></h3><p>${L.a}</p><ol class="medsteps">${L.st.map(x=>`<li>${x}</li>`).join('')}</ol>${L.x||''}<p class="note"><b>${X.tip}</b> ${L.tip}</p><button type="button" class="btn go medgo2" lang="en"></button></div>`}).join('');
+ $('medHow').querySelectorAll('.medgo2').forEach(b=>b.onclick=()=>{$('medOrb').scrollIntoView({behavior:'smooth',block:'center'});medStart()})}
 function drawMed(){if(!$('medLvl'))return;medSync();const m=medS(),n=medStreak();
  const X=MT(),lg=medL();[['medSub',X.sub],['medRule',X.rule],['medKinds',X.kinds],['medStatus',medStatus()]].forEach(([i,t])=>{const e=$(i);e.textContent=t;e.lang=lg});
- $('medPre').innerHTML=`<h3>${X.before}</h3><ul class="medsteps">${X.pre.map(x=>`<li>${x}</li>`).join('')}</ul>`;$('medPre').lang=lg;
+ $('medPre').innerHTML=(lg==='si'?['si','en']:['en','si']).map(l=>`<div class="card medhow" lang="${l}"><h3>${MED_TXT[l].before}</h3><ul class="medsteps">${MED_TXT[l].pre.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
  $('medLang').querySelectorAll('[data-ml]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ml===lg)));
  $('medLvl').textContent=m.lvl;
  $('medStats').innerHTML=[[`${n} ${n===1?'day':'days'}`,'In a row'],[m.best?m.best+' min':'–','Longest sit'],[fmtMin(m.total||0),'Total time'],[m.n||0,'Sits finished']].map(([b,s])=>`<div class="st"><b>${b}</b><span>${s}</span></div>`).join('');
@@ -1339,7 +1340,7 @@ $('medLang').onclick=e=>{const b=e.target.closest('[data-ml]');if(!b)return;medS
 $('medGo').onclick=medStart;$('medPause').onclick=medPause;$('medEnd').onclick=medEnd;
 $('medBell').onchange=e=>{medS().bell=e.target.checked;save();if(e.target.checked){try{getAC()}catch(x){}medBell(1)}};
 $('medTag').onclick=()=>$('medTypes').scrollIntoView({behavior:'smooth',block:'center'});
-$('medTypes').onclick=e=>{const b=e.target.closest('[data-mt]');if(!b)return;medS().type=b.dataset.mt;save();drawMedTypes();drawMedHow();medUI();$('medHow').scrollIntoView({behavior:'smooth',block:'nearest'})};
+$('medTypes').onclick=e=>{const b=e.target.closest('[data-mt]');if(!b)return;medS().type=b.dataset.mt;save();drawMedTypes();drawMedHow();medUI();($('medHow').firstElementChild||$('medHow')).scrollIntoView({behavior:'smooth',block:'nearest'})};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(medLive()){keepAwake(true);medTick()}else if(!S.medRun&&location.hash==='#meditation')drawMed()});
 
 /* ---------- brain games ---------- */
