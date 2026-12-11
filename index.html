@@ -122,6 +122,30 @@ input[type=range]{width:100%;accent-color:var(--leaf2);height:40px}
 .songs li.on{background:var(--sel);font-weight:800}
 audio{width:100%;margin-top:8px;height:40px}
 .file{position:relative;overflow:hidden}.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+/* meditation */
+.medgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;margin-top:6px}
+.medplay{text-align:center}.medhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;text-align:left}.medtag{font-weight:800}
+.medorb{position:relative;width:min(240px,62vw);aspect-ratio:1;margin:16px auto 12px;display:grid;place-items:center}
+.medring{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 40%,#9ed9b5,#2b6a4f 72%);box-shadow:0 10px 40px #2b6a4f55;transform:scale(.8);transition:transform 1.2s ease-in-out}
+.medorb.pulse .medring{animation:medpulse 8s ease-in-out infinite}@keyframes medpulse{0%,100%{transform:scale(.8)}50%{transform:scale(.94)}}
+.medorb.br .medring{transition:transform 4s ease-in-out}.medorb.br.in .medring{transform:scale(1)}.medorb.br.out .medring{transform:scale(.72);transition-duration:6s}
+.medin{position:relative;color:#fff;text-shadow:0 1px 6px #0004}.medin b{display:block;font:800 46px "Baloo 2",sans-serif;font-variant-numeric:tabular-nums;line-height:1}.medin span{display:block;font-weight:800;margin-top:6px;min-height:22px}
+.medbtns{justify-content:center;gap:10px}
+.medbig{display:flex;align-items:baseline;gap:8px;margin:4px 0}.medbig b{font:800 56px "Baloo 2",sans-serif;line-height:1;color:light-dark(#2b6a4f,#8fd6ab)}.medbig span{font-weight:800;color:var(--mute)}
+.medstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.medstats .st b{font-size:22px}
+.medweek{display:flex;gap:5px;flex-wrap:wrap}.medweek i{width:16px;height:16px;border-radius:5px;background:var(--line)}.medweek i.on{background:#8e6bd8}.medweek i.tdy{outline:2px solid light-dark(#2b6a4f,#8fd6ab);outline-offset:1px}
+.medhow{margin-top:14px}
+.medtop{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-bottom:12px}.medtop h2{margin:0}
+.medlang{display:inline-flex;border:2px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}.medlang button{border:0;background:none;padding:7px 16px;font:800 14px Nunito,"Noto Sans Sinhala","Iskoola Pota","Sinhala Sangam MN",sans-serif;color:inherit;cursor:pointer}.medlang button[aria-pressed=true]{background:light-dark(#2b6a4f,#8fd6ab);color:light-dark(#fff,#10241a)}
+#v-meditation [lang=si]{font-family:Nunito,"Noto Sans Sinhala","Iskoola Pota","Sinhala Sangam MN","Sinhala MN",sans-serif;line-height:1.6}#v-meditation .medlang button{line-height:1.2}.medin span[lang=si]{font-size:14px}
+.medhow h3 small,.medtag small{font:700 14px Nunito,sans-serif;color:var(--mute);margin-left:8px}.medtag small{text-decoration:underline}
+.medtag{border:0;background:none;font:inherit;font-weight:800;color:inherit;cursor:pointer;padding:6px 0;text-align:left}
+.medverse{margin:12px 0;padding:12px 16px;border-left:4px solid #8e6bd8;background:var(--sel);border-radius:10px;font-style:italic;line-height:1.6}
+.medq{margin:8px 0 12px}.medq summary{cursor:pointer;font-weight:700}.medq ul{padding-left:20px;margin:8px 0}.medq li{margin:4px 0}
+.medhow .btn.go{margin-top:10px}.medin{max-width:80%;text-align:center}.medin span{font-size:15px;line-height:1.25}
+.medsteps{padding-left:22px;margin:10px 0}.medsteps li{margin:6px 0}
+@media(max-width:860px){.medgrid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.medring{transition:none!important;animation:none!important}}
 /* brain */
 .bgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:8px 0 16px}
 .bt{position:relative;display:flex;align-items:center;gap:10px;text-align:left;font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 12px;cursor:pointer;min-height:64px}
@@ -307,7 +331,7 @@ button.u{cursor:pointer}button.u:hover{border-color:var(--leaf2)}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="dcLogo" viewBox="0 0 512 512"><defs><linearGradient id="dcG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b6a4f"/><stop offset="1" stop-color="#173f2f"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#dcG)"/><circle cx="132" cy="134" r="36" fill="#ffc145"/><g transform="translate(176.3 265.6)"><polygon points="-79.7,46.0 0.0,92.0 0.0,18.4 -79.7,-27.6" fill="#9fd07e"/><polygon points="79.7,46.0 0.0,92.0 0.0,18.4 79.7,-27.6" fill="#6fae57"/><polygon points="0.0,-73.6 79.7,-27.6 0.0,18.4 -79.7,-27.6" fill="#d9f2c7"/><rect x="-2.5" y="-41.6" width="5" height="14" fill="#2e8b57"/><path d="M0.0 -37.6 Q-5.6 -53.5 -22.0 -57.6 Q-16.4 -41.7 0.0 -37.6Z" fill="#2e8b57"/><path d="M0.0 -39.6 Q16.1 -42.4 22.0 -57.6 Q5.9 -54.8 0.0 -39.6Z" fill="#3fa66a"/><polygon points="0.0,92.0 79.7,138.0 79.7,4.6 0.0,-41.4" fill="#7cc06a"/><polygon points="159.3,92.0 79.7,138.0 79.7,4.6 159.3,-41.4" fill="#58a04f"/><polygon points="79.7,-87.4 159.3,-41.4 79.7,4.6 0.0,-41.4" fill="#b5e48c"/><rect x="75.7" y="-75.4" width="8" height="34" fill="#6e4527"/><circle cx="79.7" cy="-87.4" r="26" fill="#2e8b57"/><circle cx="69.7" cy="-95.4" r="13" fill="#3fa66a"/><polygon points="79.7,138.0 159.3,184.0 159.3,-9.2 79.7,-55.2" fill="#f0a92e"/><polygon points="239.0,138.0 159.3,184.0 159.3,-9.2 239.0,-55.2" fill="#d98d1c"/><polygon points="159.3,-101.2 239.0,-55.2 159.3,-9.2 79.7,-55.2" fill="#ffc145"/><rect x="153.3" y="-111.2" width="12" height="56" fill="#6e4527"/><circle cx="159.3" cy="-135.2" r="44" fill="#1f7a46"/><circle cx="142.3" cy="-149.2" r="24" fill="#2e9b5a"/><circle cx="179.3" cy="-123.2" r="18" fill="#278f52"/></g></symbol></svg>
 <header class="top">
  <div class="tr"><a class="logo" href="#garden" aria-label="Discipline Creator home"><svg class="lmark" viewBox="0 0 512 512" aria-hidden="true"><use href="#dcLogo"/></svg><div class="brand"><h1>Discipline Creator<span>.</span></h1><small class="pby">Powered by <b>NTK</b></small></div></a><div class="pills"><a class="pill mep" id="meBtn" href="#options" hidden><i id="meI"></i><span id="meN"></span></a><span class="pill" id="streak"></span><span class="pill" id="count"></span></div></div>
- <nav id="nav"><a href="#garden">Garden</a><a href="#town">Town</a><a href="#focus">Focus</a><a href="#brain">Brain games</a><a href="#gym">Gym</a><a href="#habits">Habits</a><a href="#tasks">Tasks</a><a href="#reminders">Reminders</a><a href="#alarm">Alarm</a><a href="#month">Month</a><a href="#options">Settings</a></nav>
+ <nav id="nav"><a href="#garden">Garden</a><a href="#town">Town</a><a href="#focus">Focus</a><a href="#meditation">Meditation</a><a href="#brain">Brain games</a><a href="#gym">Gym</a><a href="#habits">Habits</a><a href="#tasks">Tasks</a><a href="#reminders">Reminders</a><a href="#alarm">Alarm</a><a href="#month">Month</a><a href="#options">Settings</a></nav>
 </header>
 <div class="tbar" id="tbar"></div>
 
@@ -407,6 +431,30 @@ button.u{cursor:pointer}button.u:hover{border-color:var(--leaf2)}
  <p class="note">Deep focus tip: start your music before you plant. Leaving the app for more than 10 seconds withers the tree, or turn deep focus off. With Focus Guard the music keeps playing; to open your music app while a tree grows, allow it in Focus Guard.</p>
 </section>
 
+<section class="band view" id="v-meditation" hidden>
+ <div class="medtop"><h2>Meditation</h2><div class="medlang" id="medLang" role="group" aria-label="Language of the guidance"><button type="button" data-ml="en" aria-pressed="true">English</button><button type="button" data-ml="si" lang="si" aria-pressed="false">සිංහල</button></div></div><p class="sub" id="medSub"></p>
+ <div class="medgrid">
+  <div class="card medplay">
+   <div class="medhead"><button type="button" class="medtag" id="medTag"></button><label class="tog"><input type="checkbox" id="medBell"> Bell</label></div>
+   <div class="medorb" id="medOrb"><div class="medring"></div><div class="medin"><b id="medTime">5:00</b><span id="medCue"></span></div></div>
+   <div class="row medbtns"><button type="button" class="btn go" id="medGo">Start</button><button type="button" class="btn quit" id="medPause" hidden>Pause</button><button type="button" class="btn quit" id="medEnd" hidden>End</button></div>
+   <p class="note" id="medMsg" aria-live="polite"></p>
+  </div>
+  <div class="card medlvl">
+   <h3>Your daily sit</h3>
+   <div class="medbig"><b id="medLvl">5</b><span>minutes</span></div>
+   <p class="note" id="medStatus"></p>
+   <div class="medstats" id="medStats"></div>
+   <p class="note" style="margin:10px 0 4px">Last 14 days</p><div class="medweek" id="medWeek" role="img"></div>
+   <p class="note" id="medRule" style="margin-top:12px"></p>
+  </div>
+ </div>
+ <h3 class="sh" id="medKinds"></h3>
+ <div class="bgrid" id="medTypes"></div>
+ <div class="card medhow" id="medHow"></div>
+ <div class="card medhow" id="medPre"></div>
+</section>
+
 <section class="band view" id="v-brain" hidden>
  <h2>Brain games</h2><p class="sub">Ten short games for memory, focus and quick thinking. Win any one each day to earn a garden reward.</p>
  <div class="bgrid" id="bGrid"></div>
@@ -446,7 +494,7 @@ button.u{cursor:pointer}button.u:hover{border-color:var(--leaf2)}
  <div class="fhead"><h2 id="moT"></h2><div class="row"><button class="chip" id="moP">‹ Previous</button><button class="chip" id="moN">Next ›</button></div></div>
  <div class="stats" id="moStats" style="margin-top:0"></div>
  <div class="two" style="margin-top:16px">
-  <div class="card"><h3>Day by day</h3><p class="note">Darker green means more focus time. Dots: <b style="color:#2b8fd6">gym</b>, <b style="color:#5c9a2c">habits</b>, <b style="color:#b8860b">brain game</b>, <b style="color:#f25c7a">tasks</b>.</p><div class="cal" id="moCal"></div></div>
+  <div class="card"><h3>Day by day</h3><p class="note">Darker green means more focus time. Dots: <b style="color:#2b8fd6">gym</b>, <b style="color:#5c9a2c">habits</b>, <b style="color:#b8860b">brain game</b>, <b style="color:#f25c7a">tasks</b>, <b style="color:#8e6bd8">meditation</b>.</p><div class="cal" id="moCal"></div></div>
   <div style="display:flex;flex-direction:column;gap:16px"><div class="card"><h3>Focus by tag</h3><div class="bars" id="moTags"></div></div><div class="card"><h3>Gym training</h3><div class="bars" id="moMus"></div></div></div>
  </div>
 </section>
@@ -1081,7 +1129,7 @@ function askAway(r,away){if(S.run!==r)return;r.ask=Math.max(11,Math.round(away/1
   [['Call or screen lock','go',()=>{if(S.run!==r)return;delete r.ask;save();drawFace()}],['Used another app','quit',()=>{if(S.run!==r)return;delete r.ask;finish(false,`You left the app for ${t}.`);if(r.ios&&iosable())iosRun(Date.now())}]])}
 function backFrom(){const r=S.run;if(!r||!r.hid)return;const away=Date.now()-r.hid,trip=r.grace&&r.hid<=r.grace;delete r.hid;delete r.grace;save();if(r.strict){keepAwake(true);if(away>10000&&!trip)askAway(r,away)}}
 function finish(ok,why){
- const r=S.run;if(!r)return;S.run=null;keepAwake(false);goFull(false);const m0=fmin();
+ const r=S.run;if(!r)return;S.run=null;keepAwake(medLive());goFull(false);const m0=fmin();
  const nt=placeNew({id:uid(),sp:r.sp,mins:r.mins,tag:r.tag,at:Date.now(),ok});S.forest.push(nt);const unl=ok?unlockedBetween(m0,fmin()):'';const b=ok?bonusCheck():null;save();renderAll();
  ok?modal(tree(r.sp,1),`Your ${SP[r.sp].n} grew!`,`${r.mins} minutes of focus. It is now in your garden.${b?` All four missions done, bonus: ${DECO[b].n}!`:''}${unl?` Unlocked: ${unl}.`:''}${nt.pos?'':' Your land is full, so it went into storage.'}`,[['See garden','go',()=>location.hash='garden'],['OK','quit']])
    :modal(tree(r.sp,1,true),'Your tree withered',why||'You gave up this session. Try a shorter one next time.',[['OK','go']]);
@@ -1132,6 +1180,167 @@ function playSong(i){if(!songs.length)return;cur=(i+songs.length)%songs.length;p
 $('files').onchange=e=>{const first=songs.length;[...e.target.files].forEach(f=>songs.push({name:f.name.replace(/\.[^.]+$/,''),url:URL.createObjectURL(f)}));e.target.value='';if(cur<0)playSong(first);else drawSongs()};
 $('songs').onclick=e=>{const li=e.target.closest('[data-i]');if(li)playSong(+li.dataset.i)};
 pl.onended=()=>playSong(cur+1);
+
+/* ---------- meditation ---------- */
+const MED_MIN=5;
+const MTYPES=[
+ {k:'breath',ic:'🌬️',n:'Mindful breathing',p:'Ānāpānasati',a:'Rest your attention on your natural breath. The best place to start: it calms and steadies the mind.',
+  st:['Sit comfortably with your back straight. Close your eyes or look softly at the floor.','Breathe normally through your nose. Do not force or control the breath.','Notice where you feel the breath most clearly, at the nostrils or the upper lip, and keep your attention there.','Breathing in, know that you are breathing in. Breathing out, know that you are breathing out.','If it helps, count each breath from 1 to 10, then start again at 1.','When your mind wanders, notice it and gently bring it back to the breath. No need to be upset with yourself.'],
+  tip:'The circle grows for 4 seconds and shrinks for 6. Follow it if it helps, or simply follow your own breath.',cue:['Breathe in','Breathe out']},
+ {k:'metta',ic:'💗',n:'Loving-kindness',p:'Mettā',a:'Grow a warm and friendly heart. It softens anger and helps you get along with others.',
+  st:['Sit comfortably and take a few slow breaths.','Start with yourself. Repeat quietly: “May I be well. May I be happy. May I be free from suffering. May I be peaceful.”','Think of someone who has helped you, like a parent or a teacher, and wish the same for them: “May you be well. May you be happy…”','Then a close friend, then someone you hardly know, then someone you find difficult.','Finally spread it to all beings everywhere: “May all beings be well and happy.”','Let the warm feeling matter more than the exact words.'],
+  tip:'If it feels hard with a difficult person, go back to someone easy for a while. That is fine.',cue:['May I be well','May I be happy','May I be peaceful','May all beings be well']},
+ {k:'karuna',ic:'🤲',n:'Compassion',p:'Karuṇā',a:'Open your heart to people who are suffering and wish them to be free from pain.',
+  st:['Settle down with a few calm breaths.','Bring to mind someone who is going through a hard time.','Feel their difficulty with a soft, caring heart, without getting lost in sadness.','Repeat quietly: “May you be free from suffering. May you find peace.”','Slowly widen it to everyone going through something similar, and then to all beings.'],
+  tip:'If you start to feel heavy, come back to your breath or to loving-kindness for a while.',cue:['May you be free from suffering','May you find peace']},
+ {k:'mudita',ic:'🌼',n:'Shared joy',p:'Muditā',a:'Feel glad about other people’s happiness and success. It is the cure for jealousy.',
+  st:['Settle down with a few calm breaths.','Think of someone who is happy or doing well right now.','Let yourself feel truly glad for them.','Repeat quietly: “May your happiness last. May your good fortune grow.”','Spread it to friends, to people you hardly know, to difficult people, and to all beings.'],
+  tip:'Start with someone whose success is easy to celebrate, like a child or a good friend.',cue:['May your happiness grow','May your good fortune last']},
+ {k:'upekkha',ic:'⚖️',n:'Equanimity',p:'Upekkhā',a:'Keep a calm, balanced mind in gain and loss, praise and blame. It is balance, not coldness.',
+  st:['Sit still and let your breath settle.','Bring to mind someone you hardly know, then people you love, then people you find difficult.','Reflect: “All beings own their actions (kamma). Their happiness and suffering come from their own actions, not from my wishes.”','Rest in a calm, open and even mind, without pushing anything away or holding on to it.'],
+  tip:'Equanimity still cares. It is the calm that lets you care without being pulled up and down.',cue:['Calm and balanced','Let it be']},
+ {k:'buddha',ic:'🙏',n:'Qualities of the Buddha',p:'Buddhānussati',a:'Bring peace, joy and confidence to the mind by recalling the good qualities of the Buddha.',
+  st:['Sit with respect and let your body settle.','Slowly recite the verse below, aloud or in your mind.','Take one quality at a time and think about what it means.','Let a feeling of peace, gratitude and confidence fill your mind.'],
+  x:'<blockquote class="medverse">Itipi so Bhagavā Arahaṃ Sammāsambuddho, Vijjācaraṇasampanno Sugato Lokavidū, Anuttaro purisadammasārathi, Satthā devamanussānaṃ Buddho Bhagavā’ti.</blockquote><details class="medq"><summary>What the nine qualities mean</summary><ul><li><b>Arahaṃ</b>: free from all defilements, worthy of honour</li><li><b>Sammāsambuddho</b>: fully awakened by himself</li><li><b>Vijjācaraṇasampanno</b>: perfect in knowledge and conduct</li><li><b>Sugato</b>: gone the good way</li><li><b>Lokavidū</b>: knower of the worlds</li><li><b>Anuttaro purisadammasārathi</b>: unequalled guide of those ready to be trained</li><li><b>Satthā devamanussānaṃ</b>: teacher of gods and humans</li><li><b>Buddho</b>: awakened, and awakens others</li><li><b>Bhagavā</b>: the Blessed One</li></ul></details>',
+  tip:'Even one quality, thought about slowly, is enough for a whole sit.',cue:['Itipi so Bhagavā','Arahaṃ','Sammāsambuddho','Vijjācaraṇasampanno','Sugato','Lokavidū','Anuttaro purisadammasārathi','Satthā devamanussānaṃ','Buddho','Bhagavā']},
+ {k:'death',ic:'🍂',n:'Mindfulness of death',p:'Maraṇasati',a:'Remember that life is short and uncertain, so you use each day well and let go of anger.',
+  st:['Sit calmly and take a few slow breaths.','Reflect gently: “My life is uncertain; my death is certain.” (Adhuvaṃ me jīvitaṃ, dhuvaṃ me maraṇaṃ.)','Remember that everyone, great or small, will one day leave this life, and no one knows when.','Let this make today precious: forgive, let go of grudges, and do good while you can.','Finish with a few breaths and a feeling of gratitude for being alive today.'],
+  tip:'This practice is meant to wake you up to life, not to make you sad. If it makes you feel low or anxious, choose Loving-kindness or Mindful breathing instead.',cue:['Life is uncertain','Use today well','Forgive and let go']},
+ {k:'insight',ic:'🌊',n:'Insight',p:'Vipassanā',a:'Watch whatever happens in your body and mind, and see for yourself that everything changes.',
+  st:['Start with the breath, or the rise and fall of your belly, to steady the mind.','When something else becomes clear, like a sound, a feeling or a thought, note it softly in your mind: “hearing”, “aching”, “thinking”.','Watch it without liking or disliking it until it fades, then go back to the breath.','See that everything comes and goes (anicca), cannot fully satisfy (dukkha) and is not truly “me” or “mine” (anattā).'],
+  tip:'Keep the noting soft and short. It is a quiet label, not a conversation.',cue:['Note what arises','Everything changes']},
+ {k:'body',ic:'🧘',n:'Body scan',p:'Kāyānupassanā',a:'Move your attention slowly through the body. Good for relaxing, and before sleep.',
+  st:['Sit or lie down and take a few slow breaths.','Bring your attention to the top of your head. Notice any feeling there: warmth, tightness, tingling, or nothing at all.','Move down slowly: face, neck, shoulders, arms, hands, chest, belly, back, hips, legs and feet.','Where you find tension, breathe into it and let it soften.','At the end, feel your whole body breathing, all at once.'],
+  tip:'Go slowly. You do not need to feel anything special. Just notice what is there.',cue:['Feel and relax','Soften and let go']},
+ {k:'walk',ic:'🚶',n:'Walking meditation',p:'Caṅkamana',a:'Meditate while walking slowly. Good when you feel sleepy or restless.',
+  st:['Find a straight path of about 10 to 20 steps.','Stand still for a moment and feel your body standing.','Walk slowly. Feel each foot lifting, moving forward and being placed down.','At the end of the path, stop, turn around slowly, and walk back.','Keep your eyes looking down a little ahead. When your mind wanders, stop, come back, then continue.'],
+  tip:'Start the timer and leave your phone at one end of the path. The bell will tell you when the time is up.',cue:['Lifting, moving, placing']}
+];
+const MED_TXT={
+ en:{sub:'Meditate a little every day. You start with 5 minutes. Each day you finish a sit, the next one is 1 minute longer. Miss a day and it goes back 1 minute.',
+  rule:'+1 minute for each day you finish · −1 minute for each day you miss · never below 5 minutes.',
+  kinds:'Kinds of meditation',before:'Before you start',tip:'Tip:',ready:'Ready when you are',paused:'Paused',bin:'Breathe in',bout:'Breathe out',
+  pre:['Choose a quiet place and the same time each day, for example after you wake up or before you sleep.','Sit on a chair or a cushion with your back straight but not stiff. Let your shoulders and hands relax.','Turn on Do Not Disturb so messages do not disturb you. This page keeps the screen on and rings a soft bell at the start and at the end. On iPhone, turn off Silent mode to hear the bell.','Your mind will wander. That is normal. Each time you notice and come back, your mind gets a little stronger.','Be kind to yourself. A short sit every day helps more than a long one once a week.'],
+  first:(a,b)=>`Your first sit is ${a} minutes. Finish it and your next sit will be ${b} minutes.`,
+  done:n=>`✓ Done for today. Tomorrow’s sit is ${n} minutes.`,
+  yest:n=>`Sit today and your next sit goes up to ${n} minutes.`,
+  missed:(d,l)=>`You missed ${d} ${d===1?'day':'days'}, so your sit went back to ${l} minutes. Sit today and it goes up to ${l+1}.`,
+  well:(m,n)=>`Well done! You meditated for ${m} minutes.`+(n?` Your next sit is ${n} minutes.`:''),
+  early:'Sit ended early. Try again when you are ready.'},
+ si:{sub:'දිනපතා ටිකක් හෝ භාවනා කරන්න. පටන් ගන්නේ විනාඩි 5කින්. භාවනා වාරයක් අවසානය දක්වා කරන හැම දවසකම ඊළඟ වාරය විනාඩියකින් වැඩි වෙනවා. දවසක් මඟ හැරුණොත් විනාඩියක් අඩු වෙනවා.',
+  rule:'අවසන් කරන හැම දවසකටම විනාඩි +1 · මඟ හරින හැම දවසකටම විනාඩි −1 · කවදාවත් විනාඩි 5ට අඩු වෙන්නේ නෑ.',
+  kinds:'භාවනා වර්ග',before:'පටන් ගන්න කලින්',tip:'උපදෙස:',ready:'සූදානම් නම් පටන් ගන්න',paused:'නතර කර ඇත',bin:'හුස්ම ගන්න',bout:'හුස්ම පිට කරන්න',
+  pre:['නිස්කලංක තැනක් සහ හැමදාම එකම වේලාවක් තෝරා ගන්න. උදාහරණයක් ලෙස, අවදි වූ පසු හෝ නින්දට යාමට පෙර.','කොන්ද කෙළින් තබාගෙන, නමුත් තද නොකර, පුටුවක හෝ කොට්ටයක වාඩි වෙන්න. උරහිස් සහ අත් ලිහිල් කරන්න.','පණිවිඩවලින් බාධා නොවෙන්න Do Not Disturb on කරන්න. මේ පිටුව screen එක නිවෙන්න නොදී තබාගෙන, පටන් ගන්නා විටත් අවසානයේත් මෘදු සීනුවක් නාද කරනවා. iPhone එකේ සීනුව ඇසෙන්න Silent mode off කරන්න.','සිත වෙනත් දේවල් කරා යාවි. එය සාමාන්‍යයි. ඒ බව දැනගෙන ආපසු එන හැම වතාවකම සිත තව ටිකක් ශක්තිමත් වෙනවා.','ඔබටම කරුණාවෙන් සලකන්න. සතියකට වරක් දිගු වේලාවක් කරනවාට වඩා, හැමදාම ටික වේලාවක් කිරීම වැඩි ප්‍රයෝජනවත්.'],
+  first:(a,b)=>`ඔබේ පළමු භාවනා වාරය විනාඩි ${a}යි. එය අවසන් කළොත් ඊළඟ වාරය විනාඩි ${b}ක් වෙනවා.`,
+  done:n=>`✓ අදට භාවනාව අවසන්. හෙට වාරය විනාඩි ${n}යි.`,
+  yest:n=>`අද භාවනා කළොත් ඊළඟ වාරය විනාඩි ${n} දක්වා වැඩි වෙනවා.`,
+  missed:(d,l)=>`ඔබ ${d===1?'දවසක්':'දින '+d+'ක්'} මඟ හැරියා, ඒ නිසා භාවනා වාරය විනාඩි ${l} දක්වා අඩු වුණා. අද භාවනා කළොත් එය විනාඩි ${l+1} දක්වා වැඩි වෙනවා.`,
+  well:(m,n)=>`හොඳයි! ඔබ විනාඩි ${m}ක් භාවනා කළා.`+(n?` ඊළඟ වාරය විනාඩි ${n}යි.`:''),
+  early:'භාවනාව මැදදී නැවැත්තුවා. සූදානම් වූ විට නැවත උත්සාහ කරන්න.'}
+};
+const MT_SI={
+ breath:{n:'ආනාපානසති',f:'ආනාපානසති භාවනාව',d:'හුස්ම සිහි කිරීම',a:'ස්වාභාවික හුස්ම කෙරෙහි සිත පිහිටුවන්න. පටන් ගන්න හොඳම භාවනාව මෙයයි: එය සිත සන්සුන් කර ස්ථිර කරනවා.',
+  st:['කොන්ද කෙළින් තබා සුවපහසුවෙන් වාඩි වෙන්න. ඇස් වසා ගන්න, නැතහොත් බිම දෙස මෘදුව බලන්න.','නාසයෙන් සාමාන්‍ය ලෙස හුස්ම ගන්න. හුස්ම බලෙන් පාලනය කරන්න එපා.','හුස්ම වඩාත්ම පැහැදිලිව දැනෙන තැන, නාස් පුඩු අග හෝ උඩු තොල මත, හඳුනාගෙන සිත එතැන තබා ගන්න.','හුස්ම ගන්නා විට හුස්ම ගන්නා බව දැනගන්න. හුස්ම පිට කරන විට පිට කරන බව දැනගන්න.','උදව්වක් නම්, හුස්ම 1 සිට 10 දක්වා ගණන් කර, නැවත 1 සිට පටන් ගන්න.','සිත වෙනත් දෙයකට ගිය විට එය හඳුනාගෙන, මෘදුව නැවත හුස්ම වෙත ගෙනෙන්න. ඔබ ගැනම කලකිරෙන්න අවශ්‍ය නෑ.'],
+  tip:'රවුම තත්පර 4ක් ලොකු වී තත්පර 6ක් කුඩා වෙනවා. උදව්වක් නම් එය අනුගමනය කරන්න, නැතහොත් ඔබේම හුස්ම අනුගමනය කරන්න.',cue:['හුස්ම ගන්න','හුස්ම පිට කරන්න']},
+ metta:{n:'මෛත්‍රී',f:'මෛත්‍රී භාවනාව',d:'සියලු දෙනාට සෙත් පැතීම',a:'උණුසුම්, මිත්‍රශීලී හදවතක් වඩන්න. එය තරහ අඩු කර, අන් අය සමඟ හොඳින් ගැළපෙන්න උදව් කරනවා.',
+  st:['සුවපහසුවෙන් වාඩි වී හෙමින් හුස්ම කිහිපයක් ගන්න.','මුලින්ම ඔබෙන්ම පටන් ගන්න. සිතින් කියන්න: “මම නිදුක් වෙම්වා. මම නීරෝගී වෙම්වා. මම සුවපත් වෙම්වා. මම සාමයෙන් සිටිම්වා.”','දෙමාපියෙක් හෝ ගුරුවරයෙක් වැනි, ඔබට උදව් කළ කෙනෙක් සිහි කර ඔවුන්ටත් එසේම පතන්න: “ඔබ නිදුක් වේවා. ඔබ සුවපත් වේවා…”','ඉන්පසු සමීප මිතුරෙකුට, හොඳින් නොදන්නා කෙනෙකුට, සහ ඔබට අමාරු කෙනෙකුට පතන්න.','අවසානයේ සියලු තැන්වල සිටින සියලු සත්ත්වයන්ට පතුරුවන්න: “සියලු සත්ත්වයෝ නිදුක් වෙත්වා, නීරෝගී වෙත්වා, සුවපත් වෙත්වා.”','නිවැරදි වචනවලට වඩා සිතේ ඇති උණුසුම් හැඟීම වැදගත්.'],
+  tip:'අමාරු කෙනෙකුට මෛත්‍රී කිරීම අපහසු නම්, ටික වේලාවකට පහසු කෙනෙක් වෙත ආපසු යන්න. එය කමක් නෑ.',cue:['මම නිදුක් වෙම්වා','මම සුවපත් වෙම්වා','මම සාමයෙන් සිටිම්වා','සියලු සත්ත්වයෝ සුවපත් වෙත්වා']},
+ karuna:{n:'කරුණා',f:'කරුණා භාවනාව',d:'දුක් විඳින අයට අනුකම්පාව',a:'දුක් විඳින අය කෙරෙහි හදවත විවෘත කර, ඔවුන් දුකින් මිදේවායි පතන්න.',
+  st:['සන්සුන් හුස්ම කිහිපයකින් සිත නිශ්චල කරගන්න.','අමාරු කාලයක් ගත කරන කෙනෙක් සිහි කරන්න.','දුකේ ගිලී නොයා, මෘදු, සැලකිලිමත් හදවතකින් ඔවුන්ගේ දුක තේරුම් ගන්න.','සිතින් කියන්න: “ඔබ දුකින් මිදේවා. ඔබට සාමය ලැබේවා.”','සෙමින් එය එවැනිම දුකක් විඳින සියලු දෙනාට, ඉන්පසු සියලු සත්ත්වයන්ට පතුරුවන්න.'],
+  tip:'සිත බර වෙනවා නම්, ටික වේලාවකට හුස්ම වෙත හෝ මෛත්‍රිය වෙත ආපසු එන්න.',cue:['ඔබ දුකින් මිදේවා','ඔබට සාමය ලැබේවා']},
+ mudita:{n:'මුදිතා',f:'මුදිතා භාවනාව',d:'අන් අයගේ සතුටට සතුටු වීම',a:'අන් අයගේ සතුට සහ සාර්ථකත්වය ගැන සතුටු වෙන්න. එය ඊර්ෂ්‍යාවට හොඳම බෙහෙතයි.',
+  st:['සන්සුන් හුස්ම කිහිපයකින් සිත නිශ්චල කරගන්න.','දැන් සතුටින් සිටින හෝ හොඳින් සාර්ථක වන කෙනෙක් සිහි කරන්න.','ඔවුන් ගැන ඇත්තටම සතුටු වෙන්න ඉඩ දෙන්න.','සිතින් කියන්න: “ඔබේ සතුට නොනැසේවා. ඔබ ලැබූ සැප සම්පත් තව තවත් වැඩේවා.”','එය මිතුරන්ට, හොඳින් නොදන්නා අයට, අමාරු අයට, සහ සියලු සත්ත්වයන්ට පතුරුවන්න.'],
+  tip:'ළමයෙක් හෝ හොඳ මිතුරෙක් වැනි, සාර්ථකත්වය ගැන සතුටු වෙන්න පහසු කෙනෙකුගෙන් පටන් ගන්න.',cue:['ඔබේ සතුට වැඩේවා','ඔබේ සැප නොනැසේවා']},
+ upekkha:{n:'උපේක්ෂා',f:'උපේක්ෂා භාවනාව',d:'සමබර, සන්සුන් සිතක්',a:'ලාභ-අලාභ, යස-අයස, නින්දා-ප්‍රශංසා, සැප-දුක යන අටලෝ දහමේදී සන්සුන්, සමබර සිතක් තබා ගන්න. මෙය සමබරතාවයි, සීතලකම නොවේ.',
+  st:['නිශ්චලව වාඩි වී හුස්ම සන්සුන් වෙන්න ඉඩ දෙන්න.','මුලින් හොඳින් නොදන්නා කෙනෙක්, ඉන්පසු ඔබ ආදරය කරන අය, ඉන්පසු ඔබට අමාරු අය සිහි කරන්න.','මෙසේ මෙනෙහි කරන්න: “සියලු සත්ත්වයෝ කර්මය තමාගේ කොට ඇත්තෝ ය. ඔවුන්ගේ සැප දුක ඔවුන්ගේම ක්‍රියා අනුව සිදු වේ; මගේ කැමැත්ත අනුව නොවේ.”','කිසිවක් ඈත් නොකර, කිසිවක් අල්ලා නොගෙන, සන්සුන්, විවෘත, සමබර සිතක රැඳී සිටින්න.'],
+  tip:'උපේක්ෂාව යනු නොසැලකීම නොවේ. එය හැඟීම්වලට ඇදී නොගොස් සැලකිලිමත් වෙන්න උදව් වන සන්සුන්කමයි.',cue:['සන්සුන්ව, සමබරව','ඉඩ දෙන්න, අත්හරින්න']},
+ buddha:{n:'බුද්ධානුස්සති',f:'බුද්ධානුස්සති භාවනාව',d:'බුදුගුණ සිහි කිරීම',a:'බුදුරජාණන් වහන්සේගේ ගුණ සිහි කරමින් සිතට සාමය, සතුට සහ ශ්‍රද්ධාව ගෙන එන්න.',
+  st:['ගෞරවයෙන් වාඩි වී ශරීරය සන්සුන් වෙන්න ඉඩ දෙන්න.','පහත ගාථාව සෙමින්, හඬ නගා හෝ සිතින් කියන්න.','එක් වරකට එක ගුණයක් ගෙන එහි තේරුම ගැන සිතන්න.','සාමය, කෘතඥතාව සහ ශ්‍රද්ධාව සිත පුරා පැතිරෙන්න ඉඩ දෙන්න.'],
+  x:'<blockquote class="medverse">ඉතිපි සෝ භගවා අරහං සම්මාසම්බුද්ධෝ, විජ්ජාචරණසම්පන්නෝ සුගතෝ ලෝකවිදූ, අනුත්තරෝ පුරිසදම්මසාරථී, සත්ථා දේවමනුස්සානං බුද්ධෝ භගවාති.</blockquote><details class="medq"><summary>බුදුගුණ නවයේ තේරුම</summary><ul><li><b>අරහං</b>: සියලු කෙලෙසුන්ගෙන් මිදුණු, පිදීමට සුදුසු</li><li><b>සම්මාසම්බුද්ධෝ</b>: තමන්ගේම නුවණින් සියල්ල අවබෝධ කළ</li><li><b>විජ්ජාචරණසම්පන්නෝ</b>: නුවණින් සහ යහපත් හැසිරීමෙන් සම්පූර්ණ</li><li><b>සුගතෝ</b>: යහපත් මඟින් වැඩම කළ</li><li><b>ලෝකවිදූ</b>: ලෝකය මනාව දන්නා</li><li><b>අනුත්තරෝ පුරිසදම්මසාරථී</b>: හික්මවිය හැකි අය හික්මවීමෙහි අසමසම</li><li><b>සත්ථා දේවමනුස්සානං</b>: දෙවියන්ට සහ මිනිසුන්ට ශාස්තෘ වූ</li><li><b>බුද්ධෝ</b>: චතුරාර්ය සත්‍යය අවබෝධ කර අන් අයටද අවබෝධ කරවූ</li><li><b>භගවා</b>: භාග්‍යවත් වූ</li></ul></details>',
+  tip:'එක ගුණයක් වුණත්, සෙමින් සිහි කිරීම මුළු භාවනා වාරයකටම ප්‍රමාණවත්.',cue:['ඉතිපි සෝ භගවා','අරහං','සම්මාසම්බුද්ධෝ','විජ්ජාචරණසම්පන්නෝ','සුගතෝ','ලෝකවිදූ','අනුත්තරෝ පුරිසදම්මසාරථී','සත්ථා දේවමනුස්සානං','බුද්ධෝ','භගවා']},
+ death:{n:'මරණසති',f:'මරණසති භාවනාව',d:'ජීවිතයේ අනියත බව සිහි කිරීම',a:'ජීවිතය කෙටි සහ අවිනිශ්චිත බව සිහි කරන්න. එවිට හැම දවසක්ම හොඳින් ගත කරන්නත්, තරහ අත්හරින්නත් හැකි වෙනවා.',
+  st:['සන්සුන්ව වාඩි වී හෙමින් හුස්ම කිහිපයක් ගන්න.','මෘදුව මෙනෙහි කරන්න: “මගේ ජීවිතය අනියතයි; මගේ මරණය නියතයි.” (අධුවං මේ ජීවිතං, ධුවං මේ මරණං.)','ලොකු කුඩා කවුරුත් දවසක මේ ජීවිතයෙන් සමුගන්නා බවත්, ඒ කවදාදැයි කිසිවෙකු නොදන්නා බවත් සිහි කරන්න.','එයින් අද දවස වටිනා කරගන්න: සමාව දෙන්න, වෛරය අත්හරින්න, හැකි අතරේ යහපත කරන්න.','අද ජීවත්ව සිටීම ගැන කෘතඥතාවයෙන්, හුස්ම කිහිපයකින් අවසන් කරන්න.'],
+  tip:'මෙම භාවනාව ඔබව ජීවිතයට අවදි කරන්නයි, දුක්බර කරන්න නොවෙයි. එයින් ඔබේ සිත පහත් වෙනවා නම් හෝ කාංසාවක් දැනෙනවා නම්, ඒ වෙනුවට මෛත්‍රී හෝ ආනාපානසති භාවනාව තෝරන්න.',cue:['ජීවිතය අනියතයි','අද හොඳින් ගත කරන්න','සමාව දී අත්හරින්න']},
+ insight:{n:'විදර්ශනා',f:'විදර්ශනා භාවනාව',d:'සියල්ල වෙනස් වන බව දැකීම',a:'ශරීරයේ සහ සිතේ සිදුවන ඕනෑම දෙයක් නිරීක්ෂණය කර, සියල්ල වෙනස් වන බව ඔබම දකින්න.',
+  st:['හුස්මෙන්, නැතහොත් බඩ පිම්බීම හා හැකිලීමෙන් (“පිම්බේ, හැකිලේ”) පටන් ගෙන සිත ස්ථිර කරගන්න.','ශබ්දයක්, වේදනාවක් හෝ සිතුවිල්ලක් වැනි වෙනත් දෙයක් පැහැදිලි වූ විට, එය සිතින් මෘදුව සටහන් කරන්න: “ඇසේ”, “රිදේ”, “සිතේ”.','එයට කැමති හෝ අකමැති නොවී, එය නැති වී යනතුරු බලා සිට, නැවත හුස්ම වෙත එන්න.','සියල්ල ඇති වී නැති වී යන බවත් (අනිච්ච), සම්පූර්ණයෙන් තෘප්තිමත් කළ නොහැකි බවත් (දුක්ඛ), සැබැවින්ම “මම” හෝ “මගේ” නොවන බවත් (අනත්ත) දකින්න.'],
+  tip:'සටහන් කිරීම මෘදුව සහ කෙටියෙන් කරන්න. එය නිහඬ ලේබලයක් මිස කතාබහක් නොවේ.',cue:['ඇතිවන දේ සටහන් කරන්න','සියල්ල අනිත්‍යයි']},
+ body:{n:'කායානුපස්සනා',f:'කායානුපස්සනා භාවනාව',d:'ශරීරය පුරා සිත යැවීම',a:'සිත සෙමින් ශරීරය පුරා යවන්න. සිරුර ලිහිල් කරන්නත්, නින්දට පෙරත් හොඳයි.',
+  st:['වාඩි වී හෝ වැතිර හෙමින් හුස්ම කිහිපයක් ගන්න.','සිත හිස මුදුනට ගෙන යන්න. උණුසුම, තදබව, කිති කැවීම, හෝ කිසිවක් නොදැනීම පවා, එහි දැනෙන දේ හඳුනාගන්න.','සෙමින් පහළට යන්න: මුහුණ, බෙල්ල, උරහිස්, අත්, අත්ල, පපුව, බඩ, පිට, උකුල, කකුල් සහ පාද.','තදබවක් හමු වූ තැනට හුස්ම යවා එය ලිහිල් වෙන්න ඉඩ දෙන්න.','අවසානයේ, මුළු ශරීරයම එකවර හුස්ම ගන්නා බව දැනගන්න.'],
+  tip:'සෙමින් කරන්න. විශේෂ දෙයක් දැනෙන්න අවශ්‍ය නෑ. තිබෙන දේ හඳුනාගන්න විතරයි.',cue:['දැනගන්න, ලිහිල් කරන්න','මෘදු කර අත්හරින්න']},
+ walk:{n:'සක්මන්',f:'සක්මන් භාවනාව',d:'සෙමින් ඇවිදිමින් භාවනාව',a:'සෙමින් ඇවිදිමින් භාවනා කරන්න. නිදිමත හෝ නොසන්සුන්කම දැනෙන විට හොඳයි.',
+  st:['පියවර 10 සිට 20 පමණ දිග කෙළින් මාවතක් සොයා ගන්න.','මොහොතක් නිශ්චලව සිට, සිටගෙන සිටින ශරීරය දැනගන්න.','සෙමින් ඇවිදින්න. එක් එක් පාදය ඔසවන බව, ඉදිරියට යවන බව සහ බිම තබන බව දැනගන්න (“ඔසවමි, යවමි, තබමි”).','මාවතේ කෙළවරට ආ විට නැවතී, සෙමින් හැරී, ආපසු ඇවිදින්න.','ඇස් ටිකක් ඉදිරියෙන් බිම දෙස තබා ගන්න. සිත වෙනත් දෙයකට ගිය විට නැවතී, සිත ආපසු ගෙනැවිත්, නැවත ඇවිදින්න.'],
+  tip:'Timer එක පටන් ගෙන phone එක මාවතේ එක් කෙළවරක තබන්න. වේලාව ඉවර වූ විට සීනුව නාද වෙයි.',cue:['ඔසවමි, යවමි, තබමි']}
+};
+const medL=()=>medS().lang==='si'?'si':'en';
+const MT=()=>MED_TXT[medL()];
+function medS(){if(!S.med||typeof S.med!=='object')S.med={};const m=S.med;if(!(m.lvl>=MED_MIN))m.lvl=MED_MIN;if(!m.hist||typeof m.hist!=='object')m.hist={};if(!(m.dec>=0))m.dec=0;if(m.bell==null)m.bell=true;return m}
+const medType=()=>MTYPES.find(t=>t.k===medS().type)||MTYPES[0];
+const dNum=k=>{const p=String(k).split('-');return Date.UTC(+p[0],p[1]-1,+p[2])/864e5};
+const dGap=(a,b)=>dNum(b)-dNum(a);
+const fmtMS=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const fmtMin=m=>m<60?`${m} min`:`${Math.floor(m/60)}h ${m%60}m`;
+/* missed days lower the sit by 1 minute each (never below 5); dec = missed days already applied since the last sit */
+function medDecay(upTo){const m=medS();if(!m.last||upTo<=m.last)return;const ap=dGap(m.last,upTo)-1-m.dec;if(ap>0){m.lvl=Math.max(MED_MIN,m.lvl-ap);m.dec+=ap}}
+function medSync(){const m=medS(),l=m.lvl,d=m.dec;medDecay(today());if(m.lvl!==l||m.dec!==d)save()}
+function medRecord(mins,d){const m=medS();medDecay(d);let up=false;if(!m.last||d>m.last){m.lvl+=1;m.last=d;m.dec=0;up=true}m.hist[d]=(m.hist[d]||0)+mins;m.n=(m.n||0)+1;m.total=(m.total||0)+mins;m.best=Math.max(m.best||0,mins);return up}
+function medStreak(){const h=medS().hist,c=new Date();if(!h[day(c)])c.setDate(c.getDate()-1);let n=0;while(h[day(c)]){n++;c.setDate(c.getDate()-1)}return n}
+function medBell(n=1){if(!medS().bell)return;try{const a=getAC(),out=a.createGain();out.gain.value=.55;out.connect(a.destination);
+ for(let i=0;i<n;i++){const t=a.currentTime+.05+i*2.6;[[1,.5,6.5],[1.004,.28,6.5],[2.71,.2,3.6],[5.03,.09,2.2],[8.2,.04,1.3]].forEach(([r,v,d])=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=330*r;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.1)})}}catch(e){}}
+let medT=0;
+const medLive=()=>!!(S.medRun&&!S.medRun.paused);
+function medLoop(){clearInterval(medT);medT=setInterval(medTick,250);medTick()}
+function medTick(){const r=S.medRun;if(!r){clearInterval(medT);medT=0;medUI();return}if(!r.paused&&Date.now()>=r.end){medFinish(Date.now()-r.end>15000);return}medFace()}
+function medStart(){if(S.medRun)return;medSync();const m=medS(),ms=m.lvl*60000;S.medRun={mins:m.lvl,end:Date.now()+ms,left:ms,paused:false,type:medType().k};save();
+ try{getAC()}catch(e){}medBell(1);keepAwake(true);medMsg('');medLoop();medUI()}
+function medPause(){const r=S.medRun;if(!r)return;if(r.paused){r.end=Date.now()+r.left;r.paused=false;keepAwake(true);try{getAC()}catch(e){}}else{r.left=Math.max(0,r.end-Date.now());r.paused=true;if(!S.run)keepAwake(false)}save();medUI()}
+function medEnd(){const r=S.medRun;if(!r)return;const sat=r.mins*60000-(r.paused?r.left:Math.max(0,r.end-Date.now()));
+ modal('','End this sit?',`You have sat for ${fmtMS(sat)}. Only a finished sit counts, so your daily sit stays at ${medS().lvl} minutes.`,[['End now','quit',()=>{if(S.medRun!==r)return;S.medRun=null;clearInterval(medT);medT=0;if(!S.run)keepAwake(false);save();medMsg(MT().early);drawMed()}],['Keep going','go']])}
+function medFinish(late){const r=S.medRun;if(!r)return;S.medRun=null;clearInterval(medT);medT=0;if(!S.run)keepAwake(false);
+ const d=day(r.end),up=medRecord(r.mins,d);save();
+ if(!late){medBell(3);try{navigator.vibrate&&navigator.vibrate([250,120,250])}catch(e){}}
+ medMsg(MT().well(r.mins,up?medS().lvl:0));
+ drawMed();
+ if(d===today()&&!document.hidden&&!$('modal').classList.contains('on'))reward('med',`You meditated for ${r.mins} minutes!`);
+ else{const w=S.rw[d]||(S.rw[d]={});if(!w.med){w.med=1;giveDeco()}save();renderTop()}}
+function medFace(){const r=S.medRun,m=medS(),ty=medType(),orb=$('medOrb');if(!orb)return;let left,cue,cls='medorb';
+ const X=MT();if(!r){left=m.lvl*60000;cue=X.ready}
+ else if(r.paused){left=r.left;cue=X.paused}
+ else{left=Math.max(0,r.end-Date.now());const el=r.mins*60000-left;
+  if(ty.k==='breath'){const ph=el%10000<4000?'in':'out';cls+=' br '+ph;cue=ph==='in'?X.bin:X.bout}
+  else{const cs=medL()==='si'?MT_SI[ty.k].cue:ty.cue;cls+=' pulse';cue=cs[Math.floor(el/8000)%cs.length]}}
+ $('medTime').textContent=fmtMS(left);const ce=$('medCue');if(ce.textContent!==cue){ce.textContent=cue;ce.lang=medL()}if(orb.className!==cls)orb.className=cls}
+function medUI(){const r=S.medRun,m=medS(),ty=medType();
+ $('medGo').hidden=!!r;$('medPause').hidden=!r;$('medEnd').hidden=!r;$('medGo').textContent=`Start · ${m.lvl} min`;
+ $('medPause').textContent=r&&r.paused?'Resume':'Pause';$('medPause').className='btn '+(r&&r.paused?'go':'quit');
+ const g2=$('medGo2');if(g2){g2.hidden=!!r;g2.textContent=`Start · ${m.lvl} min`}
+ $('medBell').checked=m.bell!==false;$('medTag').innerHTML=`${ty.ic} <span lang="${medL()}">${medL()==='si'?MT_SI[ty.k].n:ty.n}</span><small>Change</small>`;medFace()}
+function medStatus(){const m=medS(),t=today(),X=MT();
+ if(!m.last)return X.first(MED_MIN,MED_MIN+1);
+ if(m.last===t)return X.done(m.lvl);
+ if(dGap(m.last,t)===1)return X.yest(m.lvl+1);
+ return X.missed(m.dec,m.lvl)}
+function medMsg(t){const e=$('medMsg');e.textContent=t;e.lang=medL()}
+function drawMedTypes(){const cur=medType().k,si=medL()==='si';$('medTypes').innerHTML=MTYPES.map(t=>`<button type="button" class="bt${t.k===cur?' on':''}" data-mt="${t.k}" aria-pressed="${t.k===cur}"${si?' lang="si"':''}><i aria-hidden="true">${t.ic}</i><span><b>${si?MT_SI[t.k].n:t.n}</b><small>${si?MT_SI[t.k].d:t.p}</small></span></button>`).join('')}
+function drawMedHow(){const t=medType(),si=medL()==='si',L=si?MT_SI[t.k]:t,X=MT(),la=si?' lang="si"':'';
+ $('medHow').innerHTML=`<h3><span${la}>${t.ic} ${si?L.f:t.n}</span><small>${si?t.n:t.p}</small></h3><p${la}>${L.a}</p><ol class="medsteps"${la}>${L.st.map(x=>`<li>${x}</li>`).join('')}</ol>${L.x?`<div${la}>${L.x}</div>`:''}<p class="note"${la}><b>${X.tip}</b> ${L.tip}</p><button type="button" class="btn go" id="medGo2"></button>`;
+ $('medGo2').onclick=()=>{$('medOrb').scrollIntoView({behavior:'smooth',block:'center'});medStart()}}
+function drawMed(){if(!$('medLvl'))return;medSync();const m=medS(),n=medStreak();
+ const X=MT(),lg=medL();[['medSub',X.sub],['medRule',X.rule],['medKinds',X.kinds],['medStatus',medStatus()]].forEach(([i,t])=>{const e=$(i);e.textContent=t;e.lang=lg});
+ $('medPre').innerHTML=`<h3>${X.before}</h3><ul class="medsteps">${X.pre.map(x=>`<li>${x}</li>`).join('')}</ul>`;$('medPre').lang=lg;
+ $('medLang').querySelectorAll('[data-ml]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ml===lg)));
+ $('medLvl').textContent=m.lvl;
+ $('medStats').innerHTML=[[`${n} ${n===1?'day':'days'}`,'In a row'],[m.best?m.best+' min':'–','Longest sit'],[fmtMin(m.total||0),'Total time'],[m.n||0,'Sits finished']].map(([b,s])=>`<div class="st"><b>${b}</b><span>${s}</span></div>`).join('');
+ let w='',c=0;for(let i=13;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const k=day(x),v=m.hist[k];if(v)c++;w+=`<i class="${v?'on':''}${i===0?' tdy':''}" title="${k}${v?': '+v+' min':''}"></i>`}
+ $('medWeek').innerHTML=w;$('medWeek').setAttribute('aria-label',`Meditated on ${c} of the last 14 days`);
+ drawMedTypes();drawMedHow();medUI()}
+function medInit(){const r=S.medRun;if(!r)return;if(typeof r.end!=='number'||!(r.mins>0)){S.medRun=null;save();return}
+ if(!r.paused&&Date.now()>=r.end){setTimeout(()=>medFinish(true),700);return}medLoop();if(!r.paused)keepAwake(true)}
+$('medLang').onclick=e=>{const b=e.target.closest('[data-ml]');if(!b)return;medS().lang=b.dataset.ml;save();drawMed();const mm=$('medMsg');if(mm.textContent&&mm.lang!==medL())medMsg('')};
+$('medGo').onclick=medStart;$('medPause').onclick=medPause;$('medEnd').onclick=medEnd;
+$('medBell').onchange=e=>{medS().bell=e.target.checked;save();if(e.target.checked){try{getAC()}catch(x){}medBell(1)}};
+$('medTag').onclick=()=>$('medTypes').scrollIntoView({behavior:'smooth',block:'center'});
+$('medTypes').onclick=e=>{const b=e.target.closest('[data-mt]');if(!b)return;medS().type=b.dataset.mt;save();drawMedTypes();drawMedHow();medUI();$('medHow').scrollIntoView({behavior:'smooth',block:'nearest'})};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(medLive()){keepAwake(true);medTick()}else if(!S.medRun&&location.hash==='#meditation')drawMed()});
 
 /* ---------- brain games ---------- */
 const best=(k,v,lower)=>{const o=S.best[k];if(o==null||(lower?v<o:v>o)){S.best[k]=v;save();return true}return false};
@@ -1607,13 +1816,13 @@ function drawMonth(){
  const ex=Object.entries(S.gymHist||{}).filter(([k])=>inM(k)).flatMap(([,v])=>Object.values(v));
  const tasks=S.tasks.filter(t=>t.done&&t.doneAt&&inM(day(t.doneAt)));
  const byDay={};const mark=(k,f,v=1)=>{(byDay[k]=byDay[k]||{m:0})[f]=(byDay[k][f]||0)+v};
- ok.forEach(t=>mark(day(t.at),'m',t.mins));rwd.forEach(k=>['gym','habits','brain'].forEach(f=>{if(S.rw[k][f])mark(k,f)}));tasks.forEach(t=>mark(day(t.doneAt),'tasks'));
+ ok.forEach(t=>mark(day(t.at),'m',t.mins));rwd.forEach(k=>['gym','habits','brain'].forEach(f=>{if(S.rw[k][f])mark(k,f)}));tasks.forEach(t=>mark(day(t.doneAt),'tasks'));Object.entries(medS().hist).forEach(([k,v])=>{if(inM(k)&&v)mark(k,'med')});
  Object.entries(S.gymHist||{}).forEach(([k,v])=>{if(inM(k)&&Object.keys(v).length)mark(k,'ex')});
  $('moStats').innerHTML=[[fmtH(mins),'Focus time'],[ok.length,'Trees grown'],[cnt('gym'),'Workouts finished'],[ex.length,'Exercises done'],[cnt('habits'),'Days with every habit'],[tasks.length,'Tasks done'],[cnt('brain'),'Brain game wins'],[Object.keys(byDay).length,'Active days']].map(([v,l])=>`<div class="st"><b>${v}</b><span>${l}</span></div>`).join('');
  const off=(new Date(y,mo,1).getDay()+6)%7,tk=today();
  let h=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="dh">${d}</div>`).join('')+'<div></div>'.repeat(off);
  for(let d=1;d<=nd;d++){const k=`${pre}-${String(d).padStart(2,'0')}`,x=byDay[k]||{m:0},a=x.m?Math.min(.9,.2+x.m/150*.7):0;
-  h+=`<div class="d${k===tk?' tdy':''}" style="${a?`background:rgba(43,106,79,${a.toFixed(2)});${a>.5?'color:#fff':''}`:''}" title="${k}: ${x.m} min focus"><b>${d}</b>${x.m?`<i>${x.m}m</i>`:''}<span class="pp">${x.gym||x.ex?'<span style="background:#2b8fd6"></span>':''}${x.habits?'<span style="background:#5c9a2c"></span>':''}${x.brain?'<span style="background:#f2c12e"></span>':''}${x.tasks?'<span style="background:#f25c7a"></span>':''}</span></div>`}
+  h+=`<div class="d${k===tk?' tdy':''}" style="${a?`background:rgba(43,106,79,${a.toFixed(2)});${a>.5?'color:#fff':''}`:''}" title="${k}: ${x.m} min focus"><b>${d}</b>${x.m?`<i>${x.m}m</i>`:''}<span class="pp">${x.gym||x.ex?'<span style="background:#2b8fd6"></span>':''}${x.habits?'<span style="background:#5c9a2c"></span>':''}${x.brain?'<span style="background:#f2c12e"></span>':''}${x.tasks?'<span style="background:#f25c7a"></span>':''}${x.med?'<span style="background:#8e6bd8"></span>':''}</span></div>`}
  $('moCal').innerHTML=h;
  const bars=(o,col)=>{const e=Object.entries(o).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...e.map(a=>a[1]));return e.map(([k,v])=>`<div><p><span>${k}</span><span>${v}</span></p><div class="bar"><i style="width:${v/mx*100}%;${col?`background:${col(k)}`:''}"></i></div></div>`).join('')};
  const tags={};ok.forEach(t=>tags[esc(t.tag)]=(tags[esc(t.tag)]||0)+t.mins);
@@ -2668,10 +2877,10 @@ $('rTray').addEventListener('click',e=>{if(String(tIn).startsWith('o:')){const x
 function modal(art,t,p,btns){$('mP').style.textAlign='';$('mP').style.whiteSpace='';$('mArt').innerHTML=art?`<svg viewBox="0 0 200 220" class="grow">${art}</svg>`:'';$('mT').textContent=t;$('mP').textContent=p;
  $('mB').innerHTML='';btns.forEach(([l,cls,fn])=>{const b=document.createElement('button');b.className='btn '+cls;b.textContent=l;b.onclick=()=>{$('modal').classList.remove('on');fn&&fn()};$('mB').appendChild(b)});
  $('modal').classList.add('on');$('mB').firstChild.focus()}
-const VIEWS=['garden','town','focus','brain','gym','habits','tasks','reminders','alarm','month','options'];
+const VIEWS=['garden','town','focus','meditation','brain','gym','habits','tasks','reminders','alarm','month','options'];
 function show(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'garden';
  VIEWS.forEach(k=>$('v-'+k).hidden=k!==v);document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- if(v==='garden'){drawGarden();drawPanel();drawMissions()}if(v==='gym'||v==='sched')drawGym();if(v==='habits')drawHabits();if(v==='tasks')drawTasks();if(v==='reminders')drawRems();if(v==='alarm')drawAlarm();if(v==='options')drawUnlocks();if(v==='brain')drawBGrid();else bgStop();if(v==='month')drawMonth();if(v==='town')drawTown();if(v!=='garden'){mode='view';selId=null;bSel=null}}
+ if(v==='garden'){drawGarden();drawPanel();drawMissions()}if(v==='gym'||v==='sched')drawGym();if(v==='habits')drawHabits();if(v==='tasks')drawTasks();if(v==='reminders')drawRems();if(v==='alarm')drawAlarm();if(v==='options')drawUnlocks();if(v==='brain')drawBGrid();else bgStop();if(v==='meditation')drawMed();if(v==='month')drawMonth();if(v==='town')drawTown();if(v!=='garden'){mode='view';selId=null;bSel=null}}
 addEventListener('hashchange',()=>{show();scrollTo(0,0)});
 function renderAll(){renderTop();drawTbar();drawSetup();drawFace();show()}
 
@@ -2681,6 +2890,7 @@ if(S.run){const r=S.run;
 drawAmb();drawSongs();drawMApp();mmNew();renderAll();drawGuard();drawIos();hashCmd();
 bootAuth();
 if(S.run&&S.run.strict&&!S.run.guard){if(S.run.hid)backFrom();else if(S.run.ask)askAway(S.run,S.run.ask*1000);else keepAwake(true)}
+medInit();
 setInterval(()=>{const r=S.run;if(r){if(r.hid&&!document.hidden)backFrom();if(r.ask){if(!document.hidden&&!$('modal').classList.contains('on'))askAway(r,r.ask*1000)}else if(!r.hid&&S.run===r){if(Date.now()>=r.end)finish(true);else drawFace()}}remCheck();alarmCheck()},1000);
 setInterval(drawTbar,30000);remCheck();
 }
