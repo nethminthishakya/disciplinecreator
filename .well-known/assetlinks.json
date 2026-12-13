@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "site.disciplinecreator.app",
+      "sha256_cert_fingerprints": [
+        "3A:EB:68:61:A9:0A:0A:C3:D9:8D:AD:78:CC:2E:F8:91:25:07:4B:9F:BA:E0:96:76:30:C1:B0:EC:77:31:4C:28"
+      ]
+    }
+  }
+]
