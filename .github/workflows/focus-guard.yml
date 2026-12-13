@@ -1,14 +1,15 @@
-name: Build Focus Guard (Android)
+name: Build Discipline Creator for Android
 
 on:
-  push:
-    paths:
-      - 'android-guard/**'
-      - '.github/workflows/focus-guard.yml'
   workflow_dispatch:
 
 permissions:
   contents: write
+
+# Several quick changes in a row build only once: a new push stops the build that is still running.
+concurrency:
+  group: android-app
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -23,35 +24,59 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.7'
+          gradle-version: '8.11.1'
 
-      - name: Signing key (optional)
+      - name: Signing key (needed for the Play Store and for updates without uninstalling)
         env:
           KS_B64: ${{ secrets.FOCUS_GUARD_KEYSTORE }}
         run: |
           if [ -n "$KS_B64" ]; then
-            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/guard.jks"
-            echo "KS_FILE=$RUNNER_TEMP/guard.jks" >> "$GITHUB_ENV"
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+            echo "KS_FILE=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
+            echo "Signing with the upload key from the repository secrets."
+          else
+            echo "::warning::No signing key in the repository secrets, so this build uses a throwaway debug key. The Play Store will not accept it."
           fi
 
-      - name: Build the APK
+      - name: Build the app (APK to install, and AAB for the Play Store)
         working-directory: android-guard
         env:
           KS_PASS: ${{ secrets.FOCUS_GUARD_KEYSTORE_PASSWORD }}
           KS_ALIAS: ${{ secrets.FOCUS_GUARD_KEY_ALIAS }}
-        run: gradle assembleRelease --no-daemon --stacktrace
+        run: gradle assembleRelease bundleRelease --no-daemon --stacktrace
 
-      - name: Name the file
-        run: cp android-guard/app/build/outputs/apk/release/app-release.apk FocusGuard.apk
+      - name: Name the files
+        run: |
+          cp android-guard/app/build/outputs/apk/release/app-release.apk DisciplineCreator.apk
+          cp android-guard/app/build/outputs/bundle/release/app-release.aab DisciplineCreator.aab
+          # Old download links ask for FocusGuard.apk: they now get the new app.
+          cp DisciplineCreator.apk FocusGuard.apk
 
-      - name: Publish a release with the APK
+      - name: Signing certificate (for assetlinks.json)
+        run: |
+          SIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$SIGNER" verify --print-certs DisciplineCreator.apk | tee cert.txt
+          {
+            echo "### Signing certificate"
+            echo '```'
+            cat cert.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish a release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: focus-guard-${{ github.run_number }}
-          name: Focus Guard 1.0.${{ github.run_number }}
+          tag_name: app-${{ github.run_number }}
+          name: Discipline Creator for Android 2.0.${{ github.run_number }}
           target_commitish: ${{ github.sha }}
           make_latest: true
-          files: FocusGuard.apk
+          files: |
+            DisciplineCreator.apk
+            DisciplineCreator.aab
+            FocusGuard.apk
           body: |
-            Focus Guard for Discipline Creator (Android). While a tree grows, it blocks other apps on your phone. Phone calls and messages still work.
-            Install: download FocusGuard.apk on your Android phone, open it, and allow your browser to install apps if asked. Then open Focus Guard and allow each step.
+            Discipline Creator for Android: your trees, garden and brain games in one app. While a tree grows, it can block other apps on your phone. Phone calls and messages still work.
+
+            Install: download DisciplineCreator.apk on your Android phone, open it, and allow your browser to install apps if asked. Open the app, sign in, then tap Set up blocking on the Focus page.
+
+            DisciplineCreator.aab is the file for the Play Store.
