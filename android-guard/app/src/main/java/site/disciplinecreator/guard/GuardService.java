@@ -43,7 +43,7 @@ public class GuardService extends Service {
     private View overlay;
     private TextView overlayTime;
     private Set<String> allowed;
-    private String front;
+    private String frontPkg, frontScreen, pageApp;
     private long lastQuery;
 
     @Override
@@ -72,6 +72,7 @@ public class GuardService extends Service {
             return START_NOT_STICKY;
         }
         allowed = Guard.allowed(this);
+        pageApp = Guard.pageApp(this);
         lastQuery = System.currentTimeMillis() - 60L * 60L * 1000L;
         handler.removeCallbacks(tick);
         handler.post(tick);
@@ -94,26 +95,31 @@ public class GuardService extends Service {
                 grown();
                 return;
             }
-            String p = frontApp(now);
-            if (p != null) front = p;
-            if (front != null && !Guard.isAllowed(allowed, front)) showOverlay();
+            String[] f = frontApp(now);
+            if (f != null) {
+                frontPkg = f[0];
+                frontScreen = f[1];
+            }
+            if (frontPkg != null && !Guard.isAllowed(allowed, frontPkg, frontScreen, pageApp)) showOverlay();
             else hideOverlay();
             if (overlayTime != null) overlayTime.setText(Guard.left(end - now));
             handler.postDelayed(this, 400L);
         }
     };
 
-    /** The app that most recently came to the front, or null if nothing changed. */
+    /** The app (and its screen) that most recently came to the front, or null if nothing changed. */
     @SuppressWarnings("deprecation")
-    private String frontApp(long now) {
+    private String[] frontApp(long now) {
         if (usage == null) return null;
-        String last = null;
+        String[] last = null;
         try {
             UsageEvents events = usage.queryEvents(lastQuery, now);
             UsageEvents.Event e = new UsageEvents.Event();
             while (events.hasNextEvent()) {
                 events.getNextEvent(e);
-                if (e.getEventType() == UsageEvents.Event.MOVE_TO_FOREGROUND) last = e.getPackageName();
+                if (e.getEventType() == UsageEvents.Event.MOVE_TO_FOREGROUND) {
+                    last = new String[]{e.getPackageName(), e.getClassName()};
+                }
             }
         } catch (Exception ignored) {
         }
@@ -149,7 +155,7 @@ public class GuardService extends Service {
         box.addView(text("Other apps are blocked until " + Guard.clock(this, Guard.end(this))
                 + ". Phone calls and messages still work.", 16, Color.parseColor("#DDEEE4")));
         Button back = new Button(this);
-        back.setText("Back to my tree");
+        back.setText("Back to Discipline Creator");
         back.setAllCaps(false);
         back.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
         back.setTextColor(Color.parseColor("#14213D"));
@@ -161,10 +167,8 @@ public class GuardService extends Service {
         back.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent i = new Intent(GuardService.this, FocusActivity.class);
-                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
                 try {
-                    startActivity(i);
+                    startActivity(Guard.app(GuardService.this, null));
                 } catch (Exception ignored) {
                 }
             }
@@ -212,8 +216,7 @@ public class GuardService extends Service {
     private void goForeground(long end) {
         NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
         channels(nm);
-        Intent open = new Intent(this, FocusActivity.class);
-        open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        Intent open = Guard.app(this, null);
         PendingIntent pi = PendingIntent.getActivity(this, 1, open,
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         Notification.Builder b = new Notification.Builder(this, CHANNEL)
@@ -221,7 +224,7 @@ public class GuardService extends Service {
                 .setContentTitle("Your tree is growing")
                 .setContentText(end > System.currentTimeMillis()
                         ? "Other apps are blocked until " + Guard.clock(this, end)
-                        : "Focus Guard")
+                        : "Discipline Creator")
                 .setOngoing(true)
                 .setContentIntent(pi);
         if (end > System.currentTimeMillis()) {
@@ -241,8 +244,7 @@ public class GuardService extends Service {
         NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
         try {
             channels(nm);
-            Intent open = new Intent(this, FocusActivity.class);
-            open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            Intent open = Guard.app(this, "focus");
             PendingIntent pi = PendingIntent.getActivity(this, 2, open,
                     PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
             Notification n = new Notification.Builder(this, CHANNEL_DONE)

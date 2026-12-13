@@ -29,7 +29,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-/** Setup screen: asks for the access the guard needs, one step at a time. */
+/** Set up blocking: asks for the access it needs, one step at a time. */
 public class MainActivity extends Activity {
     private LinearLayout list;
 
@@ -73,14 +73,16 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         ScrollView scroll = new ScrollView(this);
-        scroll.setBackgroundColor(Color.parseColor("#F4F1EA"));
+        scroll.setBackgroundColor(Color.parseColor("#F4F1E8"));
+        // Keep the text clear of the status bar and the gesture bar (Android 15 and newer draw edge to edge).
+        scroll.setFitsSystemWindows(true);
         list = new LinearLayout(this);
         list.setOrientation(LinearLayout.VERTICAL);
         list.setPadding(dp(20), dp(24), dp(20), dp(32));
         scroll.addView(list);
         setContentView(scroll);
         if (getIntent() != null && getIntent().getBooleanExtra("needsAccess", false)) {
-            Toast.makeText(this, "Give Focus Guard the access below, then plant your tree again.", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "Allow the steps below. Then other apps are blocked while your tree grows.", Toast.LENGTH_LONG).show();
         }
     }
 
@@ -93,7 +95,28 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        startWaitingTree();
         draw();
+    }
+
+    /** A tree was planted before blocking was set up: start blocking for it once everything is allowed. */
+    private void startWaitingTree() {
+        long end = Guard.prefs(this).getLong("pendingEnd", 0L);
+        if (end <= 0L) return;
+        long now = System.currentTimeMillis();
+        if (end <= now + 20_000L) {
+            Guard.prefs(this).edit().remove("pendingEnd").apply();
+        } else if (Guard.ready(this)) {
+            String tree = Guard.prefs(this).getString("pendingTree", "tree");
+            Guard.prefs(this).edit().remove("pendingEnd").apply();
+            Guard.start(this, end, tree);
+            Toast.makeText(this, "Done. Other apps are blocked until your tree has grown.", Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void backToApp() {
+        go(Guard.app(this, null));
+        finish();
     }
 
     private void step(String name, String why, boolean done, boolean optional, View.OnClickListener ask) {
@@ -132,13 +155,13 @@ public class MainActivity extends Activity {
 
     private void draw() {
         list.removeAllViews();
-        list.addView(text("Focus Guard", 28, Color.parseColor("#1F4D3A"), true));
-        list.addView(text("For Discipline Creator. While your tree grows, other apps on this phone are blocked."
+        list.addView(text("Block other apps", 28, Color.parseColor("#1F4D3A"), true));
+        list.addView(text("While your tree grows in Discipline Creator, other apps on this phone are blocked."
                 + " Phone calls and messages still work.", 16, Color.parseColor("#3B4A40"), false));
 
         boolean usage = Guard.hasUsage(this), over = Guard.hasOverlay(this);
         step("1. Usage access",
-                "Lets Focus Guard see which app is open. Find Focus Guard in the list and switch it on.",
+                "Lets Discipline Creator see which app is open. Find Discipline Creator in the list and switch it on.",
                 usage, false, new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
@@ -146,7 +169,7 @@ public class MainActivity extends Activity {
                     }
                 });
         step("2. Display over other apps",
-                "Lets Focus Guard cover other apps while your tree grows.",
+                "Lets Discipline Creator cover other apps while your tree grows.",
                 over, false, new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
@@ -163,7 +186,7 @@ public class MainActivity extends Activity {
                         }
                     });
         }
-        step("Keep running", "Stops your phone from closing Focus Guard to save battery while a tree grows.",
+        step("Keep running", "Stops your phone from closing the blocking to save battery while a tree grows.",
                 Guard.hasBattery(this), true, new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
@@ -214,23 +237,23 @@ public class MainActivity extends Activity {
         if (Guard.active(this)) {
             list.addView(text("A tree is growing until " + Guard.clock(this, Guard.end(this)) + ".", 16,
                     Color.parseColor("#2F7D42"), true), gap(20));
-            Button show = button("Show my tree", true);
+            Button show = button("Back to Discipline Creator", true);
             show.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    startActivity(new Intent(MainActivity.this, FocusActivity.class));
+                    backToApp();
                 }
             });
             list.addView(show, gap(8));
         } else if (Guard.ready(this)) {
             list.addView(text("✔ All set!", 20, Color.parseColor("#2F7D42"), true), gap(20));
-            list.addView(text("Go back to Discipline Creator, tick “Use Focus Guard when I plant” on the Focus page,"
-                    + " and plant a tree. You can also try the block for one minute now.", 14, Color.parseColor("#5F6D63"), false));
-            Button open = button("Open Discipline Creator", true);
+            list.addView(text("Go back, tick “Block other apps when I plant” on the Focus page, and plant a tree."
+                    + " You can also try blocking for one minute now.", 14, Color.parseColor("#5F6D63"), false));
+            Button open = button("Back to Discipline Creator", true);
             open.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    go(Guard.site("focus"));
+                    backToApp();
                 }
             });
             list.addView(open, gap(8));
@@ -239,13 +262,14 @@ public class MainActivity extends Activity {
                 @Override
                 public void onClick(View v) {
                     Guard.start(MainActivity.this, System.currentTimeMillis() + 60_000L, "test tree");
-                    startActivity(new Intent(MainActivity.this, FocusActivity.class));
+                    Toast.makeText(MainActivity.this, "Blocking is on for 1 minute. Try opening another app.", Toast.LENGTH_LONG).show();
+                    draw();
                 }
             });
             list.addView(test, gap(8));
         }
-        list.addView(text("Focus Guard has no internet access. It does not read your messages and does not send anything anywhere."
-                + " Powered by NTK.", 12, Color.parseColor("#8A938C"), false), gap(24));
+        list.addView(text("Blocking runs only on this phone. Discipline Creator does not read your messages"
+                + " and does not send the apps you open anywhere. Powered by NTK.", 12, Color.parseColor("#8A938C"), false), gap(24));
     }
 
     @Override

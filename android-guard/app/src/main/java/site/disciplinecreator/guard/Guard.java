@@ -15,6 +15,9 @@ import android.provider.Telephony;
 import android.telecom.TelecomManager;
 import android.text.format.DateFormat;
 
+import com.google.androidbrowserhelper.trusted.LauncherActivity;
+import com.google.androidbrowserhelper.trusted.TwaProviderPicker;
+
 import java.util.Date;
 import java.util.HashSet;
 import java.util.Locale;
@@ -123,6 +126,44 @@ final class Guard {
         if (pkg == null || allowed.contains(pkg)) return true;
         return pkg.contains("incallui") || pkg.contains("dialer") || pkg.endsWith(".telecom")
                 || pkg.contains("contacts") || pkg.contains("permissioncontroller");
+    }
+
+    /**
+     * Like {@link #isAllowed(Set, String)}, and also keeps this app's own pages open.
+     * The browser engine (Chrome on most phones) shows them in a "custom tab" screen,
+     * so that screen stays open while the normal browser stays blocked.
+     */
+    static boolean isAllowed(Set<String> allowed, String pkg, String screen, String pageApp) {
+        if (pkg != null && pkg.equals(pageApp)) {
+            if (screen == null) return true;
+            if (screen.toLowerCase(Locale.US).contains("customtab")) return true;
+        }
+        return isAllowed(allowed, pkg);
+    }
+
+    /** The browser that shows this app's pages, or null if there is none. */
+    static String pageApp(Context c) {
+        try {
+            TwaProviderPicker.Action a = TwaProviderPicker.pickProvider(c.getPackageManager());
+            return a.provider;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /** Opens this app: the website. With a hash (like "focus"), that page opens. */
+    static Intent app(Context c, String hash) {
+        Intent i = null;
+        if (hash == null) i = c.getPackageManager().getLaunchIntentForPackage(c.getPackageName());
+        if (i == null) {
+            i = new Intent(c, LauncherActivity.class);
+            if (hash != null) {
+                i.setAction(Intent.ACTION_VIEW);
+                i.setData(Uri.parse(SITE + "?app=android#" + hash));
+            }
+        }
+        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        return i;
     }
 
     static String smsPackage(Context c) {
