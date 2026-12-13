@@ -147,6 +147,9 @@ audio{width:100%;margin-top:8px;height:40px}
 @media(max-width:860px){.medgrid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.medring{transition:none!important;animation:none!important}}
 /* brain */
+html{touch-action:manipulation}
+.bgrid,.bpanel{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.bpanel input{-webkit-user-select:text;user-select:text}
+.bgrid button,.bpanel button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}.bpanel .bgame button:not(.btn):active{filter:brightness(.9)}
 .bgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:8px 0 16px}
 .bt{position:relative;display:flex;align-items:center;gap:10px;text-align:left;font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 12px;cursor:pointer;min-height:64px}
 .bt i{font-style:normal;font-size:26px;line-height:1;flex:none}.bt span{padding-right:12px}.bt b{display:block;font-size:15px;line-height:1.2}.bt small{display:block;color:var(--mute);font-size:12px;line-height:1.3;margin-top:2px}
@@ -273,7 +276,8 @@ button.u{cursor:pointer}button.u:hover{border-color:var(--leaf2)}
 .alt{font:800 26px "Baloo 2",sans-serif}.it.off{opacity:.55}
 .camv{display:block;width:100%;max-height:42vh;border-radius:16px;background:#000;margin:10px 0;object-fit:cover}.rthumb{display:block;width:120px;height:120px;object-fit:cover;border-radius:18px;border:4px solid #fff;margin:8px auto 12px;box-shadow:0 6px 18px #0003}#rCam{margin-bottom:8px}
 .othumbs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}.othumbs img{width:84px;height:84px;object-fit:cover;border-radius:14px;border:2px solid var(--line)}.alok{color:#2f7d42;font-weight:800}.albad{color:#b5304a;font-weight:800}#alCode details{margin-top:14px}#alCode summary{cursor:pointer;font-weight:700}#alObjName{width:100%;margin:6px 0 10px}
-.guardc{margin-top:18px}.awayn{display:none}.guardc.away .awayn{display:block}.guardc.away .tog,.guardc.away>.row{display:none}
+.guardc{margin-top:18px}
+.guardc:not(.inapp) .ga,.guardc.inapp .gb{display:none!important}.awayn{display:none}.guardc.away .awayn{display:block}.guardc.away .tog,.guardc.away>.row{display:none}
 .appsc .appr{padding:14px 0 2px;border-top:1px solid var(--line);margin-top:12px}.appt b{display:block;font-size:17px}.appt small{display:block;color:var(--mute);margin:2px 0 10px;font-size:14px}.appsc .row{gap:8px;flex-wrap:wrap}
 .guardc ol{padding-left:20px;margin:6px 0}.guardc li{margin:4px 0}.guardc details{margin-top:12px}.guardc summary{cursor:pointer;font-weight:700}
 .rmf{display:flex;flex-direction:column;gap:10px;margin-top:6px}.rmf .row{gap:8px;flex-wrap:wrap;align-items:center}.rmf input[type=text]{width:100%}.rmf .aerr:empty{display:none}.rmf .row .l{margin:0}
@@ -387,11 +391,12 @@ button.u{cursor:pointer}button.u:hover{border-color:var(--leaf2)}
  </div>
  <div class="card guardc" id="guardC" hidden>
   <h3>Block other apps on this phone</h3>
-  <p class="note">Install the free <b>Focus Guard</b> app once and give it the access it asks for. Then, while your tree grows, your phone shows only your tree. Phone calls and messages still work.</p>
-  <p class="note awayn"><b>Open this page on your Android phone</b> to download Focus Guard and turn it on.</p>
-  <label class="tog"><input type="checkbox" id="useGuard"> Use Focus Guard when I plant</label>
-  <div class="row" style="margin-top:10px"><a class="btn go sm" id="guardDl" href="#" rel="noopener">Download Focus Guard</a><button type="button" class="btn quit sm" id="guardOpen">Open Focus Guard</button></div>
-  <details class="note"><summary>How to install</summary><ol><li>Tap <b>Download Focus Guard</b> and open the file.</li><li>If your phone asks, let your browser install apps.</li><li>Open Focus Guard and tap <b>Allow</b> on each step. If Android says “Restricted setting”, open <b>App info</b>, tap <b>⋮</b> at the top right, choose <b>Allow restricted settings</b>, then try again.</li><li>Come back here, tick <b>Use Focus Guard when I plant</b>, and plant a tree.</li></ol><p>Focus Guard is not on the Play Store yet, so your phone may warn you before installing. It has no internet access, does not read your messages and does not send anything anywhere.</p></details>
+  <p class="note gb">Get the free <b>Discipline Creator</b> app for Android. While your tree grows, it blocks other apps on your phone. Phone calls and messages still work. Sign in with the same account and your trees and garden are all there.</p>
+  <p class="note ga">While your tree grows, other apps on this phone are blocked. Phone calls and messages still work. The first time, tap <b>Set up blocking</b> and allow each step.</p>
+  <p class="note awayn"><b>Open this page on your Android phone</b> to get the app.</p>
+  <label class="tog ga"><input type="checkbox" id="useGuard"> Block other apps when I plant</label>
+  <div class="row" style="margin-top:10px"><a class="btn go sm gb" id="guardDl" href="#" rel="noopener">Download the app</a><button type="button" class="btn quit sm ga" id="guardOpen">Set up blocking</button></div>
+  <details class="note gb"><summary>How to install</summary><ol><li>Tap <b>Download the app</b> and open the file.</li><li>If your phone asks, let your browser install apps.</li><li>Open <b>Discipline Creator</b> and sign in with the same account.</li><li>On the Focus page, tap <b>Set up blocking</b> and allow each step. If Android says “Restricted setting”, open <b>App info</b>, tap <b>⋮</b> at the top right, choose <b>Allow restricted settings</b>, then try again.</li><li>Tick <b>Block other apps when I plant</b> and plant a tree.</li></ol><p>Until the app is on the Play Store, your phone may warn you before installing it. If you have the old Focus Guard app, you can uninstall it: the new app does the same job.</p></details>
  </div>
  <div class="card guardc" id="iosC" hidden>
   <h3>Block apps on your iPhone</h3>
@@ -428,7 +433,7 @@ button.u{cursor:pointer}button.u:hover{border-color:var(--leaf2)}
    <span class="btn quit sm file" style="margin-top:10px">Add songs<input type="file" id="files" accept="audio/*" multiple aria-label="Add songs"></span>
    <ul class="songs" id="songs"></ul><audio id="player" controls hidden></audio></div>
  </div>
- <p class="note">Deep focus tip: start your music before you plant. Leaving the app for more than 10 seconds withers the tree, or turn deep focus off. With Focus Guard the music keeps playing; to open your music app while a tree grows, allow it in Focus Guard.</p>
+ <p class="note">Deep focus tip: start your music before you plant. Leaving the app for more than 10 seconds withers the tree, or turn deep focus off. With blocking on in the Android app, the music keeps playing; to open your music app while a tree grows, add it under Set up blocking → Choose other apps to allow.</p>
 </section>
 
 <section class="band view" id="v-meditation" hidden>
@@ -561,8 +566,8 @@ button.u{cursor:pointer}button.u:hover{border-color:var(--leaf2)}
  <h3 class="sh">Block other apps</h3>
  <div class="card appsc">
   <p class="note" style="margin:0">These keep you out of other apps while a tree grows. You can send the links to friends too.</p>
-  <div class="appr"><div class="appt"><b>Android phone</b><small>The free Focus Guard app blocks other apps until your tree has grown.</small></div>
-   <div class="row"><a class="btn go sm" id="sgDl" href="#" target="_blank" rel="noopener">Download</a><button type="button" class="btn quit sm" id="sgHow">How to install</button><button type="button" class="btn quit sm" id="sgShare">Share link</button></div></div>
+  <div class="appr"><div class="appt"><b>Android phone</b><small id="sgTxt">The free Discipline Creator app for Android blocks other apps until your tree has grown.</small></div>
+   <div class="row"><a class="btn go sm" id="sgDl" href="#" target="_blank" rel="noopener">Download the app</a><button type="button" class="btn quit sm" id="sgHow">How to install</button><button type="button" class="btn quit sm" id="sgShare">Share link</button></div></div>
   <div class="appr"><div class="appt"><b>iPhone</b><small>Apple's free Shortcuts app closes the apps you pick until your tree has grown.</small></div>
    <div class="row"><a class="btn go sm" id="siAddF" href="#" target="_blank" rel="noopener" hidden>Add DC Focus</a><a class="btn go sm" id="siAddC" href="#" target="_blank" rel="noopener" hidden>Add DC Check</a><button type="button" class="btn go sm" id="siHow">How to set up</button><button type="button" class="btn quit sm" id="siShare">Share link</button></div></div>
  </div>
@@ -1073,7 +1078,7 @@ function drawFace(){
  else{$('time').textContent=fmt(sel.mins*60000);$('tree').innerHTML=tree(sel.sp,1);$('ring').style.strokeDashoffset=C;$('status').textContent='Pick a tree and plant it. Stay in the app until it grows.'}
  $('setup').hidden=!!r;$('plant').hidden=!!r;$('quit').hidden=!r;
  const gOn=r?!!r.guard:!!(S.useGuard&&guardable()),iOn=!gOn&&(r?!!r.ios:!!(S.useIos&&iosable()));
- $('hint').innerHTML=gOn?'<b>Focus Guard:</b> while your tree grows, other apps on this phone are blocked. Phone calls and messages still work.':iOn?'<b>iPhone shortcut:</b> while your tree grows, the apps you picked in Shortcuts close and take you to the Home Screen. Phone calls and messages still work.'+((r?r.strict:S.strict)?'<br><small>Deep focus is on too: if you leave this page for more than 10 seconds, your tree withers. A call or a locked screen is fine.</small>':''):(r?r.strict:S.strict)?'<b>Deep focus:</b> if you leave the app for more than 10 seconds, your tree withers. Phone calls and message alerts are fine. Your screen stays on while the tree grows.<br><small>'+(guardable()?'Want other apps blocked too? Use Focus Guard below.':iosable()?'Want apps like Instagram and TikTok to close while your tree grows? Use the iPhone shortcut below.':'A website cannot lock your other apps. To pause them as well, use your phone\'s own tools: Focus mode in Digital Wellbeing on Android, or Screen Time on iPhone.')+'</small>':'<b>Relaxed:</b> you can switch apps; only giving up kills the tree.';
+ $('hint').innerHTML=gOn?'<b>Blocking other apps:</b> while your tree grows, other apps on this phone are blocked. Phone calls and messages still work.':iOn?'<b>iPhone shortcut:</b> while your tree grows, the apps you picked in Shortcuts close and take you to the Home Screen. Phone calls and messages still work.'+((r?r.strict:S.strict)?'<br><small>Deep focus is on too: if you leave this page for more than 10 seconds, your tree withers. A call or a locked screen is fine.</small>':''):(r?r.strict:S.strict)?'<b>Deep focus:</b> if you leave the app for more than 10 seconds, your tree withers. Phone calls and message alerts are fine. Your screen stays on while the tree grows.<br><small>'+(guardable()?'Want other apps blocked too? Tick Block other apps below.':onAndroid()?'Want other apps blocked too? Get the Android app below.':iosable()?'Want apps like Instagram and TikTok to close while your tree grows? Use the iPhone shortcut below.':'A website cannot lock your other apps. To pause them as well, use your phone\'s own tools: Focus mode in Digital Wellbeing on Android, or Screen Time on iPhone.')+'</small>':'<b>Relaxed:</b> you can switch apps; only giving up kills the tree.';
 }
 /* ---------- iPhone: two Shortcuts (DC Focus, DC Check) close chosen apps while a tree grows ---------- */
 /* Paste iCloud links here once the shortcuts are shared from an iPhone; empty links show the build steps instead. */
@@ -1091,22 +1096,29 @@ function drawIos(){const c=$('iosC');if(!c)return;c.hidden=!iosable();$('useIos'
 $('useIos').onchange=e=>{S.useIos=e.target.checked;save();drawFace()};
 $('iosTest').onclick=()=>{if(S.run){modal(null,'Your tree is growing','Test the shortcut when no tree is growing.',[['OK','go']]);return}
  modal(null,'Test the iPhone shortcut','Tap Start. When Safari asks to open Shortcuts, tap Open, then come back here. Within 1 minute, open one of the apps you picked: it should close and say your tree is still growing. After 1 minute it opens normally again.',[['Cancel','quit'],['Start','go',()=>iosRun(Date.now()+60000)]])};
-/* ---------- Focus Guard: the Android helper app that blocks other apps ---------- */
-const GUARD_PKG='site.disciplinecreator.guard',GUARD_APK='https://github.com/nethminthishakya/disciplinecreator/releases/latest/download/FocusGuard.apk';
-function guardable(){try{return /Android/i.test(navigator.userAgent)&&window.top===window}catch(e){return false}}
+/* ---------- Android app: the site inside the app, which also blocks other apps while a tree grows ---------- */
+const GUARD_PKG='site.disciplinecreator.app',GUARD_APK='https://github.com/nethminthishakya/disciplinecreator/releases/latest/download/DisciplineCreator.apk';
+/* the app opens https://disciplinecreator.site/?app=android; remember it for this window only */
+const IN_APP=(()=>{try{const q=new URLSearchParams(location.search);
+ if(q.get('app')==='android'||/^android-app:\/\/site\.disciplinecreator\.app/.test(document.referrer))sessionStorage.setItem('dc-app','android');
+ if(q.has('app')){q.delete('app');const t=q.toString();history.replaceState(history.state,'',location.pathname+(t?'?'+t:'')+location.hash)}
+ return sessionStorage.getItem('dc-app')==='android'}catch(e){return false}})();
+const onAndroid=()=>{try{return /Android/i.test(navigator.userAgent)&&window.top===window}catch(e){return false}};
+function guardable(){return IN_APP}
 function guardURL(what,q,fb){const base=location.origin+location.pathname;return `intent://${what}${q?'?'+q:''}#Intent;scheme=dcguard;package=${GUARD_PKG};S.browser_fallback_url=${encodeURIComponent(base+'#'+(fb||'focus-noguard'))};end`}
-function drawGuard(){const c=$('guardC');if(!c)return;c.hidden=!guardable();$('useGuard').checked=!!S.useGuard;$('guardDl').href=GUARD_APK}
+function drawGuard(){const c=$('guardC');if(!c)return;c.hidden=!(IN_APP||onAndroid());c.classList.toggle('inapp',IN_APP);$('useGuard').checked=!!S.useGuard;$('guardDl').href=GUARD_APK}
 $('useGuard').onchange=e=>{S.useGuard=e.target.checked;save();drawFace()};
 $('guardOpen').onclick=()=>{location.href=guardURL('setup')};
 function hashCmd(){const h=location.hash;
  if(h==='#android'||h==='#iphone'){history.replaceState(null,'','#focus');show();showHelp(h.slice(1));return}
- if(h==='#focus-giveup'){history.replaceState(null,'','#focus');if(S.run)finish(false,'You gave up in Focus Guard, so your tree withered.');show();return}
+ if(h==='#focus-giveup'){history.replaceState(null,'','#focus');if(S.run)finish(false,'You gave up, so your tree withered.');show();return}
  if(h==='#focus-noguard'){history.replaceState(null,'','#focus');if(S.run&&S.run.guard){S.run.guard=false;save()}show();drawFace();
-  modal('','Focus Guard is not installed',`${S.run?'Your tree is still growing here in deep focus mode. ':''}To block other apps, download Focus Guard, open it and allow each step, then plant again.`,[['Download Focus Guard','go',()=>{location.href=GUARD_APK}],['OK','quit']])}}
+  if(IN_APP)modal('','Blocking is not set up yet',`${S.run?'Your tree is still growing here in deep focus mode. ':''}To block other apps, tap Set up blocking and allow each step. Then other apps are blocked the next time you plant.`,[['Set up blocking','go',()=>{location.href=guardURL('setup')}],['OK','quit']]);
+  else modal('','Get the Android app',`${S.run?'Your tree is still growing here in deep focus mode. ':''}To block other apps, get the Discipline Creator app for Android, sign in, and tap Set up blocking on the Focus page.`,[['Download the app','go',()=>{location.href=GUARD_APK}],['OK','quit']])}}
 addEventListener('hashchange',hashCmd);
 /* ---------- Settings: links for the phone helpers ---------- */
 const SITE_URL='https://disciplinecreator.site/';
-function showHelp(k){const c=$(k==='android'?'guardC':'iosC');if(!c)return;c.hidden=false;c.classList.toggle('away',!(k==='android'?guardable():iosable()));
+function showHelp(k){const c=$(k==='android'?'guardC':'iosC');if(!c)return;c.hidden=false;c.classList.toggle('away',!(k==='android'?(IN_APP||onAndroid()):iosable()));
  const d=c.querySelector('details');if(d)d.open=true;setTimeout(()=>c.scrollIntoView({block:'start',behavior:'smooth'}),80)}
 async function shareLink(url,title,text,btn){
  try{if(navigator.share){await navigator.share({title,text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
@@ -1114,9 +1126,10 @@ async function shareLink(url,title,text,btn){
  if(!ok){try{const t=document.createElement('textarea');t.value=url;t.setAttribute('readonly','');t.style.cssText='position:fixed;opacity:0;top:0;left:0';document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(e){}}
  if(ok&&btn){const o=btn.textContent;btn.textContent='Link copied ✓';setTimeout(()=>{btn.textContent=o},2000)}else if(!ok)modal(null,'Copy this link',url,[['OK','go']])}
 $('sgDl').href=GUARD_APK;
-$('sgHow').onclick=()=>{location.hash='android'};
+if(IN_APP){$('sgTxt').textContent='You are using the app. Set up blocking once, then tick Block other apps on the Focus page.';$('sgDl').hidden=true;$('sgHow').textContent='Set up blocking';$('sgHow').className='btn go sm';$('sgHow').onclick=()=>{location.href=guardURL('setup')}}
+else $('sgHow').onclick=()=>{location.hash='android'};
 $('siHow').onclick=()=>{location.hash='iphone'};
-$('sgShare').onclick=e=>shareLink(GUARD_APK,'Focus Guard','Focus Guard blocks other apps while your tree grows in Discipline Creator. If Android says "Restricted setting", open App info, tap ⋮ and choose Allow restricted settings.',e.currentTarget);
+$('sgShare').onclick=e=>shareLink(GUARD_APK,'Discipline Creator for Android','Grow trees while you focus. The Discipline Creator app for Android blocks other apps until your tree has grown. If Android says "Restricted setting", open App info, tap ⋮ and choose Allow restricted settings.',e.currentTarget);
 $('siShare').onclick=e=>shareLink(SITE_URL+'#iphone','Discipline Creator on iPhone','Close distracting apps while your tree grows. Open this link on your iPhone and follow the steps:',e.currentTarget);
 let wLock=null;
 async function keepAwake(on){try{if(on){if(navigator.wakeLock&&!wLock&&document.visibilityState==='visible'){wLock=await navigator.wakeLock.request('screen');wLock.addEventListener('release',()=>{wLock=null})}}else if(wLock){const w=wLock;wLock=null;await w.release()}}catch(e){wLock=null}}
@@ -1344,6 +1357,8 @@ $('medTypes').onclick=e=>{const b=e.target.closest('[data-mt]');if(!b)return;med
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(medLive()){keepAwake(true);medTick()}else if(!S.medRun&&location.hash==='#meditation')drawMed()});
 
 /* ---------- brain games ---------- */
+/* lets iPhones show the pressed look on game buttons */
+document.addEventListener('touchstart',()=>{},{passive:true});
 const best=(k,v,lower)=>{const o=S.best[k];if(o==null||(lower?v<o:v>o)){S.best[k]=v;save();return true}return false};
 const BGAMES=[['mm','Tree pairs','🌳','Memory'],['sm','Bird song','🐦','Memory'],['nr','Number recall','🔢','Memory'],['lg','Leaf grid','🍃','Memory'],['nb','Look back','🔁','Memory'],['cc','Colour clash','🎨','Focus'],['sh','Number hunt','🎯','Focus'],['oo','Odd one out','👀','Focus'],['qm','Quick math','➕','Speed'],['su','Mini sudoku','🧩','Logic']];
 const fmtS=s=>s>=60?Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0'):s+'s';
