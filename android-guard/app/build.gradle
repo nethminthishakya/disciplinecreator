@@ -6,15 +6,16 @@ def runNo = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as Integer
 def ksFile = System.getenv('KS_FILE')
 
 android {
+    // The Java code keeps its old package name; the app itself is site.disciplinecreator.app.
     namespace 'site.disciplinecreator.guard'
-    compileSdk 34
+    compileSdk 36
 
     defaultConfig {
-        applicationId 'site.disciplinecreator.guard'
+        applicationId 'site.disciplinecreator.app'
         minSdk 26
-        targetSdk 34
+        targetSdk 36
         versionCode runNo
-        versionName "1.0.${runNo}"
+        versionName "2.0.${runNo}"
     }
 
     signingConfigs {
@@ -44,4 +45,9 @@ android {
         checkReleaseBuilds false
         abortOnError false
     }
+}
+
+dependencies {
+    // Shows the website as a full-screen app (Trusted Web Activity) in the phone's browser.
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
 }
