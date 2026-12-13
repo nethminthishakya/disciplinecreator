@@ -1,6 +1,10 @@
 name: Build Discipline Creator for Android
 
 on:
+  push:
+    paths:
+      - 'android-guard/**'
+      - '.github/workflows/focus-guard.yml'
   workflow_dispatch:
 
 permissions:
