@@ -15,5 +15,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "FocusGuard"
+rootProject.name = "DisciplineCreator"
 include ':app'
