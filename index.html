@@ -342,7 +342,7 @@ button.u{cursor:pointer}button.u:hover{border-color:var(--leaf2)}
 <main>
 <section class="band view" id="v-garden">
  <div class="gtools"><div class="chips"><button class="chip" id="mExpand">Expand land</button><button class="chip" id="mBuild">Build village</button><button class="chip" id="mEdit">Edit</button><button class="chip" id="mStore">🪣 Storage<span class="stn" id="stN"></span></button></div></div>
- <div class="iwrap"><div class="island" id="island"></div><button class="gstore" id="gStore" hidden aria-label="Open your storage bucket" title="Storage">🪣<b id="gStoreN"></b></button><div class="gturn"><button id="rotL" aria-label="Turn the garden left" title="Turn left">⟲</button><button id="rotR" aria-label="Turn the garden right" title="Turn right">⟳</button></div></div>
+ <div class="iwrap"><div class="island" id="island"></div><div class="gturn"><button id="rotL" aria-label="Turn the garden left" title="Turn left">⟲</button><button id="rotR" aria-label="Turn the garden right" title="Turn right">⟳</button></div></div>
  <div class="card editp" id="editP" hidden></div>
  <div class="missions" id="missions"></div>
  <div class="stats" id="stats"></div>
@@ -1029,7 +1029,7 @@ function drawPanel(){
    mode='place';bSel=k;drawGarden();drawPanel()};return}
  if(mode==='place'){const v=VIL[bSel];p.innerHTML=`<b>Building: ${v.n}</b><p class="note" style="margin:4px 0 10px">Tap an empty plot to build it for ${v.c} min.</p><button class="btn quit sm" id="pCancel">Cancel</button>`;on('pCancel',()=>{mode='build';bSel=null;drawGarden();drawPanel()});return}
  if(mode==='store'){const st=allItems().filter(x=>!x.o.pos),fr=freeTiles().length;
-  p.innerHTML=`<b>🪣 Storage bucket</b><p class="note" style="margin:4px 0 10px">${st.length?`Trees, items and buildings that did not fit in your garden wait here, safe. ${fr?`You have <b>${fr}</b> empty plot${fr>1?'s':''}. Tap something to place it.`:`Your land is full. Expand your land (next plot ${plotCost()} min) or move something into storage to make room.`}`:'Your storage is empty. When your land is full, new trees, items and buildings wait here until you have room.'}</p>${st.length?`<div class="ugrid" id="sGrid">${st.slice(0,60).map(x=>`<button class="u on" data-s="${x.o.id}"><svg viewBox="0 0 200 220">${stThumb(x.o)}</svg><b>${esc(itemName(x.o))}</b></button>`).join('')}</div>${st.length>60?`<p class="note">And ${st.length-60} more.</p>`:''}`:''}<div class="row" style="margin-top:10px">${st.length&&fr?'<button class="btn sm" id="sAll">Place all that fit</button>':''}${st.length&&!fr?'<button class="btn sm" id="sExp">Expand land</button>':''}</div>`;
+  p.innerHTML=`<b>🪣 Storage bucket</b><p class="note" style="margin:4px 0 10px">${st.length?`Trees, items and buildings that did not fit in your garden wait here, safe. ${fr?`You have <b>${fr}</b> empty plot${fr>1?'s':''}. Tap something to place it.`:`Your land is full. Expand your land (next plot ${plotCost()} min) or move something into storage to make room.`}`:'Your storage is empty. When your land is full, new trees, items and buildings wait here until you have room.'}</p>${st.length?`<div class="ugrid" id="sGrid">${st.slice(0,60).map(x=>`<button class="u on" data-s="${x.o.id}"><svg viewBox="0 0 200 220">${stThumb(x.o)}</svg><b>${esc(itemName(x.o))}</b></button>`).join('')}</div>${st.length>60?`<p class="note">And ${st.length-60} more.</p>`:''}`:''}<div class="row" style="margin-top:10px">${st.length&&fr?'<button class="btn go sm" id="sAll">Place all that fit</button>':''}${st.length&&!fr?'<button class="btn go sm" id="sExp">Expand land</button>':''}</div>`;
   on('sAll',()=>{allItems().filter(x=>!x.o.pos).forEach(x=>placeNew(x.o));save();drawGarden();drawPanel()});
   on('sExp',()=>setMode('expand'));
   const g=$('sGrid');if(g)g.onclick=e=>{const x=e.target.closest('[data-s]');if(!x)return;
@@ -1045,8 +1045,7 @@ function drawPanel(){
  const el=$('eList');if(el)el.onclick=e=>{const x=e.target.closest('[data-s]');if(x){selId=x.dataset.s;drawGarden();drawPanel()}};
 }
 const setMode=m=>{mode=mode===m||(m==='build'&&mode==='place')?'view':m;selId=null;bSel=null;drawGarden();drawPanel()};
-$('mExpand').onclick=()=>setMode('expand');$('mBuild').onclick=()=>setMode('build');$('mEdit').onclick=()=>setMode('edit');$('mStore').onclick=()=>setMode('store');$('gStore').onclick=()=>{mode='store';selId=null;bSel=null;drawGarden();drawPanel();$('editP').scrollIntoView({behavior:'smooth',block:'nearest'})};
-function openStore(){location.hash='garden';setTimeout(()=>{mode='store';selId=null;bSel=null;drawGarden();drawPanel();$('editP').scrollIntoView({behavior:'smooth',block:'nearest'})},80)}
+$('mExpand').onclick=()=>setMode('expand');$('mBuild').onclick=()=>setMode('build');$('mEdit').onclick=()=>setMode('edit');$('mStore').onclick=()=>setMode('store');function openStore(){location.hash='garden';setTimeout(()=>{mode='store';selId=null;bSel=null;drawGarden();drawPanel();$('editP').scrollIntoView({behavior:'smooth',block:'nearest'})},80)}
 
 /* ---------- settings and unlocks ---------- */
 function drawUnlocks(){
