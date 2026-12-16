@@ -83,7 +83,7 @@ input[type=range]{width:100%;accent-color:var(--leaf2);height:40px}
 .island svg{display:block;width:100%;height:auto;max-height:72vh}
 .cap{position:absolute;left:14px;bottom:12px;font-size:14px;font-weight:700;color:#2d4a38;background:#ffffffb0;padding:4px 12px;border-radius:99px}
 .night .cap{color:#dfe9ff;background:#0008}
-.iwrap{position:relative}.gturn{position:absolute;left:12px;top:12px;display:flex;gap:6px}.gturn button{width:32px;height:32px;border-radius:50%;border:0;background:#ffffffb8;color:#14213d;font:800 18px/1 Nunito,sans-serif;box-shadow:0 2px 8px #0002;cursor:pointer;opacity:.6;padding:0}.gturn button:hover,.gturn button:focus-visible{opacity:1}
+.iwrap{position:relative}.gturn{position:absolute;left:12px;top:12px;display:flex;gap:6px}.gstore{position:absolute;right:14px;top:14px;width:52px;height:52px;border-radius:16px;border:0;background:#fffffff0;font-size:28px;line-height:1;box-shadow:0 4px 14px #0003;cursor:pointer;padding:0}.gstore b{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:#e0533b;color:#fff;font:800 12px/22px Nunito,sans-serif}.gstore.bump{animation:gsb .6s ease 2}@keyframes gsb{50%{transform:scale(1.15)}}.stn:not(:empty){margin-left:6px;display:inline-block;min-width:20px;padding:0 6px;border-radius:99px;background:#e0533b;color:#fff;font-size:12px;line-height:18px}.gturn button{width:32px;height:32px;border-radius:50%;border:0;background:#ffffffb8;color:#14213d;font:800 18px/1 Nunito,sans-serif;box-shadow:0 2px 8px #0002;cursor:pointer;opacity:.6;padding:0}.gturn button:hover,.gturn button:focus-visible{opacity:1}
 .bob{animation:bob 2.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-2px)}}
 .cloud{animation:drift 60s linear infinite alternate}@keyframes drift{to{transform:translateX(60px)}}
 .missions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
@@ -220,7 +220,7 @@ input[type=date],input[type=time]{font:16px Nunito,sans-serif;padding:8px 10px;b
 .toast{background:var(--card);border:2px solid var(--sun);border-radius:18px;padding:14px;box-shadow:0 12px 30px #0003;animation:pop .4s ease}
 .toast b{display:block;font:800 18px "Baloo 2",sans-serif}.toast span{display:block;font-weight:700}.toast small{color:var(--mute)}
 .alert p{margin:0 0 10px;font-size:14px;color:var(--mute)}.alert p b{color:var(--ink)}
-.gbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.gbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.gtools{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .island svg{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.island.edit svg{cursor:pointer}
 .editp{margin-top:12px;border:2px solid var(--sun)}
 .sp button.lock svg{filter:grayscale(1);opacity:.35}.sp small{font-size:11px;color:var(--mute);font-weight:700}
@@ -341,8 +341,8 @@ button.u{cursor:pointer}button.u:hover{border-color:var(--leaf2)}
 
 <main>
 <section class="band view" id="v-garden">
- <div class="gbar"><div class="chips"><button class="chip" id="mExpand">Expand land</button><button class="chip" id="mBuild">Build village</button><button class="chip" id="mEdit">Edit</button></div></div>
- <div class="iwrap"><div class="island" id="island"></div><div class="gturn"><button id="rotL" aria-label="Turn the garden left" title="Turn left">⟲</button><button id="rotR" aria-label="Turn the garden right" title="Turn right">⟳</button></div></div>
+ <div class="gtools"><div class="chips"><button class="chip" id="mExpand">Expand land</button><button class="chip" id="mBuild">Build village</button><button class="chip" id="mEdit">Edit</button><button class="chip" id="mStore">🪣 Storage<span class="stn" id="stN"></span></button></div></div>
+ <div class="iwrap"><div class="island" id="island"></div><button class="gstore" id="gStore" hidden aria-label="Open your storage bucket" title="Storage">🪣<b id="gStoreN"></b></button><div class="gturn"><button id="rotL" aria-label="Turn the garden left" title="Turn left">⟲</button><button id="rotR" aria-label="Turn the garden right" title="Turn right">⟳</button></div></div>
  <div class="card editp" id="editP" hidden></div>
  <div class="missions" id="missions"></div>
  <div class="stats" id="stats"></div>
@@ -375,9 +375,11 @@ button.u{cursor:pointer}button.u:hover{border-color:var(--leaf2)}
   <div class="side">
    <div><div class="time" id="time">25:00</div><div class="status" id="status"></div></div>
    <div id="setup">
-    <span class="l">Focus time</span>
+    <div class="chips" id="fMode" style="margin-bottom:10px"><button class="chip" data-fm="t">⏳ Timer</button><button class="chip" data-fm="s">⏱️ Stopwatch</button></div>
+    <div id="fmT"><span class="l">Focus time</span>
     <div class="chips" id="presets"></div>
-    <input type="range" id="mins" min="10" max="120" step="5" value="25" aria-label="Minutes">
+    <input type="range" id="mins" min="10" max="180" step="5" value="25" aria-label="Minutes"></div>
+    <p class="note" id="fmS" hidden style="margin:0 0 6px">The stopwatch counts up from 0. Stop any time after <b>10 minutes</b> and your tree grows for the minutes you focused. It stops by itself at 3 hours.</p>
     <span class="l" style="margin-top:6px">Tree</span>
     <div class="sp" id="species"></div>
     <div class="row" style="margin-top:12px">
@@ -385,7 +387,7 @@ button.u{cursor:pointer}button.u:hover{border-color:var(--leaf2)}
      <label class="tog"><input type="checkbox" id="strict"> Deep focus</label>
     </div>
    </div>
-   <div class="row"><button class="btn go" id="plant">Plant</button><button class="btn quit" id="quit" hidden>Give up</button></div>
+   <div class="row"><button class="btn go" id="plant">Plant</button><button class="btn go" id="cuStop" hidden>Stop and plant</button><button class="btn quit" id="quit" hidden>Give up</button></div>
    <div class="note" id="hint"></div>
   </div>
  </div>
@@ -937,10 +939,12 @@ function village(k,night){
  case 'clock':return sh+`<rect x="80" y="70" width="40" height="130" fill="#e8d7b0"/><rect x="74" y="186" width="52" height="14" fill="#d8c49a"/><polygon points="74,72 100,36 126,72" fill="#8b2d2d"/>`+(night?circ(100,96,24,'#fff1a8','opacity=".3"'):'')+circ(100,96,14,'#fffaf0','stroke="#6e5236" stroke-width="2"')+`<path d="M100 96 V87 M100 96 L107 99" stroke="#222" stroke-width="2"/><rect x="92" y="160" width="16" height="40" fill="#7a4e2d"/>`;
  }return ''}
 const PREV=[[100,150],[168,184],[100,218],[32,184]];
+function updStore(){const n=allItems().filter(x=>!x.o.pos).length,g=$('gStore');if(g){g.hidden=!n;$('gStoreN').textContent=n||''}const c=$('stN');if(c)c.textContent=n||''}
+const stThumb=o=>o.b?vilArt(o.b):o.k?deco(o.k,false):tree(o.sp,1,o.ok===false);
 const vilArt=k=>FLAT[k]?flatArt(k,PREV,false):village(k,false);
 
 function drawGarden(){
- autoPlace();
+ autoPlace();updStore();
  const hr=new Date().getHours(),night=S.sky==='night'||(S.sky!=='day'&&(hr>=18||hr<6));
  const own=new Set(S.land),gh=ghosts(),allT=[...S.land,...gh].map(k=>k.split(',').map(Number));
  const mi=Math.min(...allT.map(a=>a[0])),ma=Math.max(...allT.map(a=>a[0]))+1,mj=Math.min(...allT.map(a=>a[1])),mb=Math.max(...allT.map(a=>a[1]))+1;
@@ -1013,7 +1017,7 @@ function editTap(el){
  drawGarden();drawPanel();
 }
 function drawPanel(){
- const p=$('editP');[['mExpand','expand'],['mBuild','build'],['mEdit','edit']].forEach(([id,m])=>$(id).setAttribute('aria-pressed',mode===m||(m==='build'&&mode==='place')));
+ const p=$('editP');[['mExpand','expand'],['mBuild','build'],['mEdit','edit'],['mStore','store']].forEach(([id,m])=>$(id).setAttribute('aria-pressed',mode===m||(m==='build'&&mode==='place')));
  p.hidden=mode==='view';if(mode==='view')return;
  const b=bal(),on=(id,fn)=>{const x=$(id);if(x)x.onclick=fn};
  if(mode==='expand'){p.innerHTML=`<b>Expand your land</b><p class="note" style="margin:4px 0 0">You have <b>${b} min</b> of focus time to spend. The next plot costs <b>${plotCost()} min</b>. Tap a dashed plot next to your land to unlock it. Plots cost a little more as your village grows.</p>`;return}
@@ -1024,6 +1028,14 @@ function drawPanel(){
    if(!freeTiles().length)return modal('','No empty plot','Unlock more land, or put something into storage in Edit mode.',[['OK','go']]);
    mode='place';bSel=k;drawGarden();drawPanel()};return}
  if(mode==='place'){const v=VIL[bSel];p.innerHTML=`<b>Building: ${v.n}</b><p class="note" style="margin:4px 0 10px">Tap an empty plot to build it for ${v.c} min.</p><button class="btn quit sm" id="pCancel">Cancel</button>`;on('pCancel',()=>{mode='build';bSel=null;drawGarden();drawPanel()});return}
+ if(mode==='store'){const st=allItems().filter(x=>!x.o.pos),fr=freeTiles().length;
+  p.innerHTML=`<b>🪣 Storage bucket</b><p class="note" style="margin:4px 0 10px">${st.length?`Trees, items and buildings that did not fit in your garden wait here, safe. ${fr?`You have <b>${fr}</b> empty plot${fr>1?'s':''}. Tap something to place it.`:`Your land is full. Expand your land (next plot ${plotCost()} min) or move something into storage to make room.`}`:'Your storage is empty. When your land is full, new trees, items and buildings wait here until you have room.'}</p>${st.length?`<div class="ugrid" id="sGrid">${st.slice(0,60).map(x=>`<button class="u on" data-s="${x.o.id}"><svg viewBox="0 0 200 220">${stThumb(x.o)}</svg><b>${esc(itemName(x.o))}</b></button>`).join('')}</div>${st.length>60?`<p class="note">And ${st.length-60} more.</p>`:''}`:''}<div class="row" style="margin-top:10px">${st.length&&fr?'<button class="btn sm" id="sAll">Place all that fit</button>':''}${st.length&&!fr?'<button class="btn sm" id="sExp">Expand land</button>':''}</div>`;
+  on('sAll',()=>{allItems().filter(x=>!x.o.pos).forEach(x=>placeNew(x.o));save();drawGarden();drawPanel()});
+  on('sExp',()=>setMode('expand'));
+  const g=$('sGrid');if(g)g.onclick=e=>{const x=e.target.closest('[data-s]');if(!x)return;
+   if(!freeTiles().length)return modal('','No empty plot','Expand your land or move something into storage first, then place this.',[['Expand land','go',()=>setMode('expand')],['OK','quit']]);
+   mode='edit';selId=x.dataset.s;drawGarden();drawPanel();$('island').scrollIntoView({behavior:'smooth',block:'center'})};
+  return}
  const it=selId&&findItem(selId),stored=allItems().filter(x=>!x.o.pos);
  p.innerHTML=`<b>${it?'Moving: '+esc(itemName(it)):'Edit mode'}</b><p class="note" style="margin:4px 0 10px">${it?(it.pos?'Tap an empty plot to move it, or tap something else to swap places.':'Tap an empty plot to place it.'):'Tap a tree, item or building to pick it up. Drag sideways to turn the village.'}</p><div class="row">${it&&it.pos?'<button class="btn quit sm" id="eStore">Put in storage</button>':''}${it&&it.ok===false?'<button class="btn quit sm" id="eDel">Remove withered tree</button>':''}${it&&it.b?'<button class="btn quit sm" id="eDemo">Remove building</button>':''}${it?'<button class="btn quit sm" id="eCancel">Cancel</button>':''}</div>${stored.length?`<span class="l" style="margin-top:14px">In storage (${stored.length})</span><div class="chips" id="eList">${stored.slice(0,80).map(x=>`<button class="chip" data-s="${x.o.id}" aria-pressed="${x.o.id===selId}">${esc(itemName(x.o))}</button>`).join('')}</div>`:''}`;
  on('eCancel',()=>{selId=null;drawGarden();drawPanel()});
@@ -1033,7 +1045,8 @@ function drawPanel(){
  const el=$('eList');if(el)el.onclick=e=>{const x=e.target.closest('[data-s]');if(x){selId=x.dataset.s;drawGarden();drawPanel()}};
 }
 const setMode=m=>{mode=mode===m||(m==='build'&&mode==='place')?'view':m;selId=null;bSel=null;drawGarden();drawPanel()};
-$('mExpand').onclick=()=>setMode('expand');$('mBuild').onclick=()=>setMode('build');$('mEdit').onclick=()=>setMode('edit');
+$('mExpand').onclick=()=>setMode('expand');$('mBuild').onclick=()=>setMode('build');$('mEdit').onclick=()=>setMode('edit');$('mStore').onclick=()=>setMode('store');$('gStore').onclick=()=>{mode='store';selId=null;bSel=null;drawGarden();drawPanel();$('editP').scrollIntoView({behavior:'smooth',block:'nearest'})};
+function openStore(){location.hash='garden';setTimeout(()=>{mode='store';selId=null;bSel=null;drawGarden();drawPanel();$('editP').scrollIntoView({behavior:'smooth',block:'nearest'})},80)}
 
 /* ---------- settings and unlocks ---------- */
 function drawUnlocks(){
@@ -1064,19 +1077,23 @@ function drawMissions(){
 
 /* ---------- focus ---------- */
 let sel={mins:25,sp:'kumbuk',tag:'Study'};
-const fmt=ms=>{const t=Math.max(0,Math.ceil(ms/1000)),m=Math.floor(t/60),s=t%60;return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`};
+const fmt=ms=>{const t=Math.max(0,Math.ceil(ms/1000)),m=Math.floor(t/60),s=t%60;if(t>=3600)return fmtUp(t*1000);return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`};
+const fmtUp=ms=>{const t=Math.floor(ms/1000),h=Math.floor(t/3600),m=Math.floor(t/60)%60,x=t%60,p=n=>String(n).padStart(2,'0');return h?`${h}:${p(m)}:${p(x)}`:`${p(m)}:${p(x)}`};
 const C=2*Math.PI*92;$('ring').style.strokeDasharray=C;
 function drawSetup(){
- $('presets').innerHTML=[15,25,45,60,90].map(m=>`<button class="chip" data-m="${m}" aria-pressed="${sel.mins===m}">${m} min</button>`).join('');
+ $('presets').innerHTML=[15,25,45,60,90,120,180].map(m=>`<button class="chip" data-m="${m}" aria-pressed="${sel.mins===m}">${m} min</button>`).join('');
  $('mins').value=sel.mins;
  const m=fmin();$('species').innerHTML=Object.entries(SP).map(([k,v])=>{const lk=m<v.u;return `<button data-sp="${k}" class="${lk?'lock':''}" aria-pressed="${sel.sp===k}"><svg viewBox="0 0 200 220">${tree(k,1)}</svg>${v.n}${lk?`<small>${v.u} min</small>`:''}</button>`}).join('');
  $('tag').value=sel.tag;$('strict').checked=S.strict;
+ const sw=S.fmode==='s';[...$('fMode').children].forEach(b=>b.setAttribute('aria-pressed',(b.dataset.fm==='s')===sw));$('fmT').hidden=sw;$('fmS').hidden=!sw;
 }
 function drawFace(){
  const r=S.run;
- if(r){const p=1-(r.end-Date.now())/(r.mins*60000);$('time').textContent=fmt(r.end-Date.now());$('tree').innerHTML=tree(r.sp,p);$('ring').style.strokeDashoffset=C*(1-Math.min(1,p));$('status').textContent=`Growing a ${SP[r.sp].n} · ${r.tag}. Stay focused.`}
+ if(r&&r.cu){const el=Math.max(0,Date.now()-r.start),m=Math.floor(el/60000);$('time').textContent=fmtUp(el);$('tree').innerHTML=tree(r.sp,Math.min(1,.08+el/(60*60000)));$('ring').style.strokeDashoffset=C*(1-Math.min(1,el/(r.mins*60000)));$('status').textContent=m<10?`Stopwatch · ${SP[r.sp].n} · ${r.tag}. You can stop and plant after 10 minutes (${10-m} min to go).`:`Stopwatch · ${SP[r.sp].n} · ${r.tag}. ${m} minutes so far. Stop any time to plant it.`}
+ else if(r){const p=1-(r.end-Date.now())/(r.mins*60000);$('time').textContent=fmt(r.end-Date.now());$('tree').innerHTML=tree(r.sp,p);$('ring').style.strokeDashoffset=C*(1-Math.min(1,p));$('status').textContent=`Growing a ${SP[r.sp].n} · ${r.tag}. Stay focused.`}
+ else if(S.fmode==='s'){$('time').textContent='00:00';$('tree').innerHTML=tree(sel.sp,1);$('ring').style.strokeDashoffset=C;$('status').textContent='Pick a tree and start the stopwatch. Stay in the app while it counts.'}
  else{$('time').textContent=fmt(sel.mins*60000);$('tree').innerHTML=tree(sel.sp,1);$('ring').style.strokeDashoffset=C;$('status').textContent='Pick a tree and plant it. Stay in the app until it grows.'}
- $('setup').hidden=!!r;$('plant').hidden=!!r;$('quit').hidden=!r;
+ $('setup').hidden=!!r;$('plant').hidden=!!r;$('quit').hidden=!r;$('cuStop').hidden=!(r&&r.cu);$('plant').textContent=S.fmode==='s'?'Start stopwatch':'Plant';
  const gOn=r?!!r.guard:!!(S.useGuard&&guardable()),iOn=!gOn&&(r?!!r.ios:!!(S.useIos&&iosable()));
  $('hint').innerHTML=gOn?'<b>Blocking other apps:</b> while your tree grows, other apps on this phone are blocked. Phone calls and messages still work.':iOn?'<b>iPhone shortcut:</b> while your tree grows, the apps you picked in Shortcuts close and take you to the Home Screen. Phone calls and messages still work.'+((r?r.strict:S.strict)?'<br><small>Deep focus is on too: if you leave this page for more than 10 seconds, your tree withers. A call or a locked screen is fine.</small>':''):(r?r.strict:S.strict)?'<b>Deep focus:</b> if you leave the app for more than 10 seconds, your tree withers. Phone calls and message alerts are fine. Your screen stays on while the tree grows.<br><small>'+(guardable()?'Want other apps blocked too? Tick Block other apps below.':onAndroid()?'Want other apps blocked too? Get the Android app below.':iosable()?'Want apps like Instagram and TikTok to close while your tree grows? Use the iPhone shortcut below.':'A website cannot lock your other apps. To pause them as well, use your phone\'s own tools: Focus mode in Digital Wellbeing on Android, or Screen Time on iPhone.')+'</small>':'<b>Relaxed:</b> you can switch apps; only giving up kills the tree.';
 }
@@ -1144,7 +1161,7 @@ function backFrom(){const r=S.run;if(!r||!r.hid)return;const away=Date.now()-r.h
 function finish(ok,why){
  const r=S.run;if(!r)return;S.run=null;keepAwake(medLive());goFull(false);const m0=fmin();
  const nt=placeNew({id:uid(),sp:r.sp,mins:r.mins,tag:r.tag,at:Date.now(),ok});S.forest.push(nt);const unl=ok?unlockedBetween(m0,fmin()):'';const b=ok?bonusCheck():null;save();renderAll();
- ok?modal(tree(r.sp,1),`Your ${SP[r.sp].n} grew!`,`${r.mins} minutes of focus. It is now in your garden.${b?` All four missions done, bonus: ${DECO[b].n}!`:''}${unl?` Unlocked: ${unl}.`:''}${nt.pos?'':' Your land is full, so it went into storage.'}`,[['See garden','go',()=>location.hash='garden'],['OK','quit']])
+ ok?modal(tree(r.sp,1),`Your ${SP[r.sp].n} grew!`,`${r.mins} minutes of focus. ${nt.pos?'It is now in your garden.':'Your land is full, so it is waiting in your 🪣 storage bucket in the garden.'}${b?` All four missions done, bonus: ${DECO[b].n}!`:''}${unl?` Unlocked: ${unl}.`:''}`,nt.pos?[['See garden','go',()=>location.hash='garden'],['OK','quit']]:[['Open storage','go',openStore],['OK','quit']])
    :modal(tree(r.sp,1,true),'Your tree withered',why||'You gave up this session. Try a shorter one next time.',[['OK','go']]);
 }
 $('presets').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;sel.mins=+b.dataset.m;drawSetup();drawFace()};
@@ -1152,10 +1169,15 @@ $('mins').oninput=e=>{sel.mins=+e.target.value;drawSetup();drawFace()};
 $('species').onclick=e=>{const b=e.target.closest('[data-sp]');if(!b)return;const v=SP[b.dataset.sp],m=fmin();if(m<v.u)return modal(tree(b.dataset.sp,1),`${v.n} is locked`,`Focus for ${v.u-m} more minutes to unlock it. You have ${m} minutes so far.`,[['OK','go']]);sel.sp=b.dataset.sp;drawSetup();drawFace()};
 $('tag').onchange=e=>sel.tag=e.target.value;
 $('strict').onchange=e=>{S.strict=e.target.checked;save();drawFace()};
-$('plant').onclick=()=>{const g=!!(S.useGuard&&guardable()),io=!g&&!!(S.useIos&&iosable());S.run={sp:sel.sp,mins:sel.mins,tag:sel.tag,end:Date.now()+sel.mins*60000,strict:S.strict,guard:g};if(io){S.run.ios=true;S.run.grace=Date.now()+90000}save();drawFace();
+$('plant').onclick=()=>{const g=!!(S.useGuard&&guardable()),io=!g&&!!(S.useIos&&iosable());const cu=S.fmode==='s',mn=cu?180:sel.mins;S.run={sp:sel.sp,mins:mn,tag:sel.tag,end:Date.now()+mn*60000,strict:S.strict,guard:g};if(cu){S.run.cu=true;S.run.start=Date.now()}if(io){S.run.ios=true;S.run.grace=Date.now()+90000}save();drawFace();
  if(g){location.href=guardURL('start','end='+S.run.end+'&tree='+encodeURIComponent(SP[sel.sp].n));return}
  if(io){keepAwake(true);iosRun(S.run.end);return}
  if(S.strict){keepAwake(true);goFull(true);if(window.Notification&&Notification.permission==='default'&&!S.nAsk){S.nAsk=1;save();try{const q=Notification.requestPermission();q&&q.catch&&q.catch(()=>{})}catch(e){}}}};
+$('fMode').onclick=e=>{const b=e.target.closest('[data-fm]');if(!b||S.run)return;S.fmode=b.dataset.fm;save();drawSetup();drawFace()};
+function cuEnd(){const r=S.run;if(!r)return;const g=r.guard,io=r.ios;return()=>{if(g&&guardable())location.href=guardURL('stop','','focus');else if(io&&iosable())iosRun(Date.now())}}
+$('cuStop').onclick=()=>{const r=S.run;if(!r||!r.cu)return;const m=Math.floor((Date.now()-r.start)/60000);
+ if(m<10)return modal(tree(r.sp,.3),'Not 10 minutes yet',`You have focused for ${m} minute${m===1?'':'s'}. If you stop before 10 minutes, your tree withers.`,[['Keep going','go'],['Stop anyway','quit',()=>{if(S.run!==r)return;const after=cuEnd();finish(false,'You stopped the stopwatch before 10 minutes.');after()}]]);
+ modal(tree(r.sp,1),'Stop and plant?',`You focused for ${m} minutes. Your ${SP[r.sp].n} will grow for ${m} minutes.`,[['Stop and plant','go',()=>{if(S.run!==r)return;r.mins=m;const after=cuEnd();finish(true);after()}],['Keep going','quit']])};
 $('quit').onclick=()=>modal(tree(S.run.sp,.5,true),'Give up?','Your tree will wither and go into your garden as a dead tree.',[['Keep going','go'],['Give up','quit',()=>{const g=S.run&&S.run.guard,io=S.run&&S.run.ios;finish(false);if(g&&guardable())location.href=guardURL('stop','','focus');else if(io&&iosable())iosRun(Date.now())}]]);
 document.addEventListener('visibilitychange',()=>{const r=S.run;if(!r||!r.strict||r.guard)return;
  if(document.hidden){if(!r.ask&&!r.hid){r.hid=Date.now();save();nudge('Your tree is still growing','Come back within 10 seconds or it withers. Calls are fine.')}}
