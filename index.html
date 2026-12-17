@@ -698,11 +698,40 @@ const setMe=p=>{ME=p;if(UID)lsSet('dc-me:'+UID,JSON.stringify(p));renderTop();if
 const isGoogle=u=>!!(u&&u.providerData&&u.providerData.some(p=>p&&(p.providerId==='google.com'||p.providerId==='apple.com')))&&!(u.providerData.some(p=>p&&p.providerId==='password'));
 /* sync: saved online about once a minute, and when the app is closed or hidden */
 let syncReady=false,pushT=0,pushing=false,dirty=false,syncState='',syncAt=0;
-function schedPush(){if(!FB||!UID)return;dirty=true;if(!syncReady||pushT)return;pushT=setTimeout(pushNow,60000)}
+function schedPush(){if(!FB||!UID)return;dirty=true;if(!syncReady)return;clearTimeout(pushT);pushT=setTimeout(pushNow,4000)}
+/* merge two copies of the progress when both devices changed it: nothing done on either device is lost */
+const DEVK=['run','medRun','useGuard','useIos','snoozeAt','snoozeId','alFired'];
+const isO=x=>x&&typeof x==='object'&&!Array.isArray(x);
+function mrg(a,b,aNew){
+ if(Array.isArray(a)&&Array.isArray(b)){
+  const idd=x=>isO(x)&&x.id!=null;
+  if(a.length+b.length&&[...a,...b].every(idd)){const n=aNew?a:b,o=aNew?b:a,m=new Map();n.forEach(x=>m.set(x.id,x));o.forEach(x=>{if(m.has(x.id))m.set(x.id,mrg(n.find(y=>y.id===x.id),x,true));else m.set(x.id,x)});return [...m.values()]}
+  if([...a,...b].every(x=>x==null||typeof x!=='object'))return [...new Set([...(aNew?a:b),...(aNew?b:a)])];
+  return aNew?a:b}
+ if(isO(a)&&isO(b)){const r={};new Set([...Object.keys(a),...Object.keys(b)]).forEach(k=>{r[k]=!(k in b)?a[k]:!(k in a)?b[k]:mrg(a[k],b[k],aNew)});return r}
+ return aNew?a:b}
+function mergeState(loc,rem){const ln=(loc._ts||0)>=(rem._ts||0),m=mrg(loc,rem,ln);DEVK.forEach(k=>{if(k in loc)m[k]=loc[k];else delete m[k]});
+ const used=new Set();[...(m.forest||[]),...(m.decor||[]),...(m.build||[])].forEach(o=>{if(!o||!o.pos)return;const k=o.pos+'';if(used.has(k))o.pos=null;else used.add(k)});
+ m._ts=Date.now();return m}
+/* take the online copy into this device; when this device has its own unsaved changes, merge the two */
+function takeRemote(uid,remote,rts){const lts=S._ts||0,base=+lsGet('dc-base:'+uid)||0,mine=!!base&&(lts>base||dirty||!lsGet('dc-m2:'+uid));lsSet('dc-m2:'+uid,'1');
+ let next;if(mine)next=mergeState(JSON.parse(JSON.stringify(S)),remote);else{next=remote;DEVK.forEach(k=>{if(S[k]!=null)next[k]=S[k]})}
+ lsSet('dc-base:'+uid,String(rts));if(mine)lsSet('dc-push:'+uid,'1');
+ if(lsSet(K,JSON.stringify(next))){location.reload();return true}S=Object.assign(S,next);renderAll();if(mine)pushNow();return false}
+let pullT=0,pulling=false;
+async function pullNow(){if(!FB||!UID||!syncReady||pulling||document.hidden)return;
+ if($('modal').classList.contains('on')||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||''))return;
+ pulling=true;let gs=null;try{gs=await FS.collection('progress').doc(UID).get()}catch(e){}pulling=false;if(!gs||!gs.exists)return;
+ const g=gs.data();let remote=null;try{remote=JSON.parse(g.json)}catch(e){}if(!remote)return;const rts=remote._ts||g.ts||0,base=+lsGet('dc-base:'+UID)||0;
+ if(rts>base)takeRemote(UID,remote,rts)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullNow()});addEventListener('focus',()=>pullNow());setInterval(()=>pullNow(),90000);
 async function pushNow(){clearTimeout(pushT);pushT=0;if(!FB||!UID||!syncReady)return;if(pushing){dirty=true;return}pushing=true;dirty=false;
+ /* check first: if another device saved since we last looked, merge its work in before saving */
+ try{const gs=await FS.collection('progress').doc(UID).get();if(gs.exists){const g=gs.data();let remote=null;try{remote=JSON.parse(g.json)}catch(e){}const rts=remote?(remote._ts||g.ts||0):0,base=+lsGet('dc-base:'+UID)||0;
+  if(remote&&rts>base){const next=mergeState(JSON.parse(JSON.stringify(S)),remote);await FS.collection('progress').doc(UID).set({json:JSON.stringify(next),ts:next._ts,updated_at:TS()});lsSet('dc-base:'+UID,String(next._ts));lsDel('dc-push:'+UID);pushing=false;if(lsSet(K,JSON.stringify(next))){location.reload();return}S=Object.assign(S,next);renderAll();syncState='ok';syncAt=Date.now();drawSync();return}}}catch(e){}
  let ok=false;const ts=S._ts||Date.now();try{await FS.collection('progress').doc(UID).set({json:JSON.stringify(S),ts,updated_at:TS()});ok=true;lsSet('dc-base:'+UID,String(ts))}catch(e){}
- pushing=false;syncState=ok?'ok':'off';if(ok)syncAt=Date.now();else dirty=true;drawSync();if(dirty&&!pushT)pushT=setTimeout(pushNow,ok?60000:120000)}
-function drawSync(){const el=$('pSync');if(!el)return;el.textContent=!FB?'Offline. Your progress is kept on this device for now.':syncState==='ok'?(dirty?'Changes are saved on this device and go online within a minute.':'Saved online '+(Date.now()-syncAt<60000?'just now':new Date(syncAt).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}))):syncState==='off'?'Offline right now. Your progress is safe on this device and will be saved online when you are back online.':'Saving online…'}
+ pushing=false;syncState=ok?'ok':'off';if(ok){syncAt=Date.now();lsDel('dc-push:'+UID)}else dirty=true;drawSync();if(dirty&&!pushT)pushT=setTimeout(pushNow,ok?4000:60000)}
+function drawSync(){const el=$('pSync');if(!el)return;el.textContent=!FB?'Offline. Your progress is kept on this device for now.':syncState==='ok'?(dirty?'Changes are saved on this device and go online in a few seconds.':'Saved online '+(Date.now()-syncAt<60000?'just now':new Date(syncAt).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}))):syncState==='off'?'Offline right now. Your progress is safe on this device and will be saved online when you are back online.':'Saving online…'}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty)pushNow()});addEventListener('pagehide',()=>{if(dirty)pushNow()});addEventListener('online',()=>{if(dirty)pushNow()});
 let authUser=null;
 async function syncDown(uid,user){
@@ -710,11 +739,11 @@ async function syncDown(uid,user){
  if(!ps.exists||!ps.data().dob){authUser=user;return openAuth('complete')}
  setMe(profFrom(uid,ps.data()));
  let remote=null,rts=0;if(gs.exists){const g=gs.data();try{remote=JSON.parse(g.json)}catch(e){}rts=(remote&&remote._ts)||g.ts||0}
- const lts=S._ts||0,base=+lsGet('dc-base:'+uid)||0;
- /* base = the online version this device last saw. A new device (base 0) always takes the online copy;
-    otherwise the online copy wins when it changed elsewhere and is newer than the changes made here. */
- if(remote&&rts>base&&(!base||lts<=base||rts>=lts)){lsSet('dc-base:'+uid,String(rts));if(lsSet(K,JSON.stringify(remote))){location.reload();return}S=Object.assign(S,remote);renderAll()}
- syncReady=true;syncState='ok';syncAt=Date.now();if(!remote||(S._ts||0)>Math.max(rts,base)||dirty)pushNow();else drawSync()}
+ const base=+lsGet('dc-base:'+uid)||0;
+ /* base = the online version this device last saw. When the online copy changed elsewhere, take it;
+    if this device also has changes of its own, merge the two so nothing is lost. */
+ if(remote&&rts>base){if(takeRemote(uid,remote,rts))return}
+ syncReady=true;syncState='ok';syncAt=Date.now();if(!remote||(S._ts||0)>Math.max(rts,+lsGet('dc-base:'+uid)||0)||dirty||lsGet('dc-push:'+uid))pushNow();else drawSync()}
 /* auth screens */
 let authMode='welcome',authEmail='';
 function openAuth(m){authMode=m;$('auth').hidden=false;document.body.classList.add('locked');drawAuth()}
