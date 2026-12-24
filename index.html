@@ -1042,11 +1042,13 @@ $('rotL').onclick=()=>turn(-45);$('rotR').onclick=()=>turn(45);
 let drag=null;
 $('island').addEventListener('pointerdown',e=>{if(e.target.closest('svg'))drag={x:e.clientX,a:rotA,moved:false,id:e.pointerId}});
 addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>6)drag.moved=true;if(drag.moved)setRot(drag.a-dx*.5)});
-addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;if(d.moved)return saveRot();handleTap(e.target)});
+addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;if(d.moved)return saveRot();handleTap(e.target,e.clientX,e.clientY)});
 addEventListener('pointercancel',()=>{drag=null});
-function handleTap(el){
+function handleTap(el,x,y){
  if(!el||!el.closest)return;
- const g=el.closest('[data-g]');
+ let g=el.closest('[data-g]');
+ /* an empty plot in front of the land is partly hidden behind the land's dirt walls: a tap on the wall still means that plot */
+ if(!g&&mode==='expand'&&x!=null&&!el.closest('[data-t]')){const u=document.elementsFromPoint(x,y).find(e=>e.closest&&e.closest('#island')&&e.matches('[data-g]'));if(u)g=u}
  if(g){const cost=plotCost(),b=bal();
   if(b<cost)return modal('','Not enough focus time',`This plot costs ${cost} focus minutes. You have ${b} min to spend. Grow trees in Focus to earn more.`,[['OK','go']]);
   return modal('','Unlock this plot?',`It costs ${cost} focus minutes. You have ${b} min to spend.`,[['Unlock','go',()=>{S.land.push(g.dataset.g);S.spent=(S.spent||0)+cost;save();renderTop();drawGarden();drawPanel()}],['Cancel','quit']])}
@@ -2981,7 +2983,7 @@ $('rTray').addEventListener('click',e=>{if(String(tIn).startsWith('o:')){const x
 
 /* ---------- modal + views ---------- */
 function modal(art,t,p,btns){$('mP').style.textAlign='';$('mP').style.whiteSpace='';$('mArt').innerHTML=art?`<svg viewBox="0 0 200 220" class="grow">${art}</svg>`:'';$('mT').textContent=t;$('mP').textContent=p;
- $('mB').innerHTML='';btns.forEach(([l,cls,fn])=>{const b=document.createElement('button');b.className='btn '+cls;b.textContent=l;b.onclick=()=>{$('modal').classList.remove('on');fn&&fn()};$('mB').appendChild(b)});
+ $('mB').innerHTML='';const t0=Date.now();btns.forEach(([l,cls,fn])=>{const b=document.createElement('button');b.className='btn '+cls;b.textContent=l;b.onclick=()=>{if(Date.now()-t0<300)return;$('modal').classList.remove('on');fn&&fn()};$('mB').appendChild(b)});
  $('modal').classList.add('on');$('mB').firstChild.focus()}
 const VIEWS=['garden','town','focus','meditation','brain','gym','habits','tasks','reminders','alarm','month','options'];
 function show(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'garden';
