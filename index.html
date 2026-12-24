@@ -313,6 +313,7 @@ button.u{cursor:pointer}button.u:hover{border-color:var(--leaf2)}
 .rgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
 .room{background:linear-gradient(#f4efe6,#fff);border-radius:22px;border:1px solid var(--line);padding:8px}.room svg{display:block;width:100%;height:auto}
 .tpanel.rp{position:static;width:auto;transform:none}
+#rPanel .btn{margin:0 8px 8px 0}
 .rhint{margin:12px 0 8px!important;color:#dfe7f3!important}
 .rit{cursor:pointer}.rit.sel{opacity:.75}
 .u.pick{border-color:var(--sun);border-width:2px}
@@ -334,7 +335,7 @@ button.u{cursor:pointer}button.u:hover{border-color:var(--leaf2)}
 <div class="auth" id="auth" hidden role="dialog" aria-modal="true" aria-label="Sign in to Discipline Creator"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="dcLogo" viewBox="0 0 512 512"><defs><linearGradient id="dcG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b6a4f"/><stop offset="1" stop-color="#173f2f"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#dcG)"/><circle cx="132" cy="134" r="36" fill="#ffc145"/><g transform="translate(176.3 265.6)"><polygon points="-79.7,46.0 0.0,92.0 0.0,18.4 -79.7,-27.6" fill="#9fd07e"/><polygon points="79.7,46.0 0.0,92.0 0.0,18.4 79.7,-27.6" fill="#6fae57"/><polygon points="0.0,-73.6 79.7,-27.6 0.0,18.4 -79.7,-27.6" fill="#d9f2c7"/><rect x="-2.5" y="-41.6" width="5" height="14" fill="#2e8b57"/><path d="M0.0 -37.6 Q-5.6 -53.5 -22.0 -57.6 Q-16.4 -41.7 0.0 -37.6Z" fill="#2e8b57"/><path d="M0.0 -39.6 Q16.1 -42.4 22.0 -57.6 Q5.9 -54.8 0.0 -39.6Z" fill="#3fa66a"/><polygon points="0.0,92.0 79.7,138.0 79.7,4.6 0.0,-41.4" fill="#7cc06a"/><polygon points="159.3,92.0 79.7,138.0 79.7,4.6 159.3,-41.4" fill="#58a04f"/><polygon points="79.7,-87.4 159.3,-41.4 79.7,4.6 0.0,-41.4" fill="#b5e48c"/><rect x="75.7" y="-75.4" width="8" height="34" fill="#6e4527"/><circle cx="79.7" cy="-87.4" r="26" fill="#2e8b57"/><circle cx="69.7" cy="-95.4" r="13" fill="#3fa66a"/><polygon points="79.7,138.0 159.3,184.0 159.3,-9.2 79.7,-55.2" fill="#f0a92e"/><polygon points="239.0,138.0 159.3,184.0 159.3,-9.2 239.0,-55.2" fill="#d98d1c"/><polygon points="159.3,-101.2 239.0,-55.2 159.3,-9.2 79.7,-55.2" fill="#ffc145"/><rect x="153.3" y="-111.2" width="12" height="56" fill="#6e4527"/><circle cx="159.3" cy="-135.2" r="44" fill="#1f7a46"/><circle cx="142.3" cy="-149.2" r="24" fill="#2e9b5a"/><circle cx="179.3" cy="-123.2" r="18" fill="#278f52"/></g></symbol></svg>
 <header class="top">
- <div class="tr"><a class="logo" href="#garden" aria-label="Discipline Creator home"><svg class="lmark" viewBox="0 0 512 512" aria-hidden="true"><use href="#dcLogo"/></svg><div class="brand"><h1>Discipline Creator<span>.</span></h1><small class="pby">Powered by <b>NTK</b></small></div></a><div class="pills"><a class="pill mep" id="meBtn" href="#options" hidden><i id="meI"></i><span id="meN"></span></a><span class="pill" id="streak"></span><span class="pill" id="count"></span></div></div>
+ <div class="tr"><a class="logo" href="#garden" aria-label="Discipline Creator home"><svg class="lmark" viewBox="0 0 512 512" aria-hidden="true"><use href="#dcLogo"/></svg><div class="brand"><h1>Discipline Creator<span>.</span></h1><small class="pby">Powered by <b>NTK</b></small></div></a><div class="pills"><a class="pill mep" id="meBtn" href="#options" hidden><i id="meI"></i><span id="meN"></span></a><span class="pill" id="streak"></span><span class="pill" id="ftot" title="All the time you have focused so far"></span><span class="pill" id="count"></span></div></div>
  <nav id="nav"><a href="#garden">Garden</a><a href="#town">Town</a><a href="#focus">Focus</a><a href="#meditation">Meditation</a><a href="#brain">Brain games</a><a href="#gym">Gym</a><a href="#habits">Habits</a><a href="#tasks">Tasks</a><a href="#reminders">Reminders</a><a href="#alarm">Alarm</a><a href="#month">Month</a><a href="#options">Settings</a></nav>
 </header>
 <div class="tbar" id="tbar"></div>
@@ -629,6 +630,7 @@ let S={forest:[],run:null,strict:true,decor:[],rw:{},gym:null,gymDone:{},habits:
 try{let d=K?JSON.parse(localStorage.getItem(K)):null;if(d&&d.testAll){let bk=null;try{bk=JSON.parse(localStorage.getItem(K+'-backup'))}catch(e){}d=bk||Object.assign(d,{testAll:false});d.testAll=false;localStorage.setItem(K,JSON.stringify(d))}if(K)lsDel(K+'-backup');if(d)S=Object.assign(S,d)}catch(e){}
 if(!S.gym){S.gym={};for(const k in DEFGYM)S.gym[k]=DEFGYM[k].map(([n,s])=>({id:uid(),n,s}))}
 if(!S.tasks)S.tasks=[];
+fixPos(S);
 S.forest.forEach(t=>{if(!t.id)t.id=uid()});S.decor.forEach(d=>{if(!d.id)d.id=uid()});
 if(!S.land){S.land=['0,0','1,0','0,1','1,1'];[...S.forest,...S.decor].forEach(o=>{if(o.pos){o.home=[o.pos[0]-6,o.pos[1]-6];o.pos=null}})}
 if(!S.build)S.build=[];if(S.spent==null)S.spent=0;
@@ -706,12 +708,20 @@ function mrg(a,b,aNew){
  if(Array.isArray(a)&&Array.isArray(b)){
   const idd=x=>isO(x)&&x.id!=null;
   if(a.length+b.length&&[...a,...b].every(idd)){const n=aNew?a:b,o=aNew?b:a,m=new Map();n.forEach(x=>m.set(x.id,x));o.forEach(x=>{if(m.has(x.id))m.set(x.id,mrg(n.find(y=>y.id===x.id),x,true));else m.set(x.id,x)});return [...m.values()]}
-  if([...a,...b].every(x=>x==null||typeof x!=='object'))return [...new Set([...(aNew?a:b),...(aNew?b:a)])];
+  /* lists of names join together; positions and other number lists must stay whole, so the newer copy wins */
+  if([...a,...b].every(x=>typeof x==='string'))return [...new Set([...(aNew?a:b),...(aNew?b:a)])];
   return aNew?a:b}
  if(isO(a)&&isO(b)){const r={};new Set([...Object.keys(a),...Object.keys(b)]).forEach(k=>{r[k]=!(k in b)?a[k]:!(k in a)?b[k]:mrg(a[k],b[k],aNew)});return r}
  return aNew?a:b}
-function mergeState(loc,rem){const ln=(loc._ts||0)>=(rem._ts||0),m=mrg(loc,rem,ln);DEVK.forEach(k=>{if(k in loc)m[k]=loc[k];else delete m[k]});
- const used=new Set();[...(m.forest||[]),...(m.decor||[]),...(m.build||[])].forEach(o=>{if(!o||!o.pos)return;const k=o.pos+'';if(used.has(k))o.pos=null;else used.add(k)});
+/* repair positions damaged by the old merge, which turned [3,3] into [3] and [2,3] + [4,3] into [2,3,4] */
+function fixXY(p){if(!Array.isArray(p)||!p.length||!p.every(n=>typeof n==='number'&&isFinite(n)))return null;return p.length===2?p:p.length===1?[p[0],p[0]]:p.slice(0,2)}
+function fixPos(s){
+ const used=new Set();[...(s.forest||[]),...(s.decor||[]),...(s.build||[])].forEach(o=>{if(!o)return;if(o.home)o.home=fixXY(o.home);if(!o.pos)return;o.pos=fixXY(o.pos);if(!o.pos)return;const k=o.pos+'';if(used.has(k))o.pos=null;else used.add(k)});
+ const t=s.town;if(!t)return s;if(t.me&&t.me.length!==2)delete t.me;
+ const room=(pos,area)=>{const u=new Set();Object.keys(pos||{}).forEach(id=>{const p=fixXY(pos[id]),k=area(id)+'|'+p;if(!p||u.has(k))delete pos[id];else{u.add(k);pos[id]=p}})};
+ Object.values(t.rooms||{}).forEach(x=>x&&room(x.pos,()=>''));Object.values(t.int||{}).forEach(x=>x&&room(x.pos,id=>id.split(':')[0]));return s}
+function mergeState(loc,rem){fixPos(loc);fixPos(rem);const ln=(loc._ts||0)>=(rem._ts||0),m=mrg(loc,rem,ln);DEVK.forEach(k=>{if(k in loc)m[k]=loc[k];else delete m[k]});
+ fixPos(m);
  m._ts=Date.now();return m}
 /* take the online copy into this device; when this device has its own unsaved changes, merge the two */
 function takeRemote(uid,remote,rts){const lts=S._ts||0,base=+lsGet('dc-base:'+uid)||0,mine=!!base&&(lts>base||dirty||!lsGet('dc-m2:'+uid));lsSet('dc-m2:'+uid,'1');
@@ -917,7 +927,8 @@ function reward(kind,title,cont){
 }
 function activeDays(){const s=new Set(Object.keys(S.rw).filter(d=>Object.keys(S.rw[d]).length));S.forest.forEach(t=>t.ok&&s.add(day(t.at)));return s}
 function streak(){const s=activeDays();let n=0,d=new Date();if(!s.has(day(d)))d.setDate(d.getDate()-1);while(s.has(day(d))){n++;d.setDate(d.getDate()-1)}return n}
-function renderTop(){if(ME){$('meBtn').hidden=false;$('meI').innerHTML=okPhoto(ME.photo)?`<img src="${ME.photo}" alt="">`:esc((ME.name||'?')[0].toUpperCase());$('meN').textContent=(ME.name||'').split(' ')[0]}const n=streak();$('streak').textContent=`${n} day streak`;$('count').textContent=`${bal()} min to spend`}
+const hmT=m=>{m=Math.round(m);const h=Math.floor(m/60),r=m%60;return h?`${h.toLocaleString()} h${r?` ${r} min`:''}`:`${r} min`};
+function renderTop(){if(ME){$('meBtn').hidden=false;$('meI').innerHTML=okPhoto(ME.photo)?`<img src="${ME.photo}" alt="">`:esc((ME.name||'?')[0].toUpperCase());$('meN').textContent=(ME.name||'').split(' ')[0]}const n=streak();$('streak').textContent=`${n} day streak`;$('ftot').textContent=`${hmT(S.forest.filter(t=>t.ok).reduce((a,t)=>a+t.mins,0))} total focus`;$('count').textContent=`${bal()} min to spend`}
 
 /* ---------- garden ---------- */
 const KT=45.25,SQ=.5,ART=new Map();
@@ -2077,6 +2088,24 @@ function rprims(pr,dx,dy,P,lock){let s='';const p=P.p,U=P.U,col=c=>lock?(c==='#b
    s+=`<polygon points="${pts([p(x,y+d,z),p(x+w,y+d,z),A])}" fill="${shade(cc,.9)}"/><polygon points="${pts([p(x+w,y,z),p(x+w,y+d,z),A])}" fill="${shade(cc,.72)}"/>`}
  else if(t==='ln'){const[,a,b,c,d,e,f,wd,cl]=q,A=p(a+dx,b+dy,c),B=p(d+dx,e+dy,f);s+=`<line x1="${A[0].toFixed(1)}" y1="${A[1].toFixed(1)}" x2="${B[0].toFixed(1)}" y2="${B[1].toFixed(1)}" stroke="${col(cl)}" stroke-width="${Math.max(.6,wd*U/TU).toFixed(2)}" stroke-linecap="round"/>`}}
  return s}
+// turn a model in quarter turns on its tile, then put its parts back in back-to-front order
+function turnPr(pr,n){n&=3;if(!n)return pr;let a=pr;
+ for(let k=0;k<n;k++)a=a.map(q=>{const t=q[0],c=q.slice();
+  if(t==='b'||t==='fl'||t==='py'){c[1]=1-q[2]-q[5];c[2]=q[1];c[4]=q[5];c[5]=q[4]}
+  else if(t==='cy'||t==='sp'){c[1]=1-q[2];c[2]=q[1]}
+  else if(t==='ln'){c[1]=1-q[2];c[2]=q[1];c[4]=1-q[5];c[5]=q[4]}
+  return c});
+ const bx=a.map(q=>{const t=q[0];if(t==='b'||t==='py')return [q[1],q[2],q[3],q[1]+q[4],q[2]+q[5],q[3]+q[6]];if(t==='fl')return [q[1],q[2],q[3],q[1]+q[4],q[2]+q[5],q[3]];
+  if(t==='cy')return [q[1]-q[4],q[2]-q[4],q[3],q[1]+q[4],q[2]+q[4],q[3]+q[5]];if(t==='sp')return [q[1]-q[4],q[2]-q[4],q[3]-q[4],q[1]+q[4],q[2]+q[4],q[3]+q[4]];
+  return [Math.min(q[1],q[4]),Math.min(q[2],q[5]),Math.min(q[3],q[6]),Math.max(q[1],q[4]),Math.max(q[2],q[5]),Math.max(q[3],q[6])]});
+ const E=1e-4,apart=(p,q)=>p[0]>=q[3]-E||p[1]>=q[4]-E||p[2]>=q[5]-E,back=(p,q)=>{const b=Math.max(q[0]-p[0],q[1]-p[1]);return b>0?b-Math.max(p[3]-q[3],p[4]-q[4]):0},
+  // a ball set into the face of a bigger box (a clock face, a flame) hides when that face turns away
+  sunk=(i,j)=>a[i][0]==='sp'&&a[j][0]==='b'&&a[i][3]<bx[j][5]-E&&a[i][3]>bx[j][2]&&back(bx[i],bx[j])>.02&&!apart(bx[i],bx[j])&&!apart(bx[j],bx[i]),
+  after=(i,j)=>sunk(j,i)||(apart(bx[i],bx[j])&&!apart(bx[j],bx[i])),left=a.map((_,i)=>i),out=[];
+ while(left.length){let at=left.findIndex(i=>left.every(j=>j===i||!after(i,j)));if(at<0)at=0;out.push(a[left[at]]);left.splice(at,1)}
+ return out}
+const turnOf=(p,k)=>((S.town.turn||{})[p+'|'+k]||0)&3;
+function turnIt(p,k){if(!S.town.turn)S.town.turn={};S.town.turn[p+'|'+k]=(turnOf(p,k)+1)&3;save();drawTown()}
 // room item models (one floor tile, 0..1)
 const BC=['#c0392b','#2980b9','#27ae60','#f39c12','#8e44ad','#16a085'];
 const legs=(c,h=.4,a=.18,b=.76)=>[['b',a,a,0,.06,.06,h,c],['b',b,a,0,.06,.06,h,c],['b',a,b,0,.06,.06,h,c],['b',b,b,0,.06,.06,h,c]];
@@ -2586,7 +2615,7 @@ function gState(o){const def=interiorOf(o);let sv=S.town.int&&S.town.int[o.id];i
  def.items.forEach(it=>{if(it.lock||pos[it.id])return;if(stored.has(it.id)){store.push(it.id);return}const busy=Object.entries(pos).some(([id,p])=>itR(id)===it.r&&p+''===it.pos+'');if(busy)store.push(it.id);else pos[it.id]=it.pos});
  return {def,pos,store}}
 function gSave(o,st){if(!S.town.int)S.town.int={};S.town.int[o.id]={pos:st.pos,st:st.def.items.filter(it=>!it.lock&&!st.pos[it.id]).map(it=>it.id)};save()}
-function roomSvgG(def,pos,items,sel,edit){
+function roomSvgG(def,pos,items,sel,edit,tid){
  const U=44,W=def.w,D=def.d,H=def.h,ox=D*U+20,oy=H*U+20,P=mkP(U,ox,oy),p=P.p;let s='';const win=def.veh?'#9fd3ff':'#cfe8f7';
  s+=`<polygon points="${pts([p(0,0,0),p(0,D,0),p(0,D,H),p(0,0,H)])}" fill="${shade(def.wall,.93)}"/><polygon points="${pts([p(0,0,0),p(W,0,0),p(W,0,H),p(0,0,H)])}" fill="${shade(def.wall,.82)}"/>`;
  if(def.veh){for(let y=.3;y<D-.4;y+=1)s+=`<polygon points="${pts([p(0,y,H*.45),p(0,y+.7,H*.45),p(0,y+.7,H*.85),p(0,y,H*.85)])}" fill="${win}" stroke="#fff" stroke-width="2"/>`;for(let x=.3;x<W-.4;x+=1)s+=`<polygon points="${pts([p(x,0,H*.45),p(x+.7,0,H*.45),p(x+.7,0,H*.85),p(x,0,H*.85)])}" fill="${win}" stroke="#fff" stroke-width="2"/>`}
@@ -2595,24 +2624,25 @@ function roomSvgG(def,pos,items,sel,edit){
  s+=`<polygon points="${pts([p(W,0,0),p(W,D,0),p(W,D,-.35),p(W,0,-.35)])}" fill="${shade(def.f[0],.62)}"/><polygon points="${pts([p(0,D,0),p(W,D,0),p(W,D,-.35),p(0,D,-.35)])}" fill="${shade(def.f[0],.78)}"/>`;
  const by={};Object.entries(pos).forEach(([k,v])=>by[v+'']=k);
  for(let j=0;j<D;j++)for(let i=0;i<W;i++){const key=i+','+j,sl=sel&&pos[sel]&&pos[sel]+''===key;s+=`<polygon data-rt="${key}" points="${pts([p(i,j,0),p(i+1,j,0),p(i+1,j+1,0),p(i,j+1,0)])}" fill="${sl?'#ffc145':def.f[(i+j)%2]}" stroke="${edit&&!by[key]?'#ffffffaa':'#00000012'}"${edit&&!by[key]?' stroke-dasharray="4 3"':''}/>`}
- Object.entries(pos).sort((a,c)=>(a[1][0]+a[1][1])-(c[1][0]+c[1][1])||a[1][0]-c[1][0]).forEach(([id,[i,j]])=>{const it=items.find(x=>x.id===id);if(!it||!MD[it.k])return;s+=`<g data-it="${id}" class="rit${sel===id?' sel':''}"><title>${esc(MDN[it.k]||it.k)}</title>${rprims(MD[it.k](),i,j,P,false)}</g>`});
+ Object.entries(pos).sort((a,c)=>(a[1][0]+a[1][1])-(c[1][0]+c[1][1])||a[1][0]-c[1][0]).forEach(([id,[i,j]])=>{const it=items.find(x=>x.id===id);if(!it||!MD[it.k])return;s+=`<g data-it="${id}" class="rit${sel===id?' sel':''}"><title>${esc(MDN[it.k]||it.k)}</title>${rprims(turnPr(MD[it.k](),turnOf(tid,id)),i,j,P,false)}</g>`});
  return {s,vb:`0 0 ${(W+D)*U+40} ${(W+D)*U/2+H*U+40+.35*U}`}}
 function drawGInside(o){
  const st=gState(o),def=st.def;if(rRoom>=def.rooms.length)rRoom=0;const rm=def.rooms[rRoom],its=def.items.filter(it=>it.r===rRoom),posR={};its.forEach(it=>{if(st.pos[it.id])posR[it.id]=st.pos[it.id]});const multi=def.rooms.length>1;
  $('rRooms').hidden=!multi;if(multi)$('rRooms').innerHTML=def.rooms.map((q,i)=>{const a=def.items.filter(it=>it.r===i),u=a.filter(it=>!it.lock).length;return `<button class="${i===rRoom?'on':''}" data-rr="${i}"${u?'':' data-rl="1"'}>${esc(q.n)}<small>${u} of ${a.length}</small></button>`}).join('');
- $('rTrayH').textContent=multi?`Everything in the ${rm.n.toLowerCase()}`:o.type==='veh'?'Everything in this vehicle':'Everything in this building';$('rTrayP').textContent='Tap an item to pick it up, then tap a spot in the room to move it. Locked items open as you earn town items.';$('tMap').hidden=true;$('tInside').hidden=false;
- const r=roomSvgG(rm,posR,its,rSel,rEdit);$('rSvg').setAttribute('viewBox',r.vb);$('rSvg').innerHTML=r.s;
+ $('rTrayH').textContent=multi?`Everything in the ${rm.n.toLowerCase()}`:o.type==='veh'?'Everything in this vehicle':'Everything in this building';$('rTrayP').textContent='Tap an item to pick it up, then tap a spot in the room to move it, or press Rotate to turn it. Locked items open as you earn town items.';$('tMap').hidden=true;$('tInside').hidden=false;
+ const r=roomSvgG(rm,posR,its,rSel,rEdit,o.id);$('rSvg').setAttribute('viewBox',r.vb);$('rSvg').innerHTML=r.s;
  $('rTitle').textContent=o.name||VKIND[o.kind]||'Inside';
  const si=rSel&&def.items.find(x=>x.id===rSel);
  $('rPanel').innerHTML=`<p style="margin:0 0 6px;color:#ffc145;font-weight:800;font-size:12px">${o.type==='veh'?esc(VKIND[o.kind]||'Vehicle'):o.type==='house'?'House':'Building'}</p><p>${o.addr?esc(o.addr):o.type==='veh'?'You are inside. Move the seats and things around in Edit room.':'Have a look around. You can rearrange everything in Edit room.'}</p>
   <button class="btn ${rEdit?'go':'quit tq'} sm" id="rEditB">${rEdit?'Done editing':'Edit room'}</button>
-  ${rEdit?`<p class="rhint">${si?(st.pos[rSel]?`<b>${esc(MDN[si.k]||si.k)}</b> picked. Tap an empty spot to move it, or another item to swap.`:`<b>${esc(MDN[si.k]||si.k)}</b> picked. Tap an empty spot to place it.`):'Tap an item to pick it up, or tap one in storage below.'}</p>${si&&st.pos[rSel]?'<button class="btn quit tq sm" id="rStore">Put in storage</button>':''}${si?'<button class="btn quit tq sm" id="rCancel">Cancel</button>':''}<button class="btn quit tq sm" id="rReset">Reset layout</button>`:''}`;
+  ${rEdit?`<p class="rhint">${si?(st.pos[rSel]?`<b>${esc(MDN[si.k]||si.k)}</b> picked. Tap an empty spot to move it, another item to swap, or Rotate to turn it.`:`<b>${esc(MDN[si.k]||si.k)}</b> picked. Tap an empty spot to place it.`):'Tap an item to pick it up, or tap one in storage below.'}</p>${si&&st.pos[rSel]?'<button class="btn go sm" id="rTurn">Rotate</button><button class="btn quit tq sm" id="rStore">Put in storage</button>':''}${si?'<button class="btn quit tq sm" id="rCancel">Cancel</button>':''}<button class="btn quit tq sm" id="rReset">Reset layout</button>`:''}`;
  $('rTray').innerHTML=its.map(it=>`<button class="u ${it.lock?'lock':'on'}${rSel===it.id?' pick':''}" data-ti="${it.id}"${it.lock?' data-lk="1"':''}>${itemSvg(it.k)}<b>${esc(MDN[it.k]||it.k)}</b><span>${it.lock?`${fmtN(it.gi+1-TN)} more item${it.gi+1-TN>1?'s':''}`:st.pos[it.id]?'In the room':'In storage'}</span></button>`).join('');
  const on=(i,f)=>{const x=$(i);if(x)x.onclick=f};
  on('rEditB',()=>{rEdit=!rEdit;rSel=null;drawTown()});
+ on('rTurn',()=>turnIt(o.id,rSel));
  on('rStore',()=>{delete st.pos[rSel];rSel=null;gSave(o,st);drawTown()});
  on('rCancel',()=>{rSel=null;drawTown()});
- on('rReset',()=>{if(S.town.int)delete S.town.int[o.id];rSel=null;save();drawTown()});
+ on('rReset',()=>{if(S.town.int)delete S.town.int[o.id];if(S.town.turn)Object.keys(S.town.turn).forEach(k=>{if(k.startsWith(o.id+'|'))S.town.turn[k]=0});rSel=null;save();drawTown()});
 }
 function gClick(o,e){const st=gState(o),g=e.target.closest('[data-it]'),t=e.target.closest('[data-rt]');
  if(!rEdit){if(g){rEdit=true;rSel=g.dataset.it;drawTown()}return}
@@ -2912,19 +2942,21 @@ function drawInside(m){
  const byPos={};Object.entries(r.pos).forEach(([k,v])=>byPos[v+'']=k);
  for(let j=0;j<RMD;j++)for(let i=0;i<RMW;i++){const key=i+','+j,sel=rSel&&r.pos[rSel]&&r.pos[rSel]+''===key;
   s+=`<polygon data-rt="${key}" points="${pts([p(i,j,0),p(i+1,j,0),p(i+1,j+1,0),p(i,j+1,0)])}" fill="${sel?'#ffc145':b.floor[(i+j)%2]}" stroke="${rEdit&&!byPos[key]?'#ffffffaa':'#00000012'}"${rEdit&&!byPos[key]?' stroke-dasharray="4 3"':''}/>`}
- Object.entries(r.pos).sort((a,c)=>(a[1][0]+a[1][1])-(c[1][0]+c[1][1])||a[1][0]-c[1][0]).forEach(([k,[i,j]])=>{const it=b.items.find(x=>x[0]===k);if(!it)return;s+=`<g data-it="${k}" class="rit${rSel===k?' sel':''}"><title>${esc(it[1])}</title>${rprims(MD[k](),i,j,P,false)}</g>`});
+ Object.entries(r.pos).sort((a,c)=>(a[1][0]+a[1][1])-(c[1][0]+c[1][1])||a[1][0]-c[1][0]).forEach(([k,[i,j]])=>{const it=b.items.find(x=>x[0]===k);if(!it)return;s+=`<g data-it="${k}" class="rit${rSel===k?' sel':''}"><title>${esc(it[1])}</title>${rprims(turnPr(MD[k](),turnOf(id,k)),i,j,P,false)}</g>`});
  $('rSvg').setAttribute('viewBox',`0 0 ${(RMW+RMD)*U+40} ${(RMW+RMD)*U/2+RMH*U+40+.35*U}`);$('rSvg').innerHTML=s;
  $('rTitle').textContent=b.n;
  const un=b.items.filter(i=>itOpen(i,m)),nx=b.items.filter(i=>!itOpen(i,m)).sort((a,c)=>(a[3]-m[a[2]])-(c[3]-m[c[2]]))[0],si=rSel&&b.items.find(x=>x[0]===rSel);
  $('rPanel').innerHTML=`<div class="tps">${b.stats(m).map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div><div class="tpl"><b>${un.length} of ${b.items.length} unlocked</b>${nx?`<span>Next: ${esc(nx[1])}, at ${nx[3]} ${MLAB[nx[2]]} (${nx[3]-m[nx[2]]} to go)</span><div class="tpb"><i style="width:${Math.min(100,m[nx[2]]/nx[3]*100)}%"></i></div>`:'<span>Everything is unlocked!</span>'}</div>
   <button class="btn ${rEdit?'go':'quit tq'} sm" id="rEditB">${rEdit?'Done editing':'Edit room'}</button>
-  ${rEdit?`<p class="rhint">${si?(r.pos[rSel]?`<b>${esc(si[1])}</b> picked. Tap an empty spot to move it, or another item to swap.`:`<b>${esc(si[1])}</b> picked. Tap an empty spot to place it.`):'Tap an item to pick it up, or tap one in your storage below.'}</p>${si&&r.pos[rSel]?'<button class="btn quit tq sm" id="rStore">Put in storage</button>':''}${si?'<button class="btn quit tq sm" id="rCancel">Cancel</button>':''}`:''}`;
+  ${rEdit?`<p class="rhint">${si?(r.pos[rSel]?`<b>${esc(si[1])}</b> picked. Tap an empty spot to move it, another item to swap, or Rotate to turn it.`:`<b>${esc(si[1])}</b> picked. Tap an empty spot to place it.`):'Tap an item to pick it up, or tap one in your storage below.'}</p>${si&&r.pos[rSel]?'<button class="btn go sm" id="rTurn">Rotate</button><button class="btn quit tq sm" id="rStore">Put in storage</button>':''}${si?'<button class="btn quit tq sm" id="rCancel">Cancel</button>':''}`:''}`;
  $('rTray').innerHTML=b.items.map(it=>{const k=it[0],op=itOpen(it,m),placed=!!r.pos[k];return `<button class="u ${op?'on':'lock'}${rSel===k?' pick':''}" data-ti="${k}">${itemSvg(k)}<b>${esc(it[1])}</b><span>${!op?`${m[it[2]]}/${it[3]} ${MLAB[it[2]]}`:placed?'In the room':'In storage'}</span></button>`}).join('');
  const on=(i,f)=>{const x=$(i);if(x)x.onclick=f};
  on('rEditB',()=>{rEdit=!rEdit;rSel=null;drawTown()});
+ on('rTurn',()=>turnIt(id,rSel));
  on('rStore',()=>{delete r.pos[rSel];if(!r.store.includes(rSel))r.store.push(rSel);rSel=null;save();drawTown()});
  on('rCancel',()=>{rSel=null;drawTown()});
 }
+addEventListener('keydown',e=>{if(e.code!=='KeyR'||e.repeat||e.ctrlKey||e.metaKey||e.altKey||$('v-town').hidden||!tIn||!rEdit||$('modal').classList.contains('on')||/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))return;const b=$('rTurn');if(b)b.click()});
 $('rBack').onclick=()=>{tIn=null;rSel=null;rEdit=false;drawTown()};
 $('rRooms').addEventListener('click',e=>{const b=e.target.closest('[data-rr]');if(!b)return;rRoom=+b.dataset.rr;rSel=null;drawTown()});
 $('rSvg').addEventListener('click',e=>{if(String(tIn).startsWith('o:'))return gClick(WORLD.O[+tIn.slice(2)],e);if(!rEdit){const g=e.target.closest('[data-it]');if(g){rEdit=true;rSel=g.dataset.it;drawTown()}return}
