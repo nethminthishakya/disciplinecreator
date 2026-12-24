@@ -329,13 +329,20 @@ button.u{cursor:pointer}button.u:hover{border-color:var(--leaf2)}
 .rrooms{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 14px}.rrooms button{display:flex;flex-direction:column;align-items:flex-start;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:7px 14px;font:800 14px Nunito,sans-serif;cursor:pointer;line-height:1.2}.rrooms button small{font-weight:700;font-size:12px;color:var(--mute)}.rrooms button.on{background:var(--leaf2);border-color:var(--leaf2);color:#fff}.rrooms button.on small{color:#d4eadc}.rrooms button[data-rl]{border-style:dashed;opacity:.75}
 .tprog{margin-bottom:12px;padding:14px 16px}.tpn{font:800 24px "Baloo 2",sans-serif}
 [hidden]{display:none!important}
+.xlights,.xhat,.xwish,#xRow{display:none}
+.xmas .top{position:relative;padding-top:34px}.xmas .xlights{display:block;position:absolute;inset:0 0 auto;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='30'%3E%3Cpath d='M0 3 Q40 17 80 3 Q120 17 160 3' fill='none' stroke='%2312301f' stroke-width='2'/%3E%3C/svg%3E") repeat-x;pointer-events:none}
+.xlights:before,.xlights:after{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='30'%3E%3Crect x='17.5' y='7' width='5' height='5' rx='1' fill='%2312301f'/%3E%3Cellipse cx='20' cy='17' rx='4.6' ry='6.6' fill='%23ff5a5f'/%3E%3Cellipse cx='18.6' cy='15' rx='1.3' ry='2.2' fill='%23fff' opacity='.6'/%3E%3Crect x='97.5' y='7' width='5' height='5' rx='1' fill='%2312301f'/%3E%3Cellipse cx='100' cy='17' rx='4.6' ry='6.6' fill='%234fb8ff'/%3E%3Cellipse cx='98.6' cy='15' rx='1.3' ry='2.2' fill='%23fff' opacity='.6'/%3E%3C/svg%3E") repeat-x;animation:xtw 2.4s ease-in-out infinite}.xlights:after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='30'%3E%3Crect x='57.5' y='7' width='5' height='5' rx='1' fill='%2312301f'/%3E%3Cellipse cx='60' cy='17' rx='4.6' ry='6.6' fill='%23ffc145'/%3E%3Cellipse cx='58.6' cy='15' rx='1.3' ry='2.2' fill='%23fff' opacity='.6'/%3E%3Crect x='137.5' y='7' width='5' height='5' rx='1' fill='%2312301f'/%3E%3Cellipse cx='140' cy='17' rx='4.6' ry='6.6' fill='%237be08a'/%3E%3Cellipse cx='138.6' cy='15' rx='1.3' ry='2.2' fill='%23fff' opacity='.6'/%3E%3C/svg%3E");animation-delay:-1.2s}
+@keyframes xtw{50%{opacity:.35}}@media(prefers-reduced-motion:reduce){.xlights:before,.xlights:after{animation:none}}
+.logo{position:relative}.xmas .xhat{display:block;position:absolute;left:-13px;top:-17px;width:40px;height:34px;transform:rotate(-16deg);pointer-events:none}
+.xmas .xwish{display:inline;font-weight:800;color:var(--ink)}.xseason #xRow{display:flex}
+#xSnow{position:fixed;inset:0;width:100%;height:100%;z-index:8;pointer-events:none}
 </style>
 </head>
 <body>
 <div class="auth" id="auth" hidden role="dialog" aria-modal="true" aria-label="Sign in to Discipline Creator"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="dcLogo" viewBox="0 0 512 512"><defs><linearGradient id="dcG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b6a4f"/><stop offset="1" stop-color="#173f2f"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#dcG)"/><circle cx="132" cy="134" r="36" fill="#ffc145"/><g transform="translate(176.3 265.6)"><polygon points="-79.7,46.0 0.0,92.0 0.0,18.4 -79.7,-27.6" fill="#9fd07e"/><polygon points="79.7,46.0 0.0,92.0 0.0,18.4 79.7,-27.6" fill="#6fae57"/><polygon points="0.0,-73.6 79.7,-27.6 0.0,18.4 -79.7,-27.6" fill="#d9f2c7"/><rect x="-2.5" y="-41.6" width="5" height="14" fill="#2e8b57"/><path d="M0.0 -37.6 Q-5.6 -53.5 -22.0 -57.6 Q-16.4 -41.7 0.0 -37.6Z" fill="#2e8b57"/><path d="M0.0 -39.6 Q16.1 -42.4 22.0 -57.6 Q5.9 -54.8 0.0 -39.6Z" fill="#3fa66a"/><polygon points="0.0,92.0 79.7,138.0 79.7,4.6 0.0,-41.4" fill="#7cc06a"/><polygon points="159.3,92.0 79.7,138.0 79.7,4.6 159.3,-41.4" fill="#58a04f"/><polygon points="79.7,-87.4 159.3,-41.4 79.7,4.6 0.0,-41.4" fill="#b5e48c"/><rect x="75.7" y="-75.4" width="8" height="34" fill="#6e4527"/><circle cx="79.7" cy="-87.4" r="26" fill="#2e8b57"/><circle cx="69.7" cy="-95.4" r="13" fill="#3fa66a"/><polygon points="79.7,138.0 159.3,184.0 159.3,-9.2 79.7,-55.2" fill="#f0a92e"/><polygon points="239.0,138.0 159.3,184.0 159.3,-9.2 239.0,-55.2" fill="#d98d1c"/><polygon points="159.3,-101.2 239.0,-55.2 159.3,-9.2 79.7,-55.2" fill="#ffc145"/><rect x="153.3" y="-111.2" width="12" height="56" fill="#6e4527"/><circle cx="159.3" cy="-135.2" r="44" fill="#1f7a46"/><circle cx="142.3" cy="-149.2" r="24" fill="#2e9b5a"/><circle cx="179.3" cy="-123.2" r="18" fill="#278f52"/></g></symbol></svg>
-<header class="top">
- <div class="tr"><a class="logo" href="#garden" aria-label="Discipline Creator home"><svg class="lmark" viewBox="0 0 512 512" aria-hidden="true"><use href="#dcLogo"/></svg><div class="brand"><h1>Discipline Creator<span>.</span></h1><small class="pby">Powered by <b>NTK</b></small></div></a><div class="pills"><a class="pill mep" id="meBtn" href="#options" hidden><i id="meI"></i><span id="meN"></span></a><span class="pill" id="streak"></span><span class="pill" id="ftot" title="All the time you have focused so far"></span><span class="pill" id="count"></span></div></div>
+<header class="top"><div class="xlights" aria-hidden="true"></div>
+ <div class="tr"><a class="logo" href="#garden" aria-label="Discipline Creator home"><svg class="lmark" viewBox="0 0 512 512" aria-hidden="true"><use href="#dcLogo"/></svg><svg class="xhat" viewBox="0 0 40 34" aria-hidden="true"><path d="M6 25C8 11 17 3 27 5c6 1 9 6 9 13l-4 1c-1-4-3-6-5-6 3 3 5 8 5 12z" fill="#d9364a"/><path d="M27 13c3 3 5 8 5 12h-6c1-4 1-8 1-12z" fill="#b5263a"/><rect x="3" y="23" width="32" height="8" rx="4" fill="#fff"/><circle cx="34.5" cy="20" r="4.2" fill="#fff"/></svg><div class="brand"><h1>Discipline Creator<span>.</span></h1><small class="pby">Powered by <b>NTK</b></small></div></a><div class="pills"><a class="pill mep" id="meBtn" href="#options" hidden><i id="meI"></i><span id="meN"></span></a><span class="pill" id="streak"></span><span class="pill" id="ftot" title="All the time you have focused so far"></span><span class="pill" id="count"></span></div></div>
  <nav id="nav"><a href="#garden">Garden</a><a href="#town">Town</a><a href="#focus">Focus</a><a href="#meditation">Meditation</a><a href="#brain">Brain games</a><a href="#gym">Gym</a><a href="#habits">Habits</a><a href="#tasks">Tasks</a><a href="#reminders">Reminders</a><a href="#alarm">Alarm</a><a href="#month">Month</a><a href="#options">Settings</a></nav>
 </header>
 <div class="tbar" id="tbar"></div>
@@ -586,10 +593,11 @@ button.u{cursor:pointer}button.u:hover{border-color:var(--leaf2)}
   <div class="row" style="margin-top:8px"><button class="btn quit sm" id="rsReset">Start over</button><button class="btn sm danger" id="rsDel">Delete account</button></div></div>
  <h3 class="sh">Preferences</h3>
  <div class="card"><span class="l">Sky</span><div class="chips" id="pSky"></div>
-  <label class="tog" style="margin-top:14px;color:var(--ink)"><input type="checkbox" id="pSound"> Play sounds in games and reminders</label></div>
+  <label class="tog" style="margin-top:14px;color:var(--ink)"><input type="checkbox" id="pSound"> Play sounds in games and reminders</label>
+  <label class="tog" id="xRow" style="margin-top:14px;color:var(--ink)"><input type="checkbox" id="xOn"> Christmas snow and lights</label></div>
 </section>
 </main>
-<footer class="foot"><a href="privacy.html" class="fpriv">Privacy</a><svg class="fmark" viewBox="0 0 512 512" aria-hidden="true"><use href="#dcLogo"/></svg><span><b>Discipline Creator</b> · Powered by <b>NTK</b></span></footer>
+<footer class="foot"><a href="privacy.html" class="fpriv">Privacy</a><svg class="fmark" viewBox="0 0 512 512" aria-hidden="true"><use href="#dcLogo"/></svg><span><b>Discipline Creator</b> · Powered by <b>NTK</b></span><span class="xwish" id="xWish"></span></footer>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <div class="ringo" id="ringO" hidden role="alertdialog" aria-labelledby="rT"><div class="ringbox"><div class="rtime" id="rT"></div><h2 id="rL"></h2><p id="rP"></p><img id="rThumb" class="rthumb" alt="" hidden>
  <div id="rCamBox"></div>
@@ -2992,6 +3000,30 @@ medInit();
 setInterval(()=>{const r=S.run;if(r){if(r.hid&&!document.hidden)backFrom();if(r.ask){if(!document.hidden&&!$('modal').classList.contains('on'))askAway(r,r.ask*1000)}else if(!r.hid&&S.run===r){if(Date.now()>=r.end)finish(true);else drawFace()}}remCheck();alarmCheck()},1000);
 setInterval(drawTbar,30000);remCheck();
 }
+</script>
+<script>
+/* Christmas: snow, lights and a Santa hat, every year from 1 December to 6 January. Each person can switch it off in Settings. */
+(()=>{
+ const root=document.documentElement,box=document.getElementById('xOn'),d=new Date(),mo=d.getMonth(),dt=d.getDate();
+ if(!(mo===11||(mo===0&&dt<=6)))return;
+ root.classList.add('xseason');document.getElementById('xWish').textContent=mo===11&&dt<=26?'· Merry Christmas! 🎄':'· Happy New Year! 🎉';
+ let pref=null;try{pref=localStorage.getItem('dc-xmas')}catch(e){}
+ const calm=matchMedia('(prefers-reduced-motion: reduce)');
+ let on=pref!=='off',cv=null,cx,W,H,fl=[],raf=0,last=0,dark=true,look=0;
+ const flake=top=>{const z=Math.random();return {x:Math.random()*W,y:top?-8:Math.random()*H,r:1.2+z*2.8,v:22+z*42,a:6+Math.random()*16,p:Math.random()*6.3,w:.4+Math.random()*.7,o:.5+z*.45}};
+ function size(){if(!cv)return;const q=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*q;cv.height=H*q;cx.setTransform(q,0,0,q,0,0);
+  const n=Math.round(Math.min(110,Math.max(35,W*H/11000)));while(fl.length<n)fl.push(flake());fl.length=n}
+ function draw(t){raf=requestAnimationFrame(draw);if(t-last<30)return;const k=Math.min(.1,(t-last)/1000);last=t;
+  if(t>look){look=t+1500;const c=(getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g)||[0,0,0]).map(Number);dark=c[0]+c[1]+c[2]<380}
+  cx.clearRect(0,0,W,H);cx.fillStyle=dark?'#fff':'#a6c6e3';
+  for(let i=0;i<fl.length;i++){let f=fl[i];f.y+=f.v*k;f.p+=f.w*k;if(f.y>H+8)f=fl[i]=flake(true);
+   cx.globalAlpha=f.o;cx.beginPath();cx.arc(f.x+Math.sin(f.p)*f.a,f.y,f.r,0,6.3);cx.fill()}}
+ function apply(){root.classList.toggle('xmas',on);box.checked=on;cancelAnimationFrame(raf);
+  if(on&&!calm.matches){if(!cv){cv=document.createElement('canvas');cv.id='xSnow';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);cx=cv.getContext('2d')}size();last=performance.now();raf=requestAnimationFrame(draw)}
+  else if(cv){cv.remove();cv=null}}
+ box.onchange=()=>{on=box.checked;try{localStorage.setItem('dc-xmas',on?'on':'off')}catch(e){}apply()};
+ addEventListener('resize',size);calm.addEventListener&&calm.addEventListener('change',apply);apply();
+})();
 </script>
 </body>
 </html>
